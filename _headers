@@ -32,3 +32,6 @@
 /videos/*
   Cache-Control: public, max-age=2592000
   Content-Type: video/mp4
+
+/work/*
+  X-Robots-Tag: noindex, follow

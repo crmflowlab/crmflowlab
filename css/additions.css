@@ -401,6 +401,30 @@ h1.rise { opacity: 1; animation-name: riseInMove; animation-delay: 0s; animation
   color: var(--text, #000000);
   margin: 0;
 }
+.proof-grid-sites {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin-bottom: 16px;
+}
+.proof-link { text-decoration: none; color: inherit; }
+.proof-grid-sites .proof-card img { height: auto; aspect-ratio: 16 / 10; }
+.proof-link-cta {
+  margin-top: auto;
+  padding-top: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent, #C06014);
+}
+.proof-note {
+  font-size: 13px;
+  color: var(--text-muted, #6B6B6B);
+  text-align: center;
+  margin: 0 0 8px;
+}
+@media (max-width: 768px) {
+  .proof-grid-sites { grid-template-columns: 1fr; }
+}
 @media (max-width: 1024px) {
   .proof-grid-videos { grid-template-columns: repeat(2, 1fr); }
   .proof-grid-images, .proof-images { grid-template-columns: repeat(2, 1fr); }
