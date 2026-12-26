@@ -94,7 +94,7 @@ export default ({ clips }) => ({
     <div class="wrap">
       <h2 id="overview-h">The short version</h2>
       ${videoSection('services', clips.services, { eager: true })}
-      <p class="section-link"><a href="/how-it-works#full-system">Watch the full system, stage by stage</a></p>
+      <p class="section-link"><a href="/#demo">Watch the full system, end to end</a></p>
     </div>
   </section>
   ${services.map((s, i) => `<section class="section${i % 2 ? '' : ' section--tint'} service" id="${s.id}" aria-labelledby="${s.id}-h">

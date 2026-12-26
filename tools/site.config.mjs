@@ -69,8 +69,8 @@ export const videos = {
     captions: 'captions/crm-flow-lab-full-system.en.vtt',
     posterWide: 'images/video/full-system-cover.jpg',
     posterTall: 'images/video/full-system-cover.jpg',
-    label: 'The full system: every stage, from first call to review',
-    title: 'The full CRM Flow Lab system: from first call to five-star review',
+    label: 'The full system, end to end',
+    title: 'The full CRM Flow Lab system: from first call to review request',
     description:
       'The complete follow-up system for HVAC and plumbing companies: capture every call, text, website inquiry and message, reply within seconds, send emergencies to a person, book routine jobs, follow up on estimates, bring back past customers with consent, ask for reviews and track every lead in one pipeline. Sample data, not client results.',
     note: 'Demonstration with sample companies, callers and data. Not client results.',
