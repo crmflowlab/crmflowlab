@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { pages, root, build } from '../build.mjs';
-import { site, video, TODO } from '../site.config.mjs';
+import { site, videos, TODO } from '../site.config.mjs';
+import { loadVideo, transcript } from '../lib/video.mjs';
+import { plans, usd } from '../lib/pricing.mjs';
 import { text } from '../lib/html.mjs';
 
 build();
@@ -81,19 +83,52 @@ test('structured data parses and FAQ answers match the visible page exactly', ()
   }
 });
 
-test('the demo appears on Home and How it works, with transcript and captions', () => {
-  const vtt = readFileSync(join(root, video.captions), 'utf8');
-  assert.match(vtt, /^WEBVTT\n/);
-  for (const line of video.transcript) assert.ok(vtt.includes(line));
-  const supplied = existsSync(join(root, video.file));
-  for (const path of ['/', '/how-it-works']) {
-    const h = html.get(path);
-    for (const line of video.transcript) assert.ok(body(h).includes(line), `${path}: ${line}`);
-    assert.ok(h.includes('not a client result'), 'demo must be labeled');
-    assert.equal(h.includes('<video'), supplied);
-    assert.equal(graph(h).some((n) => n['@type'] === 'VideoObject'), supplied, 'schema must only describe a video that exists');
-    assert.ok(!/<video[^>]*autoplay/.test(h));
+test('both videos are embedded with controls, cover, captions, transcript and matching schema', () => {
+  const where = { demo: ['/', '/how-it-works'], services: ['/services'] };
+  for (const [key, paths] of Object.entries(where)) {
+    const clip = loadVideo(root, key);
+    assert.ok(clip && clip.fastStart && clip.bytes < 25 * 1024 * 1024, `${key} video must exist, start fast and fit the hosting limit`);
+    const vtt = readFileSync(join(root, videos[key].captions), 'utf8');
+    assert.match(vtt, /^WEBVTT\n/);
+    const last = vtt.match(/--> (\d+):(\d+):([\d.]+)/g).pop().match(/(\d+):(\d+):([\d.]+)/);
+    assert.ok(Number(last[2]) * 60 + Number(last[3]) <= clip.seconds, `${key} captions run past the video`);
+    for (const path of paths) {
+      const h = html.get(path);
+      assert.match(h, new RegExp(`<video[^>]*data-video="${key}"[^>]*controls`));
+      assert.ok(!/<video[^>]*autoplay/.test(h));
+      assert.ok(existsSync(join(root, videos[key].posterWide)));
+      for (const line of transcript(key)) { assert.ok(vtt.includes(line)); assert.ok(body(h).includes(line), `${path}: ${line}`); }
+      assert.match(body(h), /[Nn]ot (a )?client result/);
+      const node = graph(h).find((n) => n['@type'] === 'VideoObject');
+      assert.equal(node.contentUrl, `${site.url}/${videos[key].file}`);
+      assert.equal(node.duration, `PT${Math.round(clip.seconds)}S`);
+    }
   }
+});
+
+test('published prices match in the page, the structured data and llms.txt', () => {
+  const h = html.get('/services');
+  const visible = body(h);
+  const offers = graph(h).find((n) => n['@type'] === 'OfferCatalog').itemListElement;
+  const llms = readFileSync(join(root, 'llms.txt'), 'utf8');
+  plans.forEach((p, i) => {
+    for (const amount of [p.month, p.setup]) { assert.ok(visible.includes(usd(amount)), usd(amount)); assert.ok(llms.includes(usd(amount))); }
+    assert.equal(offers[i].name, p.name);
+    assert.deepEqual(offers[i].priceSpecification.map((s) => s.price ?? s.minPrice), [p.month, p.setup]);
+  });
+});
+
+test('the calendar is on the audit and contact pages, with a plain link as backup', () => {
+  for (const path of ['/free-lead-leak-audit', '/contact']) {
+    const h = html.get(path);
+    assert.match(h, /id="book"/);
+    assert.match(h, /data-cal="[\w-]+\/[\w-]+"/);
+    assert.ok(h.includes(`href="${site.bookingUrl}"`));
+  }
+});
+
+test('no placeholders are visible to the public', () => {
+  for (const [path, h] of html) assert.doesNotMatch(h, /\[Placeholder|coming soon/i, path);
 });
 
 test('no banned names, old positioning or unsupported claims', () => {

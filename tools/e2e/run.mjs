@@ -157,12 +157,29 @@ try {
   check('forms work without JavaScript', received.at(-1)?.name === 'No Script');
   await done(page);
 
-  // Demo video, when supplied
-  page = await open(`${BASE}/how-it-works`);
-  if (await page.locator('video').count()) {
-    const meta = await page.evaluate(async () => { const v = document.querySelector('video'); v.muted = true; await v.play(); await new Promise((r) => { setTimeout(r, 700); }); return { t: v.currentTime, cues: v.textTracks[0]?.cues?.length, controls: v.controls, preload: v.preload, poster: v.poster }; });
-    check('demo plays with controls, captions and a cover', meta.t > 0 && meta.cues > 5 && meta.controls && meta.preload === 'metadata' && Boolean(meta.poster), JSON.stringify(meta));
-  } else check('demo placeholder is labeled while the file is missing', await page.getByText('Demo video coming soon.').isVisible());
+  // Videos
+  for (const path of ['/how-it-works', '/services', '/']) {
+    page = await open(BASE + path);
+    await page.locator('video').scrollIntoViewIfNeeded();
+    const meta = await page.evaluate(async () => {
+      const v = document.querySelector('video'); v.muted = true; await v.play();
+      v.textTracks[0].mode = 'hidden'; await new Promise((r) => { setTimeout(r, 1200); });
+      return { t: v.currentTime, cues: v.textTracks[0]?.cues?.length, controls: v.controls, poster: v.poster, wide: v.videoWidth };
+    });
+    check(`${path} video plays with controls, captions and a cover`, meta.t > 0 && meta.cues > 5 && meta.controls && meta.wide === 1920 && Boolean(meta.poster), JSON.stringify(meta));
+    await done(page);
+  }
+
+  // Calendar: nothing loads from the booking service until someone scrolls to it
+  page = await open(`${BASE}/free-lead-leak-audit`);
+  const calls = [];
+  await page.context().route(/cal\.com/, (r) => { calls.push(r.request().url()); return r.fulfill({ contentType: 'text/javascript', body: 'window.calLoaded = true;' }); });
+  await page.waitForTimeout(500);
+  check('calendar does not load before it is needed', calls.length === 0, calls.join());
+  await page.locator('#book').scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => window.calLoaded === true);
+  const queued = await page.evaluate(() => window.Cal.ns.book.q.map((c) => c[0]));
+  check('calendar loads on scroll with the right setup', calls.some((u) => u.endsWith('/embed/embed.js')) && ['init', 'inline', 'ui', 'on'].every((c) => queued.includes(c)), queued.join());
   await done(page);
 } finally {
   await browser.close();
