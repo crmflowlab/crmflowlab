@@ -1,15 +1,25 @@
 # CRM Flow Lab
 
-> CRM Flow Lab helps HVAC and plumbing companies in the United States recover missed calls and book more jobs with AI follow-up. It is founder-led by Usman Ali. The central idea: the business that answers first wins.
+> CRM Flow Lab builds complete follow-up systems for HVAC and plumbing companies in the United States: missed-call recovery, AI replies to texts, website inquiries and messages, booking, estimate follow-up, review requests and one CRM pipeline. It is founder-led by Usman Ali. The central idea: the business that answers first wins.
 
-## What it does
-- Texts missed callers back within seconds
-- Follows up with AI on calls, texts, website inquiries and, where the platform supports it, direct messages
-- Sorts emergencies from routine jobs
-- Books routine jobs into the company's open times
-- Follows up on unbooked estimates and older inquiries
-- Sends review requests after completed jobs
-- Gives owners alerts and a clear callback queue
+## The full system, in order
+1. Capture every lead: Missed calls, texts, website forms and direct messages land in one place, with the name, the number and what they asked for.
+2. Reply in seconds: The caller hears from your company within seconds, at noon or at midnight. Nobody sits by the phone waiting for a callback.
+3. Emergency triage: It asks what’s wrong, how urgent it is and where the job is. True emergencies stop the automation and go to a named person immediately.
+4. Book the job: Routine jobs get your open times. The customer picks one, gets a confirmation, and it goes on your calendar.
+5. Estimate follow-up: Quotes nobody has accepted get a few polite messages, spaced out over days. They stop as soon as the customer answers.
+6. Past-customer reactivation: Past customers who agreed to hear from you get a reminder when it’s useful, such as a yearly checkup. No purchased lists.
+7. Review requests: When a job is marked done, every customer gets the same short thank-you with your review link, while the visit is still fresh.
+8. CRM pipeline: Every lead has a stage, from new to review asked. You can see who’s waiting, who’s booked and which estimate is going quiet.
+
+True emergencies are gas smells, carbon monoxide alarms, active flooding, and no heat or cooling with a vulnerable person at home. Direct messages are included where the platform supports it. Past customers are contacted only with their consent.
+
+## Services
+- [Missed-Call Recovery](https://www.crmflowlab.com/services#missed-call-recovery)
+- [AI Lead Follow-Up](https://www.crmflowlab.com/services#lead-follow-up): calls, texts, website inquiries and direct messages
+- [Estimate Follow-Up](https://www.crmflowlab.com/services#estimate-follow-up)
+- [Review Requests](https://www.crmflowlab.com/services#review-requests)
+- [CRM Pipeline & Owner Alerts](https://www.crmflowlab.com/services#crm-pipeline)
 
 ## What it does not do
 - It does not handle emergencies with AI. Gas smells, carbon monoxide alarms, active flooding, and no heat or cooling with a vulnerable person at home are escalated immediately to a named human. The service does not contact 911.
@@ -24,15 +34,16 @@
 - [Free Lead-Leak Audit](https://www.crmflowlab.com/free-lead-leak-audit): a free check of missed calls, response time, after-hours coverage, follow-up gaps and booking process, with a short written summary
 
 ## Pricing
-- Missed-Call Recovery: $297 a month plus $497 one-time setup. For shops where calls go to voicemail when everyone’s busy.
-- Full Follow-Up: $497 a month plus $997 one-time setup. For shops that also have slow replies and estimates nobody chased.
-- Multi-Location: from $797 a month plus from $1,497 one-time setup. For companies with more than one location, trade or on-call team.
+- Missed-Call Recovery: $297 a month plus $497 one-time setup. For shops where calls go to voicemail when everyone’s busy. Includes: Capture every lead, Reply in seconds, Emergency triage, Book the job, CRM pipeline. Up to 1,000 texts a month.
+- Full Follow-Up: $497 a month plus $997 one-time setup. For shops that also have slow replies and estimates nobody chased. Includes: Capture every lead, Reply in seconds, Emergency triage, Book the job, Estimate follow-up, Review requests, CRM pipeline. A monthly check-in on missed calls, replies and bookings. Up to 2,500 texts a month.
+- Multi-Location: from $797 a month plus from $1,497 one-time setup. For companies with more than one location, trade or on-call team. Includes: Capture every lead, Reply in seconds, Emergency triage, Book the job, Estimate follow-up, Past-customer reactivation, Review requests, CRM pipeline. A monthly check-in on missed calls, replies and bookings. Up to 5,000 texts a month.
 - Month to month with 30 days' notice. Carrier registration, phone provider charges and extra texts are passed on at cost.
 
 ## Key pages
 - [Home](https://www.crmflowlab.com/): what the service does and who it is for
-- [How it works and demo](https://www.crmflowlab.com/how-it-works): the recovery flow, example conversation, owner alerts and escalation rules
-- [Services](https://www.crmflowlab.com/services): missed-call recovery, AI lead follow-up, estimate follow-up, review requests and plan prices
+- [How it works and demo](https://www.crmflowlab.com/how-it-works): the short demo, the full-system video, an example conversation, owner alerts and escalation rules
+- [Services](https://www.crmflowlab.com/services): the five services in detail
+- [Pricing](https://www.crmflowlab.com/services#pricing): what each plan includes
 - [About](https://www.crmflowlab.com/about): who runs the company and how it works
 - [Contact](https://www.crmflowlab.com/contact): message form, booking calendar, email and phone
 
