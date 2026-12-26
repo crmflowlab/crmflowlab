@@ -28,6 +28,13 @@ In `site.config.mjs`, `TODO` shows a marked placeholder on the page and `null` h
 
 Plans live in `lib/pricing.mjs`. Change a number there and the Services page, home page FAQ, structured data and `llms.txt` all follow after `npm run build`.
 
+## Add a guide
+
+1. Add an entry to `guides` in `pages/resources.mjs`: `slug`, `og`, `title`, `seoTitle` (under 60 characters), `description` (under 160), `summary`, `sources`, `answer` (40 to 60 words), `body` (question-style `h2`s, each with an `id`) and `published`.
+2. Run `npm run images` for its share card, then `npm run verify` and `npm run e2e`.
+
+The Resources page, sitemap, `llms.txt`, contents list, article markup and "Keep reading" links follow by themselves.
+
 ## Videos
 
 The two site videos are drawn from the same mockups the pages use:

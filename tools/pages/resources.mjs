@@ -16,6 +16,8 @@ const SRC = {
 };
 const cite = (n) => `<sup><a href="#source-${n}" aria-label="Source ${n}">${n}</a></sup>`;
 
+/** Newest last. Set `published` (YYYY-MM-DD) on every new guide, and `updated` when you revise one. */
+/** @type {Array<{ slug: string, og: string, title: string, seoTitle: string, description: string, summary: string, sources: any[], answer: string, body: string, published?: string, updated?: string }>} */
 const guides = [
   {
     slug: 'what-happens-when-an-hvac-company-misses-a-call', og: 'guide-missed-call',
@@ -231,7 +233,7 @@ const guidePage = (g) => {
   const others = guides.filter((o) => o.slug !== g.slug);
   const page = {
     path, file: `resources/${g.slug}.html`, og: g.og, ogType: 'article', title: g.seoTitle, h1: g.title,
-    description: g.description, trail, sources: g.sources, published: site.published, updated: site.updated, bodyClass: 'page-guide',
+    description: g.description, trail, sources: g.sources, published: g.published ?? site.published, updated: g.updated ?? g.published ?? site.updated, bodyClass: 'page-guide',
   };
   const toc = [...g.body.matchAll(/<h2 id="([^"]+)">(.*?)<\/h2>/g)].map(([, id, t]) => `<li><a href="#${id}">${t}</a></li>`).join('');
   page.schema = [article(page)];
