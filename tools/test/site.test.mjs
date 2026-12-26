@@ -104,9 +104,11 @@ test('every video is embedded with controls, cover, captions and matching schema
       assert.match(h, new RegExp(`<video[^>]*data-video="${key}"[^>]*controls`));
       assert.ok(!/<video[^>]*autoplay/.test(h));
       assert.ok(existsSync(join(root, videos[key].posterWide)));
+      // Files are cached for 30 days: an address without a version mark would keep showing the old one
+      assert.ok(!/(videos\/|images\/video\/)[\w-]+\.(mp4|jpg)(?!\?v=)/.test(h), `${path} has a video or cover address without a version`);
       assert.ok(!h.includes('class="transcript"'), `${path} shows a video script`);
       assert.match(body(h), /[Nn]ot (a )?client result/);
-      const node = graph(h).find((n) => n['@type'] === 'VideoObject' && n.contentUrl === `${site.url}/${videos[key].file}`);
+      const node = graph(h).find((n) => n['@type'] === 'VideoObject' && n.contentUrl === `${site.url}${clip.src}`);
       assert.ok(node, `${path}: no schema for the ${key} video`);
       assert.ok(body(h).includes(videos[key].label), `${path}: the ${key} video has no visible label`);
       const s = Math.floor(clip.seconds); // players round down

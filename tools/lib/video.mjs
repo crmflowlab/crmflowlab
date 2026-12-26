@@ -35,7 +35,11 @@ export function loadVideo(root, key) {
   const buffer = readFileSync(path);
   const probe = probeMp4(buffer);
   if (!probe) throw new Error(`${video.file} is not a readable MP4`);
-  return { ...probe, key, bytes: buffer.length, version: createHash('sha256').update(buffer).digest('hex').slice(0, 8), tall: probe.height > probe.width };
+  const tall = probe.height > probe.width;
+  const cover = tall ? video.posterTall : video.posterWide;
+  // Files are cached for 30 days, so every address carries a mark that changes when the file does
+  const mark = (data) => createHash('sha256').update(data).digest('hex').slice(0, 8);
+  return { ...probe, key, bytes: buffer.length, tall, src: `/${video.file}?v=${mark(buffer)}`, poster: `/${cover}?v=${mark(readFileSync(join(root, cover)))}` };
 }
 
 const stamp = (s) => {
@@ -72,15 +76,14 @@ const iso = (s) => `PT${s >= 60 ? `${Math.floor(s / 60)}M` : ''}${s % 60}S`;
 export function videoSection(key, clip) {
   const video = videos[key];
   if (!clip) throw new Error(`${video.file} is missing`);
-  const poster = `/${clip.tall ? video.posterTall : video.posterWide}`;
   return `<div class="demo-block${clip.tall ? ' demo-block--tall' : ''}">
     <figure class="demo">
       <p class="video-label"><strong>${video.label}</strong> <time datetime="${iso(whole(clip))}"><span class="sr-only">Length </span>${clock(whole(clip))}</time></p>
       <div class="player-wrap">
-      <video class="player" data-video="${key}" controls playsinline preload="metadata" poster="${poster}" width="${clip.width}" height="${clip.height}" aria-label="${esc(video.title)}">
-        <source src="/${video.file}?v=${clip.version}" type="video/mp4" />${video.captions ? `
+      <video class="player" data-video="${key}" controls playsinline preload="metadata" poster="${clip.poster}" width="${clip.width}" height="${clip.height}" aria-label="${esc(video.title)}">
+        <source src="${clip.src}" type="video/mp4" />${video.captions ? `
         <track kind="captions" src="/${video.captions}" srclang="en" label="English" />` : ''}
-        <p>Your browser cannot play this video. <a href="/${video.file}">Download it</a>.</p>
+        <p>Your browser cannot play this video. <a href="${clip.src}">Download it</a>.</p>
       </video>
       </div>
       <figcaption>${video.note}</figcaption>
@@ -95,10 +98,10 @@ export function videoSchema(key, clip, pagePath) {
     '@id': `${site.url}${pagePath}#${key}-video`,
     name: video.title,
     description: video.description,
-    thumbnailUrl: [`${site.url}/${clip.tall ? video.posterTall : video.posterWide}`],
+    thumbnailUrl: [`${site.url}${clip.poster}`],
     uploadDate: video.uploadDate,
     duration: iso(whole(clip)),
-    contentUrl: `${site.url}/${video.file}`,
+    contentUrl: `${site.url}${clip.src}`,
     inLanguage: 'en-US',
     publisher: { '@id': `${site.url}/#organization` },
   };
