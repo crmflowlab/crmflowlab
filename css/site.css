@@ -154,15 +154,15 @@ sup a { padding: 0.35em 0.3em; }
 .demo figcaption, .caption { margin-top: 0.75rem; font-size: 0.9375rem; color: var(--steel); }
 h2 + .demo-block { margin-top: 1.75rem; }
 
-/* The eight stages: a numbered line in the hero, then a card for each */
+/* The nine stages: a numbered line in the hero, then a card for each */
 .rail { padding-bottom: clamp(2rem, 3vw, 2.5rem); }
 .page-home .hero-grid { padding-block: clamp(2rem, 3.4vw, 3rem) 1.75rem; }
-.rail ol { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 0.75rem; counter-reset: rail; list-style: none; }
+.rail ol { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 0.75rem; counter-reset: rail; list-style: none; }
 .rail li { counter-increment: rail; border-top: 3px solid var(--orange); }
 .rail a { display: block; height: 100%; padding: 0.625rem 0 0.375rem; color: var(--white); font-size: 0.9375rem; font-weight: 600; line-height: 1.3; text-decoration: none; }
 .rail a::before { content: counter(rail); display: block; font-size: 0.875rem; font-weight: 500; color: var(--steel-on-navy); }
 .rail a:hover { text-decoration: underline; }
-.stages { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4rem 1.75rem; list-style: none; }
+.stages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4rem 2.25rem; list-style: none; }
 .stages > li { display: grid; grid-template-rows: subgrid; grid-row: span 4; gap: 0; position: relative; padding-top: 1.375rem; border-top: 3px solid var(--navy); scroll-margin-top: 7rem; }
 .stage-n { position: absolute; top: -1.1875rem; left: 0; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--orange); border: 3px solid var(--navy); font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
 .stages h3 { margin-top: 0.75rem; font-size: 1.3125rem; }
@@ -174,6 +174,9 @@ h2 + .demo-block { margin-top: 1.75rem; }
 .pipe { position: relative; overflow-x: auto; background: var(--tint); border-top: 3px solid var(--navy); }
 .section--tint .pipe { background: var(--white); }
 .pipe > ol { display: grid; grid-template-columns: repeat(5, minmax(12.5rem, 1fr)); list-style: none; }
+.pipe-flow { display: none; min-width: 62.5rem; padding-top: 0.875rem; }
+.pipe-flow span { display: block; width: 20%; padding-inline: 0.875rem; font-size: 0.875rem; font-weight: 700; line-height: 1.75rem; }
+.pipe-flow span::before { content: ""; display: inline-block; width: 0.75rem; height: 0.75rem; margin-right: 0.5rem; border-radius: 50%; background: var(--orange); border: 2px solid var(--navy); vertical-align: -0.0625rem; }
 .pipe-col { padding: 1rem 0.875rem 1.25rem; }
 .pipe-col + .pipe-col { border-left: 1px solid #b9c5d2; }
 .pipe-head { display: flex; justify-content: space-between; margin-bottom: 0.875rem; font-weight: 700; }
@@ -256,8 +259,8 @@ h2 + .demo-block { margin-top: 1.75rem; }
 
 /* Plans */
 .plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 1.5rem; padding-top: 1.5rem; }
-/* Every plan shares the same rows, so the eight stages line up across the page. */
-.plan { position: relative; display: grid; grid-row: span 14; grid-template-rows: subgrid; padding: 1.75rem; background: var(--white); border-top: 6px solid var(--navy); }
+/* Every plan shares the same rows, so the nine stages line up across the page. */
+.plan { position: relative; display: grid; grid-row: span 15; grid-template-rows: subgrid; padding: 1.75rem; background: var(--white); border-top: 6px solid var(--navy); }
 .plan--pick { background: var(--navy); color: var(--white); border-top-color: var(--orange); }
 .plan h3 { font-size: 1.5rem; font-weight: 800; font-stretch: 110%; letter-spacing: -0.02em; }
 .plan-who { margin-top: 0.5rem; color: var(--steel); }
@@ -266,7 +269,7 @@ h2 + .demo-block { margin-top: 1.75rem; }
 .plan-setup { margin-top: 0.5rem; font-weight: 600; }
 .plan-pick { position: absolute; inset: auto 0 100%; padding: 0.5rem 1.75rem 0.375rem; background: var(--orange); color: var(--navy); font-weight: 700; }
 .plan ul { list-style: none; }
-.plan-stages { display: grid; grid-row: span 8; grid-template-rows: subgrid; margin-top: 1.25rem; border-top: 1px solid var(--rule); }
+.plan-stages { display: grid; grid-row: span 9; grid-template-rows: subgrid; margin-top: 1.25rem; border-top: 1px solid var(--rule); }
 .plan-stages li { position: relative; padding: 0.625rem 0 0.625rem 2rem; border-bottom: 1px solid var(--rule); line-height: 1.4; }
 .plan-stages strong { display: block; }
 .plan-stages span { font-size: 0.9375rem; color: var(--steel); }
@@ -450,25 +453,42 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
 .footer-legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--navy-line); }
 .footer-legal ul { display: flex; gap: 1.5rem; }
 
-.sticky-cta { display: none; }
 
-/* Conversation playback on the home page. The missed call, the text back and the first reply are part of the
-   first paint. Only what follows is delayed, by CSS alone, so nothing depends on the script arriving. */
+/* Conversation playback on the home page. The first four messages are part of the first paint. Only the answer
+   and the booking arrive after that, by CSS alone, so nothing depends on the script. */
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
-  #hero-phone .msg:nth-child(n + 4), .hero-ticket { animation: arrive 0.3s ease-out both; }
-  #hero-phone .msg:nth-child(4) { animation-delay: 0.9s; }
-  #hero-phone .msg:nth-child(5) { animation-delay: 2s; }
-  #hero-phone .msg:nth-child(6) { animation-delay: 3s; }
-  .hero-ticket { animation-delay: 3.8s; animation-duration: 0.4s; }
+  .btn { transition: background-color 0.15s, border-color 0.15s, color 0.15s; }
+  #hero-phone .msg:nth-child(n + 5), .hero-ticket { animation: arrive 0.3s ease-out both; }
+  #hero-phone .msg:nth-child(5) { animation-delay: 1s; }
+  #hero-phone .msg:nth-child(6) { animation-delay: 1.9s; }
+  .hero-ticket { animation-delay: 2.6s; animation-duration: 0.4s; }
+  /* One sample lead walks through the pipeline once, then rests in the last stage. */
+  .js .pipe-flow { display: block; }
+  .is-moving .pipe-flow span { animation: walk 4.8s ease-in-out both; }
+  /* Sections settle into place as they scroll in. Movement only: text stays fully readable, also in screenshots and print. */
+  @supports (animation-timeline: view()) {
+    .section-head, .stages > li, .pipe-figure, .sheet { animation: settle linear both; animation-timeline: view(); animation-range: entry 0% entry 8rem; }
+  }
 }
+@keyframes walk {
+  0%, 10% { transform: none; }
+  25%, 32% { transform: translateX(100%); }
+  47%, 54% { transform: translateX(200%); }
+  69%, 76% { transform: translateX(300%); }
+  92%, 100% { transform: translateX(400%); }
+}
+@keyframes settle { from { transform: translateY(16px); } }
 @keyframes arrive { from { opacity: 0; transform: translateY(10px); } }
 
 @media (max-width: 68rem) {
   .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 22rem); gap: 2.5rem; }
   .hero-ticket { position: relative; right: 1.5rem; bottom: auto; margin-top: -2.25rem; }
-  .rail ol { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .rail ol { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .stages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stages > li:last-child { grid-column: 1 / -1; }
+  .js .pipe-flow { display: none; } /* the board scrolls sideways here, so the walking lead would leave the screen */
+  .stages > li:last-child .ui--stages ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; }
   .hazard-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hazard--split { grid-template-columns: minmax(0, 1fr); }
   .hazard--split .ui { max-width: 26rem; }
@@ -520,8 +540,10 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
   .hero-stage figcaption { justify-content: flex-start; }
   .ledger > div, .contact-list > div, .guide-list li { grid-template-columns: minmax(0, 1fr); }
   .stages, .hazard-list, .hazard--split .hazard-list, .rules, .fit, .show, .founder, .field-row, .footer-grid { grid-template-columns: minmax(0, 1fr); }
-  .rail ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rail ol { gap: 0.5rem 0.625rem; }
+  .rail a { font-size: 0.875rem; }
   .stages { row-gap: 0; }
+  .stages > li:last-child .ui--stages ul { display: block; }
   .stages > li { display: block; padding: 0 0 2.75rem 2rem; margin-left: 1.125rem; border-top: 0; border-left: 3px solid var(--navy); }
   .stages > li:last-child { padding-bottom: 0; }
   .stage-n { top: -0.25rem; left: -1.25rem; }
@@ -542,26 +564,27 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
   .founder img { max-width: 16rem; }
   .hazard-list { gap: 1.5rem; }
 
-  /* Phones: the call to action moves to a docked bar. The page keeps the same amount of room free at its
-     end, and focus and anchor jumps stop above it. The script hides it next to anything you can operate. */
-  .header-cta { display: none; }
-  .has-bar { --bar: calc(3.75rem + env(safe-area-inset-bottom)); padding-bottom: var(--bar); background: #061325; }
-  .has-bar main { background: var(--white); }
-  html:has(.has-bar) { scroll-padding-bottom: 5rem; }
-  .sticky-cta:not([hidden]) { display: block; position: fixed; inset: auto 0 0; z-index: 25; height: var(--bar); padding: 0.5rem 1rem calc(0.5rem + env(safe-area-inset-bottom)); background: var(--navy); border-top: 1px solid var(--navy-line); }
-  .sticky-cta .btn { min-height: 2.75rem; padding-block: 0.5rem; font-size: 1rem; }
+  /* Phones: a compact button and an icon-only menu share the header, so nothing floats over the page. */
+  .header-in { gap: 0.625rem; }
+  .logo { gap: 0.5rem; }
+  .site-header .logo { font-size: 1.0625rem; }
+  .site-header .logo-mark { width: 32px; height: 32px; }
+  .header-cta { padding-inline: 0.75rem; }
+  .menu-btn { width: 2.75rem; padding: 0; justify-content: center; }
+  .menu-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
 
 @media (max-width: 22.5rem) {
   .wrap { width: calc(100% - 2rem); }
   .header-in { gap: 0.5rem; }
-  .logo { gap: 0.5rem; font-size: 1.0625rem; }
-  .logo-mark { width: 32px; height: 32px; }
+  .site-header .logo { gap: 0.375rem; font-size: 0.9375rem; }
+  .site-header .logo-mark { width: 28px; height: 28px; }
+  .header-cta { padding-inline: 0.5rem; font-size: 0.9375rem; }
 }
 
 @media (forced-colors: active) {
   .btn, .ticket, .tag, .sheet li::before { border: 1px solid; }
 }
 @media print {
-  .site-header, .site-footer, .sticky-cta, .closer, .toc { display: none; }
+  .site-header, .site-footer, .closer, .toc { display: none; }
 }

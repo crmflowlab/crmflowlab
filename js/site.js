@@ -113,26 +113,13 @@
     near.observe(booking);
   }
 
-  // Docked call to action on phones. It steps aside for anything a visitor can operate: buttons, videos, forms,
-  // the calendar, questions and the footer. It also hides while typing.
-  const sticky = /** @type {HTMLElement | null} */ (doc.querySelector('.sticky-cta'));
-  if (sticky) {
-    /** @type {Set<Element>} */
-    const visible = new Set();
-    let typing = false;
-    doc.body.classList.add('has-bar');
-    const update = () => {
-      const show = visible.size === 0 && !typing;
-      sticky.hidden = !show;
-    };
-    const watch = new IntersectionObserver((entries) => {
-      entries.forEach((x) => { if (x.isIntersecting) visible.add(x.target); else visible.delete(x.target); });
-      update();
-    });
-    doc.querySelectorAll('.hero-copy, .page-head h1, .form-card, .booking, .player, .pipe, .queue, summary, main .btn, main button, .site-footer').forEach((el) => watch.observe(el));
-    const isField = (/** @type {EventTarget | null} */ t) => t instanceof Element && t.matches('input, select, textarea');
-    doc.addEventListener('focusin', (e) => { if (isField(e.target)) { typing = true; update(); } });
-    doc.addEventListener('focusout', () => { typing = false; update(); });
+  // Pipeline: walk one sample lead through the stages the first time the board is on screen
+  const board = doc.querySelector('.pipe');
+  if (board && !calm) {
+    const seen = new IntersectionObserver((entries) => {
+      if (entries.some((x) => x.isIntersecting)) { seen.disconnect(); board.classList.add('is-moving'); }
+    }, { threshold: 0.4 });
+    seen.observe(board);
   }
 
   // Lead forms
