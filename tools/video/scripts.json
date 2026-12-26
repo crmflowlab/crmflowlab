@@ -1,0 +1,35 @@
+{
+  "demo": [
+    ["Your crew is on a job.", 0.35],
+    ["A homeowner calls.", 0.45],
+    ["Nobody answers.", 0.6],
+    ["What happens next?", 0.6],
+    ["Most people don't wait for voicemail.", 0.35],
+    ["They call the next company.", 0.9],
+    ["Now watch this.", 0.7],
+    ["The call is missed, and within seconds, they get a text:", 0.3],
+    ["Sorry we missed your call. Is this an emergency, or can we book you in?", 0.6],
+    ["They reply.", 0.8],
+    ["The system asks the right questions, offers a time, and confirms the job.", 1.9],
+    ["That's the difference between a missed call and a booked job.", 0.8],
+    ["Want to know where your company is losing calls?", 0.6],
+    ["Message CRM Flow Lab for a free lead-leak audit.", 1.8]
+  ],
+  "services": [
+    ["Jobs slip away in four places.", 0.35],
+    ["Here's how we close each one.", 0.7],
+    ["First, the missed call.", 0.45],
+    ["Every caller you miss gets a text within seconds.", 0.45],
+    ["Emergencies go straight to a person on your team.", 0.45],
+    ["Routine jobs get a time.", 1.0],
+    ["Second, the slow reply.", 0.45],
+    ["Website forms and messages get an answer right away, even at nine at night.", 1.0],
+    ["Third, the forgotten estimate.", 0.45],
+    ["Open quotes get a polite follow-up, and it stops as soon as the customer replies.", 1.0],
+    ["Fourth, the review nobody asked for.", 0.45],
+    ["After each finished job, every customer gets the same simple request.", 1.0],
+    ["And you see who still needs a call, in one list.", 1.1],
+    ["Not sure where to start?", 0.35],
+    ["Get a free lead-leak audit.", 1.8]
+  ]
+}

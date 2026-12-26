@@ -1,0 +1,157 @@
+{
+  "demo": {
+    "seconds": 44.782,
+    "cues": [
+      {
+        "text": "Your crew is on a job.",
+        "start": 0.7,
+        "end": 2.22
+      },
+      {
+        "text": "A homeowner calls.",
+        "start": 2.57,
+        "end": 3.931
+      },
+      {
+        "text": "Nobody answers.",
+        "start": 4.381,
+        "end": 5.624
+      },
+      {
+        "text": "What happens next?",
+        "start": 6.224,
+        "end": 7.448
+      },
+      {
+        "text": "Most people don't wait for voicemail.",
+        "start": 8.048,
+        "end": 10.117
+      },
+      {
+        "text": "They call the next company.",
+        "start": 10.467,
+        "end": 11.924
+      },
+      {
+        "text": "Now watch this.",
+        "start": 12.824,
+        "end": 13.906
+      },
+      {
+        "text": "The call is missed, and within seconds, they get a text:",
+        "start": 14.606,
+        "end": 17.822
+      },
+      {
+        "text": "Sorry we missed your call. Is this an emergency, or can we book you in?",
+        "start": 18.122,
+        "end": 22.527
+      },
+      {
+        "text": "They reply.",
+        "start": 23.127,
+        "end": 24.07
+      },
+      {
+        "text": "The system asks the right questions, offers a time, and confirms the job.",
+        "start": 24.87,
+        "end": 30.016
+      },
+      {
+        "text": "That's the difference between a missed call and a booked job.",
+        "start": 31.916,
+        "end": 35.372
+      },
+      {
+        "text": "Want to know where your company is losing calls?",
+        "start": 36.172,
+        "end": 38.982
+      },
+      {
+        "text": "Message CRM Flow Lab for a free lead-leak audit.",
+        "start": 39.582,
+        "end": 42.982
+      }
+    ]
+  },
+  "services": {
+    "seconds": 50.799,
+    "cues": [
+      {
+        "text": "Jobs slip away in four places.",
+        "start": 0.7,
+        "end": 2.863
+      },
+      {
+        "text": "Here's how we close each one.",
+        "start": 3.213,
+        "end": 4.889
+      },
+      {
+        "text": "First, the missed call.",
+        "start": 5.589,
+        "end": 6.826
+      },
+      {
+        "text": "Every caller you miss gets a text within seconds.",
+        "start": 7.276,
+        "end": 10.494
+      },
+      {
+        "text": "Emergencies go straight to a person on your team.",
+        "start": 10.944,
+        "end": 13.801
+      },
+      {
+        "text": "Routine jobs get a time.",
+        "start": 14.251,
+        "end": 15.995
+      },
+      {
+        "text": "Second, the slow reply.",
+        "start": 16.995,
+        "end": 18.542
+      },
+      {
+        "text": "Website forms and messages get an answer right away, even at nine at night.",
+        "start": 18.992,
+        "end": 24.099
+      },
+      {
+        "text": "Third, the forgotten estimate.",
+        "start": 25.099,
+        "end": 26.734
+      },
+      {
+        "text": "Open quotes get a polite follow-up, and it stops as soon as the customer replies.",
+        "start": 27.184,
+        "end": 32.513
+      },
+      {
+        "text": "Fourth, the review nobody asked for.",
+        "start": 33.513,
+        "end": 35.621
+      },
+      {
+        "text": "After each finished job, every customer gets the same simple request.",
+        "start": 36.071,
+        "end": 40.755
+      },
+      {
+        "text": "And you see who still needs a call, in one list.",
+        "start": 41.755,
+        "end": 44.501
+      },
+      {
+        "text": "Not sure where to start?",
+        "start": 45.601,
+        "end": 47.012
+      },
+      {
+        "text": "Get a free lead-leak audit.",
+        "start": 47.362,
+        "end": 48.999
+      }
+    ]
+  }
+}
