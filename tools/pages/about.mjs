@@ -19,11 +19,14 @@ export default () => ({
 
   <section class="section section--flush" id="founder" aria-labelledby="founder-h">
     <div class="wrap founder">
-      <img src="${site.founder.photo}" width="560" height="560" alt="${site.founder.name}, founder of CRM Flow Lab" />
+      <figure>
+        <img src="${site.founder.photo}" width="560" height="560" alt="${site.founder.name}, founder of CRM Flow Lab" />
+        <figcaption><strong>${site.founder.name}</strong> ${site.founder.role}</figcaption>
+      </figure>
       <div>
         <h2 id="founder-h">You deal with the person who builds it</h2>
         <p>CRM Flow Lab is run by ${site.founder.name}. He does the audits, designs the call flow with you and builds the system. There’s no sales team to hand you off to, so the person who made you a promise is the person who has to keep it.</p>
-        <p>We work remotely with companies across the United States. Our US mailing address is ${site.address.street}, ${site.address.city}, ${site.address.region} ${site.address.postalCode}.</p>
+        <p>He runs the business from Lahore, Pakistan, and works remotely with HVAC and plumbing companies across the United States. For calls and letters there’s a US phone number, <a href="tel:${site.phone.e164}"><span class="nb">${site.phone.display}</span></a>, and a US mailing address: ${site.address.street}, ${site.address.city}, ${site.address.region} ${site.address.postalCode}.</p>
         <p><a href="${site.social.linkedin}" rel="noopener">${site.founder.name} on LinkedIn</a></p>
       </div>
     </div>

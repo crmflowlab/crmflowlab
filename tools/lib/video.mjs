@@ -46,6 +46,7 @@ const stamp = (s) => {
 
 /** Exact cue times for the videos we made; for any other file, spread the lines across its length. */
 export function writeCaptions(root, key, seconds) {
+  if (!videos[key].captions) return;
   const made = timings[key];
   let cues = made.cues;
   if (seconds && Math.abs(seconds - made.seconds) > 1) {
@@ -63,7 +64,10 @@ export function writeCaptions(root, key, seconds) {
   writeFileSync(out, `WEBVTT\n\n${cues.map((c, i) => `${i + 1}\n${stamp(c.start)} --> ${stamp(c.end)}\n${c.text}`).join('\n\n')}\n`);
 }
 
-const spoken = (s) => (s < 60 ? `${Math.round(s)} seconds` : `${Math.floor(s / 60)} min ${Math.round(s % 60)} sec`);
+/** Whole seconds, rounded down, because that is what every player shows. */
+const whole = (clip) => Math.floor(clip.seconds);
+const clock = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+const iso = (s) => `PT${s >= 60 ? `${Math.floor(s / 60)}M` : ''}${s % 60}S`;
 
 export function videoSection(key, clip) {
   const video = videos[key];
@@ -71,11 +75,11 @@ export function videoSection(key, clip) {
   const poster = `/${clip.tall ? video.posterTall : video.posterWide}`;
   return `<div class="demo-block${clip.tall ? ' demo-block--tall' : ''}">
     <figure class="demo">
-      <p class="video-label"><strong>${video.label}</strong> <span>${spoken(clip.seconds)}</span></p>
+      <p class="video-label"><strong>${video.label}</strong> <time datetime="${iso(whole(clip))}"><span class="sr-only">Length </span>${clock(whole(clip))}</time></p>
       <div class="player-wrap">
       <video class="player" data-video="${key}" controls playsinline preload="metadata" poster="${poster}" width="${clip.width}" height="${clip.height}" aria-label="${esc(video.title)}">
-        <source src="/${video.file}?v=${clip.version}" type="video/mp4" />
-        <track kind="captions" src="/${video.captions}" srclang="en" label="English" />
+        <source src="/${video.file}?v=${clip.version}" type="video/mp4" />${video.captions ? `
+        <track kind="captions" src="/${video.captions}" srclang="en" label="English" />` : ''}
         <p>Your browser cannot play this video. <a href="/${video.file}">Download it</a>.</p>
       </video>
       </div>
@@ -86,7 +90,6 @@ export function videoSection(key, clip) {
 
 export function videoSchema(key, clip, pagePath) {
   const video = videos[key];
-  const s = Math.round(clip.seconds);
   return {
     '@type': 'VideoObject',
     '@id': `${site.url}${pagePath}#${key}-video`,
@@ -94,7 +97,7 @@ export function videoSchema(key, clip, pagePath) {
     description: video.description,
     thumbnailUrl: [`${site.url}/${clip.tall ? video.posterTall : video.posterWide}`],
     uploadDate: video.uploadDate,
-    duration: `PT${s >= 60 ? `${Math.floor(s / 60)}M` : ''}${s % 60}S`,
+    duration: iso(whole(clip)),
     contentUrl: `${site.url}/${video.file}`,
     inLanguage: 'en-US',
     publisher: { '@id': `${site.url}/#organization` },

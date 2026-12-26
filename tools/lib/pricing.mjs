@@ -62,9 +62,12 @@ export const plans = [
 /** Said the same way beside the plans and in the FAQ. */
 const EXACT = 'We confirm it in writing after the audit, before you commit to anything.';
 
-const stageLine = (plan, { id, name }) => (plan.stages[id]
-  ? `<li class="has"><strong>${name}</strong><span>${plan.stages[id]}</span></li>`
-  : `<li class="hasnt"><strong>${name}</strong><span>Not included</span></li>`);
+const stageLine = (plan, { id, name: plain }) => {
+  const name = plain.replace('follow-up', '<bdi class="nb">follow-up</bdi>');
+  return plan.stages[id]
+    ? `<li class="has"><strong>${name}</strong><span>${plan.stages[id]}</span></li>`
+    : `<li class="hasnt"><strong>${name}</strong><span>Not included</span></li>`;
+};
 
 export const pricingSection = () => `<section class="section section--tint" id="pricing" aria-labelledby="pricing-h">
     <div class="wrap">
@@ -79,7 +82,8 @@ export const pricingSection = () => `<section class="section section--tint" id="
           <p class="plan-who">${p.who}</p>
           <p class="plan-price">${p.from ? '<span>From</span> ' : ''}<strong>${usd(p.month)}</strong> <span>a month</span></p>
           <p class="plan-setup">${p.from ? 'From ' : ''}${usd(p.setup)} one-time setup</p>
-          <ul class="plan-stages">${stages.map((st) => stageLine(p, st)).join('')}</ul>
+          <button type="button" class="plan-more" aria-expanded="false" aria-controls="stages-${p.id}">What each stage includes</button>
+          <ul class="plan-stages" id="stages-${p.id}">${stages.map((st) => stageLine(p, st)).join('')}</ul>
           <ul class="plan-extras">${p.extras.map((i) => `<li>${i}</li>`).join('')}</ul>
           <a class="btn ${p.pick ? 'btn--primary' : 'btn--line'}" href="${cta.href}" data-track="audit_cta_click" data-where="plan-${p.id}">${esc(cta.label)}</a>
         </div>`).join('\n        ')}
@@ -96,7 +100,7 @@ export const pricingSection = () => `<section class="section section--tint" id="
   </section>`;
 
 /** Short price answer for FAQs. `href` points at the plans on the page it is shown on. */
-export const priceAnswer = (href = '/services#pricing') => `<p>Plans start at ${usd(plans[0].month)} a month plus a ${usd(plans[0].setup)} one-time setup for Missed-Call Recovery. Full Follow-Up, which adds texts, website forms, direct messages, estimate follow-up and review requests, is ${usd(plans[1].month)} a month plus ${usd(plans[1].setup)} setup. There’s no long contract, and we confirm your exact price in writing after the audit, before you commit to anything. We don’t guarantee more booked jobs. <a href="${href}">See what each plan includes</a>.</p>`;
+export const priceAnswer = (href = '/services#pricing') => `<p>Plans start at ${usd(plans[0].month)} a month plus a ${usd(plans[0].setup)} one-time setup for Missed-Call Recovery. Full Follow-Up, which adds texts, website forms, direct messages, estimate follow-up and review requests, is ${usd(plans[1].month)} a month plus ${usd(plans[1].setup)} setup. Multi-Location, for companies with more than one location, trade or on-call team, starts from ${usd(plans[2].month)} a month plus ${usd(plans[2].setup)} setup. There’s no long contract, and we confirm your exact price in writing after the audit, before you commit to anything. We don’t guarantee more booked jobs. <a href="${href}">See what each plan includes</a>.</p>`;
 
 export const offerCatalog = () => ({
   '@type': 'OfferCatalog',

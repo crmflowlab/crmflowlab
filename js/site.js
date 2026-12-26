@@ -40,6 +40,9 @@
   doc.addEventListener('click', (e) => {
     const a = /** @type {Element} */ (e.target).closest('a[href]');
     if (!a) return;
+    // Glide only for links within the page. Arriving from another page lands on the spot at once.
+    const link = /** @type {HTMLAnchorElement} */ (a);
+    if (link.hash && link.pathname === location.pathname) doc.documentElement.classList.add('smooth');
     const event = a.getAttribute('data-track');
     const href = a.getAttribute('href') || '';
     if (event) track(event, { location: a.getAttribute('data-where') || 'inline' });
@@ -81,6 +84,23 @@
       ours = false;
     });
     v.addEventListener('ended', () => track('video_complete', { video: name, started: mode }), { once: true });
+
+    // A clear play button on the cover: when nothing starts by itself, and again when the video has finished
+    const big = doc.createElement('button');
+    big.type = 'button';
+    big.className = 'play-btn';
+    big.hidden = auto;
+    big.innerHTML = '<svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true" focusable="false"><path d="M7 4.500v15L20 12z" fill="currentColor"/></svg><span class="sr-only">Play video</span>';
+    v.after(big);
+    big.addEventListener('click', () => { v.muted = false; v.play(); v.focus(); });
+    v.addEventListener('playing', () => { big.hidden = true; });
+    let finished = false;
+    v.addEventListener('ended', () => {
+      finished = true; // it has played once, so it doesn't start by itself again
+      v.muted = false;
+      v.load(); // back to the cover and 0:00
+      big.hidden = false;
+    });
     if (!auto) return;
 
     const button = doc.createElement('button');
@@ -110,7 +130,7 @@
     const start = () => {
       const watch = new IntersectionObserver((entries) => {
         const on = entries[entries.length - 1].isIntersecting;
-        if (tookOver || v.ended) return;
+        if (tookOver || finished) return;
         if (on && v.paused) {
           v.muted = true;
           ours = true;
@@ -118,22 +138,26 @@
           v.play().then(() => {
             button.hidden = tookOver;
             if (!v.dataset.counted) { v.dataset.counted = '1'; track('video_autoplay', { video: name }); }
-          }, () => { ours = false; v.muted = false; mode = 'click'; tookOver = true; }); // for example low power mode on an iPhone
+          }, () => { ours = false; v.muted = false; mode = 'click'; tookOver = true; big.hidden = false; }); // for example low power mode on an iPhone
         } else if (!on && !v.paused) {
           ours = true;
           v.pause();
         }
-      }, { threshold: 0.35 });
+      }, { threshold: 0.25 });
       watch.observe(v);
     };
     // Let the page itself finish first
     if (doc.readyState === 'complete') start(); else window.addEventListener('load', start, { once: true });
   });
 
-  // Booking calendar (Cal.com). Nothing is requested until someone scrolls close to it.
+  // Booking calendar (Cal.com). Nothing is requested until someone uses the page and is heading towards it. It starts
+  // well before it is on screen, so it is usually ready on arrival.
   const booking = /** @type {HTMLElement | null} */ (doc.querySelector('.booking[data-cal]'));
   if (booking) {
+    let loading = false;
     const load = () => {
+      if (loading) return;
+      loading = true;
       const w = /** @type {any} */ (window);
       // Cal.com's own queue: calls made before its script arrives are replayed when it does.
       const cal = w.Cal = w.Cal || function (/** @type {any[]} */ ...args) {
@@ -151,19 +175,39 @@
       script.src = 'https://app.cal.com/embed/embed.js';
       script.async = true;
       const wait = booking.querySelector('.booking-wait');
-      script.onerror = () => { if (wait) wait.textContent = 'The calendar couldn’t load here. Use the link below to see open times.'; };
+      script.onerror = () => { if (wait) { wait.className = 'booking-failed'; wait.textContent = 'The calendar couldn’t load here. Use the link below to see open times.'; } };
       doc.head.append(script);
       cal('init', 'book', { origin: 'https://app.cal.com' });
       cal.ns.book('inline', { elementOrSelector: booking, calLink: booking.dataset.cal, config: { layout: 'month_view', theme: 'light' } });
-      cal.ns.book('ui', { theme: 'light', layout: 'month_view', cssVarsPerTheme: { light: { 'cal-brand': '#0A1B30' } } });
+      // Narrow boxes skip Cal.com's own description, which repeats the page and pushes the dates out of view
+      const narrow = booking.clientWidth < 768;
+      cal.ns.book('ui', { theme: 'light', layout: 'month_view', hideEventTypeDetails: narrow, cssVarsPerTheme: { light: { 'cal-brand': '#0A1B30' } } });
       cal.ns.book('on', { action: 'linkReady', callback: () => { if (wait) wait.remove(); } });
       cal.ns.book('on', { action: 'bookingSuccessful', callback: () => track('book_appointment', { method: 'calendar' }) });
     };
     const near = new IntersectionObserver((entries) => {
       if (entries.some((x) => x.isIntersecting)) { near.disconnect(); load(); }
-    }, { rootMargin: '250px 0px' });
-    near.observe(booking);
+    }, { rootMargin: '1000px 0px' });
+    const used = ['scroll', 'pointerdown', 'keydown', 'touchstart'];
+    const arm = () => { used.forEach((e) => window.removeEventListener(e, arm)); near.observe(booking); };
+    used.forEach((e) => window.addEventListener(e, arm, { passive: true }));
+    doc.querySelectorAll('a[href="#book"]').forEach((a) => a.addEventListener('click', load));
+    if (location.hash === '#book') load();
   }
+
+  // On phones the plans and the FAQ start short. Everything is in the page, one tap away.
+  doc.querySelectorAll('.plan-more').forEach((b) => b.addEventListener('click', () => {
+    const plan = /** @type {HTMLElement} */ (b.closest('.plan'));
+    const open = plan.classList.toggle('is-open');
+    b.setAttribute('aria-expanded', String(open));
+    b.textContent = open ? 'Show less' : 'What each stage includes';
+  }));
+  doc.querySelectorAll('.faq-more').forEach((b) => b.addEventListener('click', () => {
+    const list = /** @type {HTMLElement} */ (b.closest('.faq'));
+    list.classList.add('is-all');
+    const next = /** @type {HTMLElement | null} */ (list.querySelector('details:nth-of-type(7) summary'));
+    if (next) next.focus({ preventScroll: true });
+  }));
 
   // Pipeline: walk one sample lead through the stages the first time the board is on screen
   const board = doc.querySelector('.pipe');
@@ -198,8 +242,7 @@
     if (!out) return;
     out.textContent = message;
     out.hidden = !message;
-    if (message) el.setAttribute('aria-invalid', 'true');
-    else el.removeAttribute('aria-invalid');
+    el.setAttribute('aria-invalid', String(Boolean(message)));
   }
 
   /** @type {NodeListOf<HTMLFormElement>} */ (doc.querySelectorAll('form[data-lead-form]')).forEach((form) => {
@@ -214,8 +257,8 @@
     let busy = false;
 
     fields.forEach((el) => {
-      el.addEventListener('blur', () => { if (el.value.trim() || el.hasAttribute('aria-invalid')) setError(el, problemWith(el)); });
-      el.addEventListener('input', () => { if (el.hasAttribute('aria-invalid') && !problemWith(el)) setError(el, ''); });
+      el.addEventListener('blur', () => { if (el.value.trim() || el.getAttribute('aria-invalid') === 'true') setError(el, problemWith(el)); });
+      el.addEventListener('input', () => { if (el.getAttribute('aria-invalid') === 'true' && !problemWith(el)) setError(el, ''); });
     });
 
     /** The visitor's answers as a ready-to-send email, so nothing typed is ever lost. */

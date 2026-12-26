@@ -36,8 +36,9 @@ export default ({ clips }) => ({
 
   <section class="section section--flush" id="demo" aria-labelledby="demo-h">
     <div class="wrap">
-      <h2 id="demo-h">Watch the demo</h2>
+      <h2 id="demo-h" class="sr-only">Follow one call from ring to booked job</h2>
       ${videoSection('demo', clips.demo)}
+      <p class="section-link">This one follows a single caller. <a href="/#demo">Watch the full system, end to end</a></p>
     </div>
   </section>
 
@@ -115,7 +116,7 @@ export default ({ clips }) => ({
         <p class="lead">A booked job isn’t the end of it. Estimates need chasing, finished jobs need a review request, and every lead needs a place where you can see it. This is that place.</p>
       </div>
       ${ui.pipelineBoard()}
-      <p class="section-link"><a href="/#demo">Watch the full-system video</a> or <a href="/services">read about each service</a></p>
+      <p class="section-link"><a href="/services">Read about each service</a></p>
     </div>
   </section>
 

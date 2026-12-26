@@ -37,7 +37,7 @@ const privacy = shell({
     <h2>What is collected automatically</h2>
     <p>We use Google Analytics to understand how the site is used. It sets cookies and collects information such as pages visited, approximate location, browser and device type. We also count actions such as clicking a button, a video playing or sending a form. We don’t send your name, email, phone number or message to Google Analytics.</p>
     <p>Our hosting provider, Cloudflare, processes technical data such as IP addresses to deliver the site and protect it from abuse.</p>
-    <p><strong>Booking a call:</strong> our calendar is provided by Cal.com. It loads when you scroll to it, and it may set cookies it needs to work. What you enter there goes to Cal.com and to us, and is used to hold the call. Calls take place on Google Meet.</p>
+    <p><strong>Booking a call:</strong> our calendar is provided by Cal.com. It loads when you scroll towards it, and it may set cookies it needs to work. What you enter there goes to Cal.com and to us, and is used to hold the call. Calls take place on Google Meet.</p>
     <p>This site doesn’t use advertising cookies or live chat tools.</p>
     <h2>How we use it</h2>
     <ul>

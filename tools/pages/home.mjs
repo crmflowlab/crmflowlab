@@ -15,6 +15,11 @@ const questions = [
     '<p>They get the same text within seconds, at any hour. Routine jobs are offered your next open times. Emergencies go straight to the person you’ve named as on call. In the morning, your callback queue shows who called, what they need and what has already been handled.</p>'],
   ['How are gas smells, carbon monoxide alarms and flooding handled?',
     '<p>They leave the automated conversation and go to a named person on your team immediately. Gas smells, carbon monoxide alarms, active flooding, and no heat or cooling with a vulnerable person at home all follow this rule. For gas and carbon monoxide, the caller is told to get out and call 911 first. The AI never diagnoses or handles an emergency.</p>'],
+  ['How much does it cost?', priceAnswer('#pricing')],
+  ['Can you guarantee more booked jobs?',
+    '<p>No. We can make sure missed callers hear from you quickly and that nobody drops off the list. How many of them book depends on your prices, your schedule and what they need. We’ll measure it with you, so you can see for yourself.</p>'],
+  ['What does the free Lead-Leak Audit cover?',
+    '<p>The audit covers missed calls, response time, after-hours coverage, follow-up gaps and your booking process. You get a short written summary of what we found and which leak to fix first. It’s free, and you don’t have to buy anything to get it.</p>'],
   ['When does a human take over?',
     '<p>A person takes over in every emergency, whenever the caller asks for one, and whenever the system isn’t sure what the caller means. Pricing questions and complaints also go to your team. You decide who gets each kind of alert, and anyone on your team can step into a conversation.</p>'],
   ['Will callers know they are texting an automated assistant?',
@@ -31,11 +36,6 @@ const questions = [
     '<p>You see three things: a text for each booked job, an immediate alert for each emergency, and the pipeline with its callback queue. The queue lists everyone who still needs a person, most urgent first. If it’s empty, nobody is waiting on you.</p>'],
   ['What does setup involve, and how long does it take?',
     '<p>Setup needs your business number, your schedule, the jobs and areas you cover, and the names of your on-call people. The timeline depends mostly on your phone provider and on business text registration, which US carriers require and which can take several business days or longer to approve. You’ll get a written timeline before you commit to anything.</p>'],
-  ['What does the free Lead-Leak Audit cover?',
-    '<p>The audit covers missed calls, response time, after-hours coverage, follow-up gaps and your booking process. You get a short written summary of what we found and which leak to fix first. It’s free, and you don’t have to buy anything to get it.</p>'],
-  ['How much does it cost?', priceAnswer('#pricing')],
-  ['Can you guarantee more booked jobs?',
-    '<p>No. We can make sure missed callers hear from you quickly and that nobody drops off the list. How many of them book depends on your prices, your schedule and what they need. We’ll measure it with you, so you can see for yourself.</p>'],
 ];
 
 export default ({ clips }) => ({
@@ -50,7 +50,7 @@ export default ({ clips }) => ({
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <h1>Your next job is calling. <span>Make sure someone answers.</span></h1>
-        <p class="lead">CRM Flow Lab builds complete follow-up systems for HVAC and plumbing companies. Every call, text, website form and message gets a reply within seconds. Jobs get booked, estimates get followed up, and every lead stays in one pipeline.</p>
+        <p class="lead">CRM Flow Lab builds complete follow-up systems for HVAC and plumbing companies. Every call, text, website form and message gets a reply within seconds. <span class="lead-more">Jobs get booked, estimates get followed up, and every lead stays in one pipeline.</span></p>
         <div class="btn-row">
           ${ctaButton('hero')}
           <a class="btn btn--ghost" href="#demo" data-track="demo_click">Watch the Demo</a>

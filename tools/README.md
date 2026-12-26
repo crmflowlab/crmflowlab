@@ -37,7 +37,7 @@ The Resources page, sitemap, `llms.txt`, contents list, article markup and "Keep
 
 ## Videos
 
-`videos/crm-flow-lab-full-system.mp4` was supplied by the owner. Its cover, `images/video/full-system-cover.jpg`, is a frame from the same file. Its spoken lines and caption times are the `system` entry in `video/timings.json`, so update that entry if the file is ever replaced. On 27 December 2026 two things in his file were corrected on request: the Calls card says “Missed calls get a text back in seconds” (it said “Answered, or recovered instantly”, which the service doesn’t do), and card text no longer shows before its card. A new export from him needs the same two fixes.
+`videos/crm-flow-lab-full-system.mp4` was supplied by the owner. Its cover, `images/video/full-system-cover.jpg`, is a frame from the same file. It has captions in the picture, so it gets no caption track (`captions: null` in `site.config.mjs`). If a version without them ever replaces it, set `captions` to `captions/crm-flow-lab-full-system.en.vtt` and check the `system` times in `video/timings.json`. On 27 December 2026 two things in his file were corrected on request: the Calls card says “Missed calls get a text back in seconds” (it said “Answered, or recovered instantly”, which the service doesn’t do), and card text no longer shows before its card. A new export from him needs the same two fixes.
 
 The other two (`demo` and `services`) are drawn from the same mockups the pages use:
 
