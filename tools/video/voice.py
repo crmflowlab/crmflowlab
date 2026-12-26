@@ -1,6 +1,7 @@
 """Speak each script line, then write one narration track per video and the exact start and end of every line.
 
-Usage: python3 voice.py <folder with kokoro-v1.0.onnx and voices-v1.0.bin> <work folder>
+Usage: python3 voice.py <folder with kokoro-v1.0.onnx and voices-v1.0.bin> <work folder> [names...]
+Without names it speaks every script. Timings of the others are kept as they are.
 """
 import json, sys
 from pathlib import Path
@@ -12,8 +13,10 @@ here = Path(__file__).parent
 work.mkdir(parents=True, exist_ok=True)
 tts = Kokoro(str(models / "kokoro-v1.0.onnx"), str(models / "voices-v1.0.bin"))
 SPOKEN = {"CRM Flow Lab": "C R M Flow Lab"}
-timings = {}
-for name, lines in json.loads((here / "scripts.json").read_text()).items():
+scripts = json.loads((here / "scripts.json").read_text())
+timings = json.loads((here / "timings.json").read_text())
+for name in sys.argv[3:] or scripts:
+    lines = scripts[name]
     rate, t, parts, cues = 24000, 0.7, [np.zeros(int(0.7 * 24000), np.float32)], []
     for text, gap in lines:
         say = text

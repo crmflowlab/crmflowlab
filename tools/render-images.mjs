@@ -5,6 +5,7 @@ import { chromium } from 'playwright';
 import { pages, root } from './build.mjs';
 import { site } from './site.config.mjs';
 import * as ui from './lib/mockups.mjs';
+import { stages } from './lib/stages.mjs';
 import { esc } from './lib/html.mjs';
 
 const css = readFileSync(join(root, 'css/site.css'), 'utf8')
@@ -23,21 +24,29 @@ const card = (title) => doc(1200, 630, `
 .copy h1{font-size:${title.length > 62 ? 52 : 62}px;line-height:1.05;text-wrap:balance}
 .copy p{font-size:25px;line-height:1.35;color:#b9c7d8;text-wrap:balance}
 .phone{width:330px;zoom:1.02}`,
-`<div class="card"><div class="copy">${brand}<h1>${esc(title)}</h1><p>Missed-call recovery for HVAC and plumbing companies</p></div>${ui.phone(ui.heroThread, { label: 'Example' })}</div>`);
+`<div class="card"><div class="copy">${brand}<h1>${esc(title)}</h1><p>The follow-up system for HVAC and plumbing companies</p></div>${ui.phone(ui.heroThread, { label: 'Example' })}</div>`);
 
 const coverWide = doc(1280, 720, `
-.cover{display:grid;grid-template-columns:1fr 372px 300px;gap:44px;align-items:center;height:720px;padding:0 60px}
-h1{font-size:60px;line-height:1.05;margin-top:36px}
-.phone{width:372px}
-.ticket{zoom:1.12}`,
-`<div class="cover"><div>${brand}<h1>Missed call to booked job</h1></div>${ui.phone(ui.heroThread.slice(0, 4), { label: 'Example' })}${ui.ticket()}</div>`);
+.cover{display:grid;grid-template-columns:1fr 372px;gap:64px;align-items:center;height:720px;padding:0 110px 0 72px}
+h1{font-size:78px;line-height:1.02;margin-top:40px}
+p.sub{margin-top:26px;font-size:30px;line-height:1.35;color:#b9c7d8}
+.phone{width:372px;zoom:1.25}`,
+`<div class="cover"><div>${brand}<h1>You miss a call. Then what?</h1><p class="sub">The short demo: one missed call</p></div>${ui.phone(ui.heroThread.slice(0, 2), { label: 'Example' })}</div>`);
+
+const coverSystem = doc(1280, 720, `
+.cover{display:grid;grid-template-columns:1fr 560px;gap:56px;align-items:center;height:720px;padding:0 64px}
+h1{font-size:64px;line-height:1.03;margin-top:36px}
+ol{display:grid;grid-template-columns:1fr 1fr;gap:1px;list-style:none;counter-reset:c;background:#cfd8e2;color:#0a1b30;border-radius:6px;overflow:hidden}
+li{counter-increment:c;background:#fff;padding:22px 22px 24px;font-size:25px;font-weight:700;line-height:1.2;min-height:112px}
+li::before{content:counter(c);display:grid;place-items:center;width:34px;height:34px;margin-bottom:10px;border-radius:50%;background:#ff6a13;font-size:19px}`,
+`<div class="cover"><div>${brand}<h1>First call to <span class="nb">five-star</span> review</h1></div><ol>${stages.map((s) => `<li>${s.name}</li>`).join('')}</ol></div>`);
 
 const coverTall = doc(720, 1280, `
 .cover{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;height:1280px;padding:64px 56px}
 h1{font-size:76px;line-height:1.03}
 .phone{width:352px;margin:0 auto;zoom:1.35}
 .ticket{align-self:flex-end;width:300px;zoom:1.25}`,
-`<div class="cover">${brand}<h1>Missed call to booked job</h1>${ui.phone(ui.heroThread.slice(0, 3), { label: 'Example' })}${ui.ticket()}</div>`);
+`<div class="cover">${brand}<h1>You miss a call. Then what?</h1>${ui.phone(ui.heroThread.slice(0, 2), { label: 'Example' })}<p style="font-size:34px;color:#b9c7d8">The short demo</p></div>`);
 
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
 const shoot = async (w, h, html, file, type = 'jpeg') => {
@@ -66,6 +75,7 @@ li{counter-increment:c;display:flex;align-items:center;gap:20px;padding:24px 26p
 li+li{border-top:1px solid #cfd8e2}
 li::before{content:counter(c);flex:none;display:grid;place-items:center;width:42px;height:42px;border:3px solid #0a1b30;font-size:22px}`,
 `<div class="cover"><div>${brand}<h1>Four places jobs slip away</h1></div><ol><li>The missed call</li><li>The slow reply</li><li>The forgotten estimate</li><li>The review nobody asked for</li></ol></div>`);
+await shoot(1280, 720, coverSystem, 'images/video/full-system-cover.jpg');
 await shoot(1280, 720, coverServices, 'images/video/crm-flow-lab-services-poster.jpg');
 await shoot(720, 1280, coverTall, 'images/video/missed-call-recovery-demo-poster-vertical.jpg');
 
@@ -82,4 +92,4 @@ const head = Buffer.alloc(22);
 head.writeUInt16LE(1, 2); head.writeUInt16LE(1, 4); head[6] = 32; head[7] = 32;
 head.writeUInt16LE(1, 10); head.writeUInt16LE(32, 12); head.writeUInt32LE(png.length, 14); head.writeUInt32LE(22, 18);
 writeFileSync(join(root, 'favicon.ico'), Buffer.concat([head, png]));
-console.log(`Rendered ${seen.size} share cards, 3 video covers and 5 icons.`);
+console.log(`Rendered ${seen.size} share cards, 4 video covers and 5 icons.`);

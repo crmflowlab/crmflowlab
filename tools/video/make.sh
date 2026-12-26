@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Build both site videos. Usage: ./make.sh <folder with the Kokoro model> <work folder> [demo|services]
+# Build the site videos. Usage: ./make.sh <folder with the Kokoro model> <work folder> [demo|services]
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd); models=$1; work=$2; only=${3:-"demo services"}
 out="$here/../../videos"; mkdir -p "$work" "$out"
-[ -f "$work/services-voice.wav" ] || python3 "$here/voice.py" "$models" "$work"
+for v in $only; do [ -f "$work/$v-voice.wav" ] || python3 "$here/voice.py" "$models" "$work" "$v"; done
 declare -A file=([demo]=crm-flow-lab-demo [services]=crm-flow-lab-services)
 for v in $only; do
   [ -f "$work/$v-part1.mp4" ] || node "$here/film.mjs" "$v" "$work"

@@ -1,5 +1,5 @@
 /**
- * Films the two site videos from the same mockups the pages use.
+ * Films the demo and services videos from the same mockups the pages use.
  * Usage: node video/film.mjs <demo|services> <work folder> [--stills t1,t2,...]
  */
 import { spawn } from 'node:child_process';
@@ -48,22 +48,21 @@ const films = {
     const threadTo = at(11) - 0.2;
     return [
       // Crew busy, phone ringing
-      left(at(0) - 0.35, at(3) - 0.15, 'Your crew is<br>on a job.', 150),
+      left(-1, at(3) - 0.15, 'Your crew is<br>on a job.', 150),
       show(at(0) + 0.5, at(3) - 0.15, 'left:120px;top:470px;width:820px', `<ul class="board">
         <li><b>Mike</b><span>On a roof until 3:30</span></li><li><b>Dana</b><span>With a customer</span></li><li><b>Office</b><span>On another line</span></li></ul>`),
-      phoneShell(0.1, at(2) + 0.25, `<div class="call"><p>Incoming call</p><strong>(215) 555-0142</strong><div class="ring"><i></i><i></i><i></i><svg viewBox="0 0 120 120"><rect width="120" height="120" rx="36" fill="#FF6A13"/><path d="M42 30l12 20-9 8c4 10 10 16 20 20l8-9 19 12c0 10-8 17-17 16C52 94 27 69 24 46c-1-9 7-17 18-16z" fill="#0A1B30"/></svg></div><div class="call-btns"><span class="no">Decline</span><span class="yes">Answer</span></div></div>`, 'cut'),
+      phoneShell(-1, at(2) + 0.25, `<div class="call"><p>Incoming call</p><strong>(215) 555-0142</strong><div class="ring"><i></i><i></i><i></i><svg viewBox="0 0 120 120"><rect width="120" height="120" rx="36" fill="#FF6A13"/><path d="M42 30l12 20-9 8c4 10 10 16 20 20l8-9 19 12c0 10-8 17-17 16C52 94 27 69 24 46c-1-9 7-17 18-16z" fill="#0A1B30"/></svg></div><div class="call-btns"><span class="no">Decline</span><span class="yes">Answer</span></div></div>`, 'cut'),
       phoneShell(at(2) + 0.25, at(4) - 0.15, `<div class="call call--missed"><p>Missed call</p><strong>(215) 555-0142</strong><div class="big-missed">${ui.ICON.missed}</div><p>2:14 PM</p></div>`, 'cut'),
       left(at(3) - 0.05, at(4) - 0.15, 'What happens<br>next?', 380),
       // The next company
       left(at(4) - 0.1, at(5) - 0.1, 'Most people<br>don’t wait for voicemail.', 340),
-      left(at(5), at(6) - 0.1, 'They call the<br>next company.', 380),
+      left(at(5), at(6) - 0.23, 'They call the<br>next company.', 380),
       phoneShell(at(4) - 0.15, at(6) - 0.1, `<div class="search"><p class="search-q">plumber near me</p>
         <div class="hit"><b>Your company</b><span class="out">Called. No answer.</span></div>
         <div class="hit hit--next"><b>Another plumber</b><span class="k2" data-in="${at(5) + 0.35}">Calling now</span></div>
         <div class="hit"><b>A third plumber</b><span>Open now</span></div></div>`, 'cut'),
       // Beat
-      show(at(6) - 0.1, at(7) - 0.15, 'inset:0;background:#ff6a13', '', 'cut'),
-      show(at(6) - 0.05, at(7) - 0.15, 'left:120px;top:400px;width:1700px;font-size:190px;color:#0a1b30', '<p class="big">Now watch this.</p>', 'pop'),
+      show(at(6) - 0.1, at(7) - 0.15, 'left:120px;top:400px;width:1700px;font-size:190px;color:#ff6a13', '<p class="big">Now watch this.</p>', 'cut'),
       // Text back
       left(at(7), at(8) - 0.1, 'The call is missed.<br>Within seconds, they get a text.', 260, 96),
       show(at(8) - 0.05, at(9) - 0.1, 'left:120px;top:290px;width:900px', '<p class="quote">Sorry we missed your call. Is this an emergency, or can we book you in?</p>'),
@@ -88,8 +87,7 @@ const films = {
       left(at(12) - 0.05, at(13) - 0.15, 'Where is your<br>company<br>losing calls?', 290),
       show(at(12) + 0.1, at(13) - 0.15, 'left:1090px;top:170px;width:710px', `<ol class="checks">${['Missed calls', 'Response time', 'After-hours coverage', 'Follow-up gaps', 'Booking process'].map((c, i) => `<li class="k2" data-in="${at(12) + 0.35 + i * 0.32}">${c}</li>`).join('')}</ol>`),
       endCard(at(13) - 0.1, 'Free Lead-Leak Audit', at(13) + 1.3),
-      show(0.2, at(6) - 0.1, 'left:120px;top:980px', '<p class="demo-note">Demonstration. Sample company and caller.</p>', 'fade'),
-      show(at(7) - 0.15, at(13) - 0.1, 'left:120px;top:980px', '<p class="demo-note">Demonstration. Sample company and caller.</p>', 'cut'),
+      show(-1, at(13) - 0.1, 'left:120px;top:980px', '<p class="demo-note">Demonstration. Sample company and caller.</p>', 'cut'),
     ].join('');
   },
   services: () => {
