@@ -23,21 +23,21 @@ const card = (title) => doc(1200, 630, `
 .copy h1{font-size:${title.length > 62 ? 52 : 62}px;line-height:1.05;text-wrap:balance}
 .copy p{font-size:25px;line-height:1.35;color:#b9c7d8;text-wrap:balance}
 .phone{width:330px;zoom:1.02}`,
-`<div class="card"><div class="copy">${brand}<h1>${esc(title)}</h1><p>Missed-call recovery for HVAC and plumbing companies</p></div>${ui.phone(ui.heroThread, { label: 'Example' })}</div>`);
+`<div class="card"><div class="copy">${brand}<h1>${esc(title)}</h1><p>The follow-up system for HVAC and plumbing companies</p></div>${ui.phone(ui.heroThread, { label: 'Example' })}</div>`);
 
 const coverWide = doc(1280, 720, `
-.cover{display:grid;grid-template-columns:1fr 372px 300px;gap:44px;align-items:center;height:720px;padding:0 60px}
-h1{font-size:60px;line-height:1.05;margin-top:36px}
-.phone{width:372px}
-.ticket{zoom:1.12}`,
-`<div class="cover"><div>${brand}<h1>Missed call to booked job</h1></div>${ui.phone(ui.heroThread.slice(0, 4), { label: 'Example' })}${ui.ticket()}</div>`);
+.cover{display:grid;grid-template-columns:1fr 372px;gap:64px;align-items:center;height:720px;padding:0 110px 0 72px}
+h1{font-size:78px;line-height:1.02;margin-top:40px}
+p.sub{margin-top:26px;font-size:30px;line-height:1.35;color:#b9c7d8}
+.phone{width:372px;zoom:1.25}`,
+`<div class="cover"><div>${brand}<h1>You miss a call. Then what?</h1><p class="sub">The short demo: one missed call</p></div>${ui.phone(ui.heroThread.slice(0, 2), { label: 'Example' })}</div>`);
 
 const coverTall = doc(720, 1280, `
 .cover{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;height:1280px;padding:64px 56px}
 h1{font-size:76px;line-height:1.03}
 .phone{width:352px;margin:0 auto;zoom:1.35}
 .ticket{align-self:flex-end;width:300px;zoom:1.25}`,
-`<div class="cover">${brand}<h1>Missed call to booked job</h1>${ui.phone(ui.heroThread.slice(0, 3), { label: 'Example' })}${ui.ticket()}</div>`);
+`<div class="cover">${brand}<h1>You miss a call. Then what?</h1>${ui.phone(ui.heroThread.slice(0, 2), { label: 'Example' })}<p style="font-size:34px;color:#b9c7d8">The short demo</p></div>`);
 
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
 const shoot = async (w, h, html, file, type = 'jpeg') => {

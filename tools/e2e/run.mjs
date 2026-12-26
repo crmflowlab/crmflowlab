@@ -85,19 +85,57 @@ try {
   check('menu opens and says so', (await page.locator('#site-nav').isVisible()) && (await menu.getAttribute('aria-expanded')) === 'true');
   await page.keyboard.press('Escape');
   check('Escape closes the menu and returns focus', !(await page.locator('#site-nav').isVisible()) && (await menu.evaluate((e) => e === document.activeElement)));
-  const sticky = page.locator('.sticky-cta');
-  check('sticky button stays away while the hero button is visible', !(await sticky.isVisible()));
-  await page.locator('#problem-h').scrollIntoViewIfNeeded();
-  await page.waitForTimeout(300);
-  check('sticky button appears further down', await sticky.isVisible());
-  await page.locator('.site-footer').scrollIntoViewIfNeeded();
-  await page.waitForTimeout(300);
-  check('sticky button does not cover the footer', !(await sticky.isVisible()));
+  check('a phone page never grows wider than the screen', await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await done(page);
-  page = await open(`${BASE}/free-lead-leak-audit`, { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
-  await page.locator('#email').focus();
-  await page.waitForTimeout(300);
-  check('sticky button does not cover form fields', !(await page.locator('.sticky-cta').isVisible()));
+
+  // The call to action rides in the header at every width, and nothing else floats over the page
+  for (const [width, height] of [[320, 640], [390, 844], [820, 1180], [900, 900], [1366, 900]]) {
+    page = await open(`${BASE}/`, { viewport: { width, height } });
+    await page.evaluate(() => scrollTo(0, 5200));
+    await page.waitForTimeout(500);
+    const state = await page.evaluate(() => {
+      const header = document.querySelector('.site-header');
+      const cta = [...header.querySelectorAll('a.btn')].filter((e) => e.offsetParent).map((e) => e.getBoundingClientRect());
+      const menu = header.querySelector('.menu-btn').getBoundingClientRect();
+      const floating = [...document.querySelectorAll('body *')].filter((e) => getComputedStyle(e).position === 'fixed').map((e) => e.className || e.tagName);
+      return { cta: cta.length, inside: cta.every((r) => r.top >= 0 && r.bottom <= header.offsetHeight && r.left >= 0 && r.right <= innerWidth && r.height >= 44), clear: !menu.width || cta.every((r) => r.right <= menu.left), floating };
+    });
+    check(`${width}px: one audit button, inside the header, nothing floating over content`, state.cta === 1 && state.inside && state.clear && !state.floating.length, JSON.stringify(state));
+    await done(page);
+  }
+  page = await open(`${BASE}/`, { viewport: { width: 390, height: 844 } });
+  check('icon menu keeps its name for screen readers', (await page.locator('.menu-btn').textContent()).trim() === 'Menu');
+  await done(page);
+
+  // First paint: with the script blocked entirely, the hero phone already has its first messages
+  page = await open(`${BASE}/`, { javaScriptEnabled: false });
+  const first = await page.locator('#hero-phone .msg').evaluateAll((all) => all.map((e) => e.textContent.trim().length > 0));
+  check('hero conversation is in the HTML', first.length === 6 && first.every(Boolean));
+  await done(page);
+  const slow = await browser.newContext({ viewport: { width: 1366, height: 900 } });
+  await slow.route(/googletagmanager|google-analytics/, (r) => r.abort());
+  await slow.route(/site\.js/, async (r) => { await new Promise((ok) => { setTimeout(ok, 2500); }); await r.continue(); });
+  page = await slow.newPage();
+  await page.goto(`${BASE}/`, { waitUntil: 'commit' });
+  await page.waitForSelector('#hero-phone .msg');
+  const seen = [];
+  for (let i = 0; i < 40; i += 1) {
+    seen.push(await page.evaluate(() => [...document.querySelectorAll('#hero-phone .msg')].slice(0, 4).every((e) => getComputedStyle(e).opacity === '1')));
+    await page.waitForTimeout(80);
+  }
+  check('hero phone is never blank while the page and a slow script load', seen.every(Boolean), seen.join());
+  await slow.close();
+
+  // Pipeline: the sample lead moves once and stops, and stays out of the way with reduced motion
+  page = await open(`${BASE}/`);
+  await page.locator('.pipe').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(6000);
+  const lead = await page.evaluate(() => {
+    const dot = document.querySelector('.pipe-flow span').getBoundingClientRect();
+    const last = [...document.querySelectorAll('.pipe-col')].pop().getBoundingClientRect();
+    return { rest: Math.abs(dot.left - last.left), running: document.querySelector('.pipe').getAnimations({ subtree: true }).filter((x) => x.playState === 'running' && x.animationName === 'walk').length };
+  });
+  check('sample lead walks to the last stage and stops', lead.rest < 6 && lead.running === 0, JSON.stringify(lead));
   await done(page);
 
   // Keyboard and motion
@@ -112,7 +150,7 @@ try {
   check('Watch the Demo lands on the demo', await page.evaluate(() => { const y = document.getElementById('demo').getBoundingClientRect().top; return y >= 0 && y < 200; }));
   await done(page);
   page = await open(`${BASE}/`, { reducedMotion: 'reduce' });
-  check('reduced motion shows the whole conversation at once', (await page.locator('.is-waiting').count()) === 0 && !(await page.locator('#replay').isVisible()));
+  check('reduced motion shows the whole conversation at once', (await page.evaluate(() => document.getElementById('hero-phone').getAnimations({ subtree: true }).length)) === 0 && !(await page.locator('#replay').isVisible()));
   await done(page);
 
   // Forms
@@ -157,18 +195,61 @@ try {
   check('forms work without JavaScript', received.at(-1)?.name === 'No Script');
   await done(page);
 
-  // Videos
-  for (const path of ['/how-it-works', '/services', '/']) {
+  // Videos: every player on every page
+  for (const [path, count] of [['/how-it-works', 1], ['/services', 1], ['/', 1]]) {
     page = await open(BASE + path);
-    await page.locator('video').last().scrollIntoViewIfNeeded();
-    const meta = await page.evaluate(async () => {
-      const v = [...document.querySelectorAll('video')].pop(); v.muted = true; await v.play();
-      v.textTracks[0].mode = 'hidden'; await new Promise((r) => { setTimeout(r, 1200); });
-      return { t: v.currentTime, cues: v.textTracks[0]?.cues?.length, controls: v.controls, poster: v.poster, wide: v.videoWidth };
-    });
-    check(`${path} video plays with controls, captions and a cover`, meta.t > 0 && meta.cues > 5 && meta.controls && meta.wide === 1920 && Boolean(meta.poster), JSON.stringify(meta));
+    check(`${path} has exactly ${count} video`, (await page.locator('video').count()) === count);
+    for (let n = 0; n < count; n += 1) {
+      await page.locator('video').nth(n).scrollIntoViewIfNeeded();
+      const meta = await page.evaluate(async (i) => {
+        const v = document.querySelectorAll('video')[i]; v.muted = true; await v.play();
+        v.textTracks[0].mode = 'hidden'; await new Promise((r) => { setTimeout(r, 1200); });
+        const out = { key: v.dataset.video, t: v.currentTime, cues: v.textTracks[0]?.cues?.length, controls: v.controls, autoplay: v.autoplay, poster: v.poster, wide: v.videoWidth, track: `${v.textTracks[0]?.kind} ${v.textTracks[0]?.label}`, preload: v.preload };
+        v.pause();
+        return out;
+      }, n);
+      check(`${path} ${meta.key} video plays with controls, captions and a cover`, meta.t > 0 && meta.cues > 5 && meta.controls && !meta.autoplay && meta.wide === 1920 && Boolean(meta.poster) && meta.track === 'captions English' && meta.preload === 'metadata', JSON.stringify(meta));
+    }
     await done(page);
   }
+
+  // Autoplay: muted, by itself, on every kind of screen, with a button for sound
+  const screens = { laptop: [1366, 768], desktop: [1920, 1080], tablet: [820, 1180], phone: [390, 844] };
+  for (const [name, [width, height]] of Object.entries(screens)) {
+    for (const path of ['/', '/how-it-works', '/services']) {
+      const touch = width < 1000;
+      page = await open(BASE + path, { viewport: { width, height }, hasTouch: touch, isMobile: touch });
+      if (path === '/') await page.locator('a[href="#demo"]').click();
+      await page.waitForTimeout(2600);
+      const v = await page.evaluate(() => { const e = document.querySelector('video'); return { t: e.currentTime, playing: !e.paused, muted: e.muted, button: Boolean(document.querySelector('.sound-btn')?.offsetParent) }; });
+      check(`${name} ${path} video starts by itself, muted, with a sound button`, v.playing && v.t > 0.3 && v.muted && v.button, JSON.stringify(v));
+      await done(page);
+    }
+  }
+  page = await open(`${BASE}/`);
+  check('home video waits until it is on screen', await page.evaluate(() => document.querySelector('video').paused));
+  await page.locator('#demo').scrollIntoViewIfNeeded();
+  await page.locator('video').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(2500);
+  await page.evaluate(() => scrollTo(0, 5000));
+  await page.waitForTimeout(600);
+  check('home video pauses when scrolled away', await page.evaluate(() => document.querySelector('video').paused));
+  await page.locator('video').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(900);
+  check('home video carries on when scrolled back', await page.evaluate(() => !document.querySelector('video').paused));
+  await page.locator('.sound-btn').click();
+  await page.waitForTimeout(400);
+  const loud = await page.evaluate(() => { const e = document.querySelector('video'); return { t: e.currentTime, muted: e.muted, playing: !e.paused, button: Boolean(document.querySelector('.sound-btn').offsetParent) }; });
+  check('Turn on sound restarts it with sound and the button goes away', !loud.muted && loud.playing && loud.t < 1.5 && !loud.button, JSON.stringify(loud));
+  await page.evaluate(() => document.querySelector('video').pause());
+  await page.evaluate(() => scrollTo(0, 5000)); await page.waitForTimeout(300);
+  await page.locator('video').scrollIntoViewIfNeeded(); await page.waitForTimeout(700);
+  check('a video the visitor paused stays paused', await page.evaluate(() => document.querySelector('video').paused));
+  await done(page);
+  page = await open(`${BASE}/services`, { reducedMotion: 'reduce' });
+  await page.locator('video').scrollIntoViewIfNeeded(); await page.waitForTimeout(1200);
+  check('no autoplay for visitors who asked for less motion', await page.evaluate(() => document.querySelector('video').paused && !document.querySelector('.sound-btn')));
+  await done(page);
 
   // Calendar: nothing loads from the booking service until someone scrolls to it
   page = await open(`${BASE}/free-lead-leak-audit`);

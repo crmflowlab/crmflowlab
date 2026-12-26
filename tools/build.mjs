@@ -10,6 +10,8 @@ import { site, videos, cta, TODO } from './site.config.mjs';
 import { render } from './lib/layout.mjs';
 import { loadVideo, writeCaptions } from './lib/video.mjs';
 import { plans, usd } from './lib/pricing.mjs';
+import { stages } from './lib/stages.mjs';
+import { esc } from './lib/html.mjs';
 import home from './pages/home.mjs';
 import how from './pages/how-it-works.mjs';
 import services from './pages/services.mjs';
@@ -30,9 +32,21 @@ export function pages() {
   return [home, how, services, audit, about, contact, resources, legal, utility].flatMap((p) => p(ctx));
 }
 
-function sitemap(all) {
-  const rows = all.filter((p) => !p.noindex).map((p) => `  <url><loc>${site.url}${p.path}</loc><lastmod>${p.updated ?? site.updated}</lastmod></url>`);
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${rows.join('\n')}\n</urlset>\n`;
+function sitemap(all, clips) {
+  const video = (key) => {
+    const v = videos[key];
+    return `
+    <video:video>
+      <video:thumbnail_loc>${site.url}/${clips[key].tall ? v.posterTall : v.posterWide}</video:thumbnail_loc>
+      <video:title>${esc(v.title)}</video:title>
+      <video:description>${esc(v.description)}</video:description>
+      <video:content_loc>${site.url}/${v.file}</video:content_loc>
+      <video:duration>${Math.round(clips[key].seconds)}</video:duration>
+      <video:publication_date>${v.uploadDate}</video:publication_date>
+    </video:video>`;
+  };
+  const rows = all.filter((p) => !p.noindex).map((p) => `  <url><loc>${site.url}${p.path}</loc><lastmod>${p.updated ?? site.updated}</lastmod>${(p.videos ?? []).map(video).join('')}${p.videos ? '\n  ' : ''}</url>`);
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n${rows.join('\n')}\n</urlset>\n`;
 }
 
 function llms() {
@@ -42,14 +56,17 @@ function llms() {
 
 > ${site.description} It is founder-led by ${site.founder.name}. The central idea: the business that answers first wins.
 
-## What it does
-- Texts missed callers back within seconds
-- Follows up with AI on calls, texts, website inquiries and, where the platform supports it, direct messages
-- Sorts emergencies from routine jobs
-- Books routine jobs into the company's open times
-- Follows up on unbooked estimates and older inquiries
-- Sends review requests after completed jobs
-- Gives owners alerts and a clear callback queue
+## The full system, in order
+${stages.map((st, i) => `${i + 1}. ${st.name}: ${st.what}`).join('\n')}
+
+True emergencies are gas smells, carbon monoxide alarms, active flooding, and no heat or cooling with a vulnerable person at home. Direct messages are included where the platform supports it. Past customers are contacted only with their consent.
+
+## Services
+- [Missed-Call Recovery](${u}/services#missed-call-recovery)
+- [AI Lead Follow-Up](${u}/services#lead-follow-up): calls, texts, website inquiries and direct messages
+- [Estimate Follow-Up](${u}/services#estimate-follow-up)
+- [Review Requests](${u}/services#review-requests)
+- [CRM Pipeline & Owner Alerts](${u}/services#crm-pipeline)
 
 ## What it does not do
 - It does not handle emergencies with AI. Gas smells, carbon monoxide alarms, active flooding, and no heat or cooling with a vulnerable person at home are escalated immediately to a named human. The service does not contact 911.
@@ -64,13 +81,14 @@ function llms() {
 - [Free Lead-Leak Audit](${u}${cta.href}): a free check of missed calls, response time, after-hours coverage, follow-up gaps and booking process, with a short written summary
 
 ## Pricing
-${plans.map((p) => `- ${p.name}: ${p.from ? 'from ' : ''}${usd(p.month)} a month plus ${p.from ? 'from ' : ''}${usd(p.setup)} one-time setup. ${p.who}`).join('\n')}
+${plans.map((p) => `- ${p.name}: ${p.from ? 'from ' : ''}${usd(p.month)} a month plus ${p.from ? 'from ' : ''}${usd(p.setup)} one-time setup. ${p.who} Includes: ${stages.filter((st) => p.stages[st.id]).map((st) => st.name).join(', ')}. ${p.extras.join('. ')}.`).join('\n')}
 - Month to month with 30 days' notice. Carrier registration, phone provider charges and extra texts are passed on at cost.
 
 ## Key pages
-- [Home](${u}/): what the service does and who it is for
-- [How it works and demo](${u}/how-it-works): the recovery flow, example conversation, owner alerts and escalation rules
-- [Services](${u}/services): missed-call recovery, AI lead follow-up, estimate follow-up, review requests and plan prices
+- [Home](${u}/): the full system in nine stages, the full-system video, plan prices and common questions
+- [How it works and demo](${u}/how-it-works): the short missed-call demo, an example conversation, owner alerts and escalation rules
+- [Services](${u}/services): the five services in detail
+- [Pricing](${u}/services#pricing): what each plan includes
 - [About](${u}/about): who runs the company and how it works
 - [Contact](${u}/contact): message form, booking calendar, email and phone
 
@@ -103,7 +121,7 @@ export function build() {
     mkdirSync(dirname(out), { recursive: true });
     writeFileSync(out, render(page, assets));
   }
-  writeFileSync(join(root, 'sitemap.xml'), sitemap(all));
+  writeFileSync(join(root, 'sitemap.xml'), sitemap(all, clips));
   writeFileSync(join(root, 'llms.txt'), llms());
   return { count: all.length, clips };
 }

@@ -2,16 +2,15 @@ import { ctaButton, faq, finalCta, inspectionSheet, triageRules } from '../lib/c
 import * as ui from '../lib/mockups.mjs';
 import { videoSection, videoSchema } from '../lib/video.mjs';
 import { faqPage } from '../lib/schema.mjs';
-import { priceAnswer } from '../lib/pricing.mjs';
+import { pricingSection, priceAnswer, offerCatalog } from '../lib/pricing.mjs';
+import { stageCards, stageRail } from '../lib/stages.mjs';
 
 const PEW = 'https://www.pewresearch.org/short-reads/2020/12/14/most-americans-dont-answer-cellphone-calls-from-unknown-numbers/';
 const HBR = 'https://hbr.org/2011/03/the-short-life-of-online-sales-leads';
 
 const questions = [
   ['What does CRM Flow Lab do?',
-    '<p>CRM Flow Lab sets up missed-call recovery and AI follow-up for HVAC and plumbing companies in the United States. When your team can’t answer, the caller gets a text, the right questions and a time on your schedule. We don’t run ads, answer your phones with a call center or replace your dispatcher.</p>'],
-  ['What is missed-call text-back?',
-    '<p>Missed-call text-back sends a text message to a caller automatically when their call to your business isn’t answered. It keeps the conversation going while they still need help. The caller can reply in their own words, and the system asks what’s wrong, sorts emergencies from routine jobs and offers open times.</p>'],
+    '<p>CRM Flow Lab builds follow-up systems for HVAC and plumbing companies in the United States. The system captures calls, texts, website inquiries and messages, replies within seconds, sends emergencies to a person, books routine jobs, follows up on estimates, asks for reviews and keeps every lead in one pipeline. We don’t run ads, staff a call center or replace your dispatcher.</p>'],
   ['What happens when someone calls after hours?',
     '<p>They get the same text within seconds, at any hour. Routine jobs are offered your next open times. Emergencies go straight to the person you’ve named as on call. In the morning, your callback queue shows who called, what they need and what has already been handled.</p>'],
   ['How are gas smells, carbon monoxide alarms and flooding handled?',
@@ -20,27 +19,38 @@ const questions = [
     '<p>A person takes over in every emergency, whenever the caller asks for one, and whenever the system isn’t sure what the caller means. Pricing questions and complaints also go to your team. You decide who gets each kind of alert, and anyone on your team can step into a conversation.</p>'],
   ['Will callers know they are texting an automated assistant?',
     '<p>Yes. We set up the assistant to say it’s automated and to offer a person. Homeowners are deciding whether to let you into their house, so starting with a trick is bad business.</p>'],
+  ['Does it work for website forms and direct messages?',
+    '<p>Yes. Website inquiries and texts get the same quick reply and the same questions as a missed call. Facebook and Instagram messages can be included where the platform supports it for your type of account, and we confirm that before setup starts. All of them land in the same pipeline.</p>'],
+  ['How does estimate follow-up work?',
+    '<p>Each open estimate gets a short series of polite messages, spaced out over days and written in your voice. The messages stop as soon as the customer replies, books or opts out. Replies go to the person who quoted the job. The system doesn’t offer discounts or pressure anyone.</p>'],
+  ['How do review requests work?',
+    '<p>When you mark a job done, the customer gets a short thank-you with your review link. Every customer gets the same request, because Google doesn’t allow businesses to ask only the happy ones. If someone replies with a problem, you hear about it right away.</p>'],
+  ['What is the CRM pipeline?',
+    '<p>The pipeline is one screen that shows where every lead stands: new, replied, booked, estimate sent or review asked. Each lead keeps its messages, its details and its next step. You can see who is waiting and which estimate is going quiet without asking around the office.</p>'],
+  ['What does the owner see each day?',
+    '<p>You see three things: a text for each booked job, an immediate alert for each emergency, and the pipeline with its callback queue. The queue lists everyone who still needs a person, most urgent first. If it’s empty, nobody is waiting on you.</p>'],
   ['What does setup involve, and how long does it take?',
     '<p>Setup needs your business number, your schedule, the jobs and areas you cover, and the names of your on-call people. The timeline depends mostly on your phone provider and on business text registration, which US carriers require and which can take several business days or longer to approve. You’ll get a written timeline before you commit to anything.</p>'],
   ['What does the free Lead-Leak Audit cover?',
     '<p>The audit covers missed calls, response time, after-hours coverage, follow-up gaps and your booking process. You get a short written summary of what we found and which leak to fix first. It’s free, and you don’t have to buy anything to get it.</p>'],
-  ['How much does it cost?', priceAnswer],
+  ['How much does it cost?', priceAnswer('#pricing')],
   ['Can you guarantee more booked jobs?',
     '<p>No. We can make sure missed callers hear from you quickly and that nobody drops off the list. How many of them book depends on your prices, your schedule and what they need. We’ll measure it with you, so you can see for yourself.</p>'],
 ];
 
 export default ({ clips }) => ({
   path: '/', file: 'index.html', og: 'home',
-  title: 'Missed-Call Recovery for HVAC & Plumbing | CRM Flow Lab',
-  description: 'CRM Flow Lab helps HVAC and plumbing companies recover missed calls and book more jobs with AI follow-up. Start with a free Lead-Leak Audit.',
+  title: 'HVAC & Plumbing Lead Follow-Up System | CRM Flow Lab',
+  description: 'One follow-up system for HVAC and plumbing companies: missed calls, texts and web leads answered in seconds, estimates chased, reviews asked, one pipeline.',
   h1: 'Your next job is calling. Make sure someone answers.',
   bodyClass: 'page-home',
-  schema: [faqPage(questions, '/'), videoSchema('demo', clips.demo, '/'), videoSchema('system', clips.system, '/')],
+  schema: [faqPage(questions, '/'), videoSchema('system', clips.system, '/'), offerCatalog()],
+  videos: ['system'],
   body: `<section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <h1>Your next job is calling. <span>Make sure someone answers.</span></h1>
-        <p class="lead">CRM Flow Lab helps HVAC and plumbing companies recover missed calls and book more jobs with AI follow-up. When your crew can’t pick up, the caller gets a text within seconds and a time on your schedule.</p>
+        <p class="lead">CRM Flow Lab builds complete follow-up systems for HVAC and plumbing companies. Every call, text, website form and message gets a reply within seconds. Jobs get booked, estimates get followed up, and every lead stays in one pipeline.</p>
         <div class="btn-row">
           ${ctaButton('hero')}
           <a class="btn btn--ghost" href="#demo" data-track="demo_click">Watch the Demo</a>
@@ -52,33 +62,27 @@ export default ({ clips }) => ({
         <figcaption><span>Example with a sample company and caller.</span> <button type="button" class="replay" id="replay" hidden>Replay</button></figcaption>
       </figure>
     </div>
-  </section>
-
-  <section class="section" id="demo" aria-labelledby="demo-h">
     <div class="wrap">
-      <div class="section-head">
-        <h2 id="demo-h">The business that answers first wins</h2>
-        <p class="lead">A homeowner with a dead furnace isn’t comparing brands. They’re working down a list until somebody responds. Here’s what it looks like when that somebody is you.</p>
-      </div>
-      ${videoSection('demo', clips.demo)}
+      ${stageRail()}
     </div>
   </section>
 
-  <section class="section" id="full-system" aria-labelledby="full-h">
+  <section class="section section--tint" id="demo" aria-labelledby="demo-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="full-h">One system, from first call to five-star review.</h2>
-        <p class="lead">Catching the missed call is the start. This video follows a lead the rest of the way: the reply, the emergency check, the booking, the estimate, the review and the pipeline that holds it all together.</p>
+        <h2 id="demo-h">One system, from first call to review request</h2>
+        <p class="lead">Your crew is on a job, the phone rings and nobody can pick up. This video starts there and shows the whole system end to end: the reply, the emergency check, the booking, the follow-up and the pipeline that keeps track of it.</p>
       </div>
       ${videoSection('system', clips.system)}
     </div>
   </section>
 
-  <section class="section section--tint" aria-labelledby="problem-h">
+  <section class="section" aria-labelledby="problem-h">
     <div class="wrap split">
       <div>
         <h2 id="problem-h">Good shops lose jobs in the gaps</h2>
         <p>It’s rarely bad work. It’s that the people who would answer the phone are on a roof, under a sink or asleep.</p>
+        <p><strong>The business that answers first wins.</strong> A homeowner with a dead furnace isn’t comparing brands. They’re working down a list until somebody responds.</p>
       </div>
       <dl class="ledger">
         <div><dt>Missed calls</dt><dd>The phone rings while everyone’s hands are full. Nobody knows who it was, what they needed or whether they called someone else.</dd></div>
@@ -88,39 +92,24 @@ export default ({ clips }) => ({
     </div>
   </section>
 
-  <section class="section" id="steps" aria-labelledby="steps-h">
+  <section class="section section--tint" id="system" aria-labelledby="system-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="steps-h">From missed call to booked job in four steps</h2>
-        <p class="lead">One call, followed minute by minute. The times are an example. The order never changes.</p>
+        <h2 id="system-h">What the system does</h2>
+        <p class="lead">Nine stages, in the order a customer goes through them. The messages and names are samples. Yours are written with you.</p>
       </div>
-      <ol class="clock">
-        <li>
-          <p class="clock-time">2:14 PM</p>
-          <h3>The call is missed</h3>
-          <p>Your number rings out because the crew is busy. The system sees it the moment it happens.</p>
-          ${ui.incomingCall()}
-        </li>
-        <li>
-          <p class="clock-time">Seconds later</p>
-          <h3>The caller gets a text</h3>
-          <p>It comes from your company and asks the one question that matters first: is this an emergency?</p>
-          ${ui.firstText()}
-        </li>
-        <li>
-          <p class="clock-time">2:15 PM</p>
-          <h3>Emergency or routine</h3>
-          <p>Emergencies go to a named person right away. Routine jobs get a few short questions and your open times.</p>
-          ${ui.triageCard()}
-        </li>
-        <li>
-          <p class="clock-time">2:16 PM</p>
-          <h3>The job is booked</h3>
-          <p>It lands on your calendar. You get an alert, and anyone still waiting shows up in your callback queue.</p>
-          ${ui.ticket({ compact: true })}
-        </li>
-      </ol>
-      <p class="section-link"><a href="/how-it-works">See the full conversation and the owner alerts</a></p>
+      ${stageCards()}
+    </div>
+  </section>
+
+  <section class="section" id="pipeline" aria-labelledby="pipe-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="pipe-h">Every lead, in one pipeline</h2>
+        <p class="lead">This is what you open in the morning. A lead moves to the right as it gets a reply, a booking, an estimate and a review request. If a card stops moving, you can see it.</p>
+      </div>
+      ${ui.pipelineBoard()}
+      <p class="section-link"><a href="/services#crm-pipeline">What you and your office see in the pipeline</a></p>
     </div>
   </section>
 
@@ -134,6 +123,8 @@ export default ({ clips }) => ({
       <p class="section-link"><a href="/how-it-works#escalation">Read the full escalation rules</a></p>
     </div>
   </section>
+
+  ${pricingSection()}
 
   <section class="section" id="audit" aria-labelledby="audit-h">
     <div class="wrap split">

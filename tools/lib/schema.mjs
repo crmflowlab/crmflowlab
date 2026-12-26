@@ -33,7 +33,7 @@ export const organization = () => ({
   },
   areaServed: { '@type': 'Country', name: site.areaServed },
   audience: { '@type': 'BusinessAudience', audienceType: 'HVAC and plumbing companies' },
-  knowsAbout: ['Missed-call text-back', 'Lead follow-up', 'After-hours call handling', 'HVAC companies', 'Plumbing companies'],
+  knowsAbout: ['Missed-call text-back', 'Lead follow-up', 'Estimate follow-up', 'Review requests', 'CRM pipeline management', 'After-hours call handling', 'HVAC companies', 'Plumbing companies'],
   sameAs: Object.values(site.social).filter(real),
 });
 

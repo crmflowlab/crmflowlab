@@ -29,6 +29,7 @@ const logo = `<svg class="logo-mark" viewBox="0 0 40 40" width="36" height="36" 
 const header = (path) => `<header class="site-header">
     <div class="wrap header-in">
       <a class="logo" href="/" aria-label="${esc(site.name)}, home">${logo}<span>CRM Flow Lab</span></a>
+      ${ctaButton('header-compact', { label: 'Free Audit', cls: 'btn btn--primary btn--small header-cta' })}
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><span class="menu-icon" aria-hidden="true"></span><span class="menu-label">Menu</span></button>
       <nav id="site-nav" class="site-nav" aria-label="Main">
         <ul>
@@ -61,6 +62,8 @@ const footer = () => `<footer class="site-footer">
           <li><a href="/services#lead-follow-up">AI lead follow-up</a></li>
           <li><a href="/services#estimate-follow-up">Estimate follow-up</a></li>
           <li><a href="/services#review-requests">Review requests</a></li>
+          <li><a href="/services#crm-pipeline">CRM pipeline and owner alerts</a></li>
+          <li><a href="/services#pricing">Pricing</a></li>
         </ul>
       </nav>
       <nav aria-label="Company">
@@ -143,7 +146,6 @@ export function render(page, assets) {
   ${holdHyphens(page.body)}
   </main>
   ${footer()}
-  ${page.noSticky ? '' : `<aside class="sticky-cta" aria-label="Free audit" hidden>${ctaButton('sticky', { cls: 'btn btn--primary btn--full' })}</aside>`}
   <script defer src="/js/site.js?v=${assets.js}"></script>
 </body>
 </html>

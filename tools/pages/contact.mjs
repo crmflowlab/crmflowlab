@@ -7,7 +7,7 @@ const row = (dt, dd) => `<div><dt>${dt}</dt><dd>${dd}</dd></div>`;
 export default () => ({
   path: '/contact', file: 'contact.html', og: 'contact', schemaType: 'ContactPage',
   title: 'Contact CRM Flow Lab | HVAC & Plumbing Call Recovery',
-  description: 'Contact CRM Flow Lab about missed-call recovery for your HVAC or plumbing company. Send a message, email or call. We reply within one business day.',
+  description: 'Contact CRM Flow Lab about a follow-up system for your HVAC or plumbing company. Send a message, email or call. We reply within one business day.',
   h1: 'Talk to a person',
   bodyClass: 'page-contact',
   trail,

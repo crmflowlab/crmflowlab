@@ -6,14 +6,14 @@ const trail = [['/about', 'About']];
 export default () => ({
   path: '/about', file: 'about.html', og: 'about', schemaType: 'AboutPage',
   title: 'About CRM Flow Lab | Built for HVAC and Plumbing Companies',
-  description: 'CRM Flow Lab is a founder-led company that helps US HVAC and plumbing companies recover missed calls. Who we are, what we do and what we don’t do.',
+  description: 'CRM Flow Lab is a founder-led company that builds follow-up systems for US HVAC and plumbing companies. Who we are, what we do and what we don’t.',
   h1: 'We help home-service companies answer first',
   trail,
   body: `<section class="page-head">
     <div class="wrap">
       ${crumbs(trail)}
       <h1>We help home-service companies answer first</h1>
-      <p class="lead">CRM Flow Lab is a founder-led company that sets up missed-call recovery and AI follow-up for HVAC and plumbing companies in the United States. We build it, test it with you and keep it working.</p>
+      <p class="lead">CRM Flow Lab is a founder-led company that builds complete follow-up systems for HVAC and plumbing companies in the United States, from the first call to the review request. We build it, test it with you and keep it working.</p>
     </div>
   </section>
 

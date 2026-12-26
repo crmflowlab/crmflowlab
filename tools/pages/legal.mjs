@@ -83,7 +83,7 @@ const terms = shell({
     <h2>The free Lead-Leak Audit</h2>
     <p>The audit is free and carries no obligation. It’s based on the information you share and checks we agree on together. It’s an opinion on your call handling, not a guarantee of results.</p>
     <h2>Services</h2>
-    <p>We set up and maintain missed-call recovery, lead follow-up, estimate follow-up and review requests. The scope, price and timeline are set out in a written proposal or agreement. If that agreement conflicts with these terms, the agreement wins.</p>
+    <p>We set up and maintain missed-call recovery, lead follow-up, estimate follow-up, review requests and the CRM pipeline that goes with them. The scope, price and timeline are set out in a written proposal or agreement. If that agreement conflicts with these terms, the agreement wins.</p>
     <h2>Your responsibilities</h2>
     <ul>
       <li>Give us accurate information and the access we need to do the work.</li>

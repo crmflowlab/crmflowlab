@@ -9,9 +9,9 @@ export const TODO = '__TODO__';
 export const site = {
   url: 'https://www.crmflowlab.com',
   name: 'CRM Flow Lab',
-  tagline: 'Missed-call recovery and AI follow-up for HVAC and plumbing companies.',
+  tagline: 'The follow-up system for HVAC and plumbing companies, from the first call to the review.',
   description:
-    'CRM Flow Lab helps HVAC and plumbing companies in the United States recover missed calls and book more jobs with AI follow-up.',
+    'CRM Flow Lab builds complete follow-up systems for HVAC and plumbing companies in the United States: missed-call recovery, AI replies to texts, website inquiries and messages, booking, estimate follow-up, review requests and one CRM pipeline.',
   areaServed: 'United States',
 
   founder: { name: 'Usman Ali', role: 'Founder', photo: '/images/usman-ali.webp' },
@@ -57,6 +57,7 @@ export const videos = {
     captions: 'captions/crm-flow-lab-demo.en.vtt',
     posterWide: 'images/video/missed-call-recovery-demo-poster.jpg',
     posterTall: 'images/video/missed-call-recovery-demo-poster-vertical.jpg',
+    label: 'The short demo: one missed call, from ring to booked job',
     title: 'Missed call to booked job: CRM Flow Lab demo',
     description:
       'A demonstration of missed-call recovery for HVAC and plumbing companies: a homeowner calls, nobody answers, and a text goes out within seconds to sort emergency from routine and book the job. Sample scenario, not a client result.',
@@ -68,7 +69,8 @@ export const videos = {
     captions: 'captions/crm-flow-lab-full-system.en.vtt',
     posterWide: 'images/video/full-system-cover.jpg',
     posterTall: 'images/video/full-system-cover.jpg',
-    title: 'The full CRM Flow Lab system: from first call to five-star review',
+    label: 'The full system, end to end',
+    title: 'The full CRM Flow Lab system: from first call to review request',
     description:
       'The complete follow-up system for HVAC and plumbing companies: capture every call, text, website inquiry and message, reply within seconds, send emergencies to a person, book routine jobs, follow up on estimates, bring back past customers with consent, ask for reviews and track every lead in one pipeline. Sample data, not client results.',
     note: 'Demonstration with sample companies, callers and data. Not client results.',
@@ -79,6 +81,7 @@ export const videos = {
     captions: 'captions/crm-flow-lab-services.en.vtt',
     posterWide: 'images/video/crm-flow-lab-services-poster.jpg',
     posterTall: 'images/video/crm-flow-lab-services-poster.jpg',
+    label: 'Four places jobs slip away, and what closes each one',
     title: 'Four places jobs slip away, and how CRM Flow Lab closes each one',
     description:
       'A short overview of four services for HVAC and plumbing companies: missed-call recovery, AI lead follow-up, estimate follow-up and review requests. Sample messages, not client results.',
@@ -92,6 +95,7 @@ export const cta = { label: 'Get My Free Lead-Leak Audit', href: '/free-lead-lea
 export const nav = [
   ['/how-it-works', 'How it works'],
   ['/services', 'Services'],
+  ['/services#pricing', 'Pricing'],
   ['/resources/', 'Resources'],
   ['/about', 'About'],
   ['/contact', 'Contact'],
