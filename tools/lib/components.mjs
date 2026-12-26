@@ -159,7 +159,7 @@ export const authorBox = () => `<aside class="author" aria-label="About the auth
         <img src="${site.founder.photo}" width="96" height="96" loading="lazy" decoding="async" alt="${esc(site.founder.name)}, founder of ${esc(site.name)}" />
         <div>
           <p class="author-name">Written by ${esc(site.founder.name)}</p>
-          <p>${esc(site.founder.name)} is the founder of CRM Flow Lab, which sets up missed-call recovery and follow-up for HVAC and plumbing companies. <a href="/about">More about us</a></p>
+          <p>${esc(site.founder.name)} is the founder of CRM Flow Lab, which builds follow-up systems for HVAC and plumbing companies. <a href="/about">More about us</a></p>
         </div>
       </aside>`;
 

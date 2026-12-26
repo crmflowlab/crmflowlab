@@ -150,6 +150,8 @@ sup a { padding: 0.35em 0.3em; }
 .demo-block--tall { display: grid; grid-template-columns: minmax(0, 23rem) minmax(0, 1fr); gap: 1.5rem clamp(2rem, 6vw, 5rem); align-items: center; }
 .demo-block--tall video.player { aspect-ratio: 9 / 16; }
 .demo-block--tall .transcript { margin-top: 0; }
+.video-label { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.125rem 1.5rem; padding-bottom: 0.75rem; }
+.video-label span { color: var(--steel); }
 .demo figcaption, .caption { margin-top: 0.75rem; font-size: 0.9375rem; color: var(--steel); }
 h2 + .demo-block { margin-top: 1.75rem; }
 .transcript { max-width: 60rem; margin-top: 1rem; border-block: 1px solid var(--rule); }
@@ -157,14 +159,37 @@ h2 + .demo-block { margin-top: 1.75rem; }
 .transcript-body { max-width: 60ch; padding-bottom: 1.25rem; }
 .transcript-body p + p { margin-top: 0.5rem; }
 
-/* The clock: four steps on one timeline */
-.clock { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.75rem; list-style: none; }
-.clock > li { display: grid; grid-template-rows: subgrid; grid-row: span 4; gap: 0; position: relative; padding-top: 1.75rem; border-top: 3px solid var(--navy); }
-.clock > li::before { content: ""; position: absolute; top: -9px; left: 0; width: 15px; height: 15px; border-radius: 50%; background: var(--orange); border: 3px solid var(--navy); }
-.clock-time { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--rust); }
-.clock h3 { margin-top: 0.25rem; font-size: 1.3125rem; }
-.clock > li > p:not(.clock-time) { margin: 0.5rem 0 1.5rem; }
-.clock .ui, .clock .ticket { align-self: start; }
+/* The eight stages: a numbered line in the hero, then a card for each */
+.rail { padding-bottom: clamp(2rem, 3vw, 2.5rem); }
+.page-home .hero-grid { padding-block: clamp(2rem, 3.4vw, 3rem) 1.75rem; }
+.rail ol { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 0.75rem; counter-reset: rail; list-style: none; }
+.rail li { counter-increment: rail; border-top: 3px solid var(--orange); }
+.rail a { display: block; height: 100%; padding: 0.625rem 0 0.375rem; color: var(--white); font-size: 0.9375rem; font-weight: 600; line-height: 1.3; text-decoration: none; }
+.rail a::before { content: counter(rail); display: block; font-size: 0.875rem; font-weight: 500; color: var(--steel-on-navy); }
+.rail a:hover { text-decoration: underline; }
+.stages { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4rem 1.75rem; list-style: none; }
+.stages > li { display: grid; grid-template-rows: subgrid; grid-row: span 4; gap: 0; position: relative; padding-top: 1.375rem; border-top: 3px solid var(--navy); scroll-margin-top: 7rem; }
+.stage-n { position: absolute; top: -1.1875rem; left: 0; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--orange); border: 3px solid var(--navy); font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.stages h3 { margin-top: 0.75rem; font-size: 1.3125rem; }
+.stages > li > p:not(.stage-n) { margin-top: 0.5rem; }
+.stages > li > .stage-get { margin-bottom: 1.5rem; }
+.stages .ui { align-self: start; }
+
+/* The pipeline board */
+.pipe { position: relative; overflow-x: auto; background: var(--tint); border-top: 3px solid var(--navy); }
+.section--tint .pipe { background: var(--white); }
+.pipe > ol { display: grid; grid-template-columns: repeat(5, minmax(12.5rem, 1fr)); list-style: none; }
+.pipe-col { padding: 1rem 0.875rem 1.25rem; }
+.pipe-col + .pipe-col { border-left: 1px solid #b9c5d2; }
+.pipe-head { display: flex; justify-content: space-between; margin-bottom: 0.875rem; font-weight: 700; }
+.pipe-head > span { color: var(--steel); font-variant-numeric: tabular-nums; }
+.pipe-col ul { display: grid; gap: 0.75rem; list-style: none; }
+.pipe-card { display: grid; justify-items: start; gap: 0.125rem; padding: 0.875rem; background: var(--white); border: 1px solid var(--rule); border-radius: 6px; font-size: 0.9375rem; line-height: 1.4; }
+.section--tint .pipe-card { background: var(--tint); }
+.pipe-card--urgent { border: 2px solid var(--orange); }
+.pipe-card .tag { margin-bottom: 0.375rem; }
+.pipe-card em { margin-top: 0.375rem; font-style: normal; color: var(--steel); }
+.pipe-figure figcaption { margin-top: 0.75rem; font-size: 0.9375rem; color: var(--steel); }
 
 /* Small interface panels */
 .ui { padding: 1.125rem; border: 1px solid var(--rule); border-radius: 6px; background: var(--white); color: var(--navy); font-size: 0.9375rem; line-height: 1.45; }
@@ -176,6 +201,23 @@ h2 + .demo-block { margin-top: 1.75rem; }
 .ui-bubble { padding: 0.75rem 0.875rem; border-radius: 14px 14px 14px 4px; background: var(--tint); }
 .ui-reply { width: fit-content; margin: 0.625rem 0 0 auto; padding: 0.75rem 0.875rem; border-radius: 14px 14px 4px; background: var(--navy); color: var(--white); }
 .ui-bubble--next { margin-top: 0.625rem; }
+.ui--inbox ul, .ui--day ul, .ui--trail ul, .ui--stages ul { list-style: none; }
+.ui--inbox li { display: grid; grid-template-columns: 4.25rem 1fr; gap: 0.5rem; padding-block: 0.5rem; border-top: 1px solid var(--rule); }
+.ui--inbox li strong { display: block; }
+.chan { color: var(--rust); font-weight: 600; }
+.ui--day li { display: grid; grid-template-columns: 4.5rem 1fr; gap: 0.5rem; padding: 0.5rem 0.625rem; border-top: 1px solid var(--rule); color: var(--steel); }
+.ui--day li span { font-variant-numeric: tabular-nums; }
+.ui--day .is-new { background: var(--orange); color: var(--navy); border-top-color: var(--orange); }
+.ui--day .is-busy { background: var(--tint); }
+.ui--trail li { position: relative; padding: 0 0 0.75rem 1.375rem; border-left: 2px solid var(--rule); margin-left: 0.375rem; }
+.ui--trail li:last-child { padding-bottom: 0; border-left-color: transparent; }
+.ui--trail li::before { content: ""; position: absolute; left: -0.4375rem; top: 0.3125rem; width: 0.75rem; height: 0.75rem; border-radius: 50%; background: var(--navy); }
+.ui--trail li:last-child::before { background: var(--orange); }
+.ui--trail li strong { display: block; }
+.ui--stages li { display: flex; justify-content: space-between; padding-block: 0.5rem; border-top: 1px solid var(--rule); }
+.ui--stages li strong { font-variant-numeric: tabular-nums; }
+.ui-stars { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-top: 0.75rem; }
+.ui-stars span { display: flex; gap: 0.125rem; color: var(--rust); }
 .ui--triage ul { list-style: none; }
 .ui--triage li { padding-block: 0.5rem; border-top: 1px solid var(--rule); }
 .ui--triage li strong { display: block; }
@@ -218,20 +260,33 @@ h2 + .demo-block { margin-top: 1.75rem; }
 .list-yes--big { margin-block: 1.5rem; }
 
 /* Plans */
-.plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; align-items: stretch; }
-.plan { display: flex; flex-direction: column; padding: 1.75rem; background: var(--white); border-top: 6px solid var(--navy); }
+.plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 1.5rem; padding-top: 1.5rem; }
+/* Every plan shares the same rows, so the eight stages line up across the page. */
+.plan { position: relative; display: grid; grid-row: span 14; grid-template-rows: subgrid; padding: 1.75rem; background: var(--white); border-top: 6px solid var(--navy); }
 .plan--pick { background: var(--navy); color: var(--white); border-top-color: var(--orange); }
 .plan h3 { font-size: 1.5rem; font-weight: 800; font-stretch: 110%; letter-spacing: -0.02em; }
-.plan-who { margin-top: 0.5rem; min-height: 3.2em; color: var(--steel); }
+.plan-who { margin-top: 0.5rem; color: var(--steel); }
 .plan-price { margin-top: 1.25rem; line-height: 1; }
 .plan-price strong { font-size: 3.25rem; font-weight: 800; font-stretch: 110%; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
 .plan-setup { margin-top: 0.5rem; font-weight: 600; }
-.plan-pick { margin-top: 0.75rem; font-weight: 700; color: var(--orange); }
-.plan ul { margin-block: 1.25rem 1.75rem; border-top: 1px solid var(--rule); padding-top: 0.75rem; }
-.plan .btn { margin-top: auto; padding-inline: 1rem; }
+.plan-pick { position: absolute; inset: auto 0 100%; padding: 0.5rem 1.75rem 0.375rem; background: var(--orange); color: var(--navy); font-weight: 700; }
+.plan ul { list-style: none; }
+.plan-stages { display: grid; grid-row: span 8; grid-template-rows: subgrid; margin-top: 1.25rem; border-top: 1px solid var(--rule); }
+.plan-stages li { position: relative; padding: 0.625rem 0 0.625rem 2rem; border-bottom: 1px solid var(--rule); line-height: 1.4; }
+.plan-stages strong { display: block; }
+.plan-stages span { font-size: 0.9375rem; color: var(--steel); }
+.plan-stages li::before { content: ""; position: absolute; left: 0.125rem; }
+.plan-stages .has::before { top: 1rem; width: 1rem; height: 0.5rem; border: solid var(--rust); border-width: 0 0 3px 3px; transform: rotate(-45deg); }
+.plan-stages .hasnt::before { top: 1.25rem; width: 1rem; height: 3px; background: var(--steel); }
+.plan-stages .hasnt strong { font-weight: 500; color: var(--steel); }
+.plan-extras { margin-block: 1rem 1.75rem; }
+.plan-extras li { padding-block: 0.1875rem; font-weight: 600; }
+.plan .btn { align-self: end; padding-inline: 1rem; }
 .plan--pick .plan-who { color: var(--steel-on-navy); }
-.plan--pick ul { border-top-color: var(--navy-line); }
-.plan--pick .list-yes li::before { border-color: var(--orange); }
+.plan--pick .plan-stages, .plan--pick .plan-stages li { border-color: var(--navy-line); }
+.plan--pick .plan-stages span, .plan--pick .hasnt strong { color: var(--steel-on-navy); }
+.plan--pick .has::before { border-color: var(--orange); }
+.plan--pick .hasnt::before { background: var(--steel-on-navy); }
 .plan--pick :focus-visible { outline-color: var(--white); }
 .plan-terms { margin-top: 3rem; max-width: 60rem; }
 .btn--line { border-color: var(--navy); color: var(--navy); }
@@ -311,6 +366,8 @@ tbody tr:first-child > * { border-top: 0; }
 .service-grid h3 + p { margin-top: 0.5rem; }
 .service-mock { display: grid; gap: 1rem; padding-top: 0.5rem; }
 .service-mock .caption { margin-top: 0; }
+.service-wide { margin-top: clamp(2.5rem, 5vw, 4rem); }
+.header-cta { display: none; }
 
 .founder { display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 4rem); align-items: center; }
 .founder img { width: 100%; border-radius: 6px; }
@@ -400,19 +457,23 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
 
 .sticky-cta { display: none; }
 
-/* Conversation playback on the home page. Only runs when motion is welcome. */
+/* Conversation playback on the home page. The missed call, the text back and the first reply are part of the
+   first paint. Only what follows is delayed, by CSS alone, so nothing depends on the script arriving. */
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
-  .is-waiting { opacity: 0; transform: translateY(6px); }
-  .is-shown { opacity: 1; transform: none; transition: opacity 0.28s ease-out, transform 0.28s ease-out; }
-  .hero-ticket.is-waiting { transform: translateY(14px) rotate(-1.5deg); }
-  .hero-ticket.is-shown { transition-duration: 0.4s; }
+  #hero-phone .msg:nth-child(n + 4), .hero-ticket { animation: arrive 0.3s ease-out both; }
+  #hero-phone .msg:nth-child(4) { animation-delay: 0.9s; }
+  #hero-phone .msg:nth-child(5) { animation-delay: 2s; }
+  #hero-phone .msg:nth-child(6) { animation-delay: 3s; }
+  .hero-ticket { animation-delay: 3.8s; animation-duration: 0.4s; }
 }
+@keyframes arrive { from { opacity: 0; transform: translateY(10px); } }
 
 @media (max-width: 68rem) {
   .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 22rem); gap: 2.5rem; }
   .hero-ticket { position: relative; right: 1.5rem; bottom: auto; margin-top: -2.25rem; }
-  .clock { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 3rem; }
+  .rail ol { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .stages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hazard-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hazard--split { grid-template-columns: minmax(0, 1fr); }
   .hazard--split .ui { max-width: 26rem; }
@@ -421,7 +482,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
   .toc nav { position: static; }
 }
 
-/* Compact header and sticky call to action */
+/* Compact header: from tablet down the call to action sits in the header */
 @media (max-width: 68rem) {
   .menu-btn { display: inline-flex; align-items: center; gap: 0.625rem; min-height: 2.75rem; padding: 0.375rem 0.75rem; border: 1px solid #7f93aa; border-radius: 4px; background: none; color: var(--white); font: 600 1rem var(--font); cursor: pointer; }
   .menu-icon, .menu-icon::before, .menu-icon::after { display: block; width: 1.125rem; height: 2px; background: currentColor; }
@@ -439,13 +500,14 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
   .site-nav li + li { border-top: 1px solid var(--navy-line); }
   .site-nav li a { padding: 0.875rem 0; font-size: 1.125rem; }
   .site-nav li a[aria-current="page"] { box-shadow: none; text-decoration: underline; text-decoration-color: var(--orange); text-decoration-thickness: 3px; }
-  .sticky-cta:not([hidden]) { display: block; position: fixed; inset: auto 0 0; z-index: 25; padding: 0.625rem 1rem calc(0.625rem + env(safe-area-inset-bottom)); background: var(--navy); border-top: 1px solid var(--navy-line); }
-  .has-sticky .site-footer { padding-bottom: 6.5rem; }
+  .header-cta { display: inline-flex; margin-left: auto; }
 }
 
 @media (max-width: 60rem) {
   .plans { grid-template-columns: minmax(0, 1fr); max-width: 34rem; }
-  .plan-who { min-height: 0; }
+  .plan, .plan-stages { grid-template-rows: none; grid-row: auto; }
+  .plan + .plan { margin-top: 1.5rem; }
+  .plan + .plan--pick { margin-top: 3.75rem; }
   .hero-grid, .form-grid, .split, .convo, .service-grid { grid-template-columns: minmax(0, 1fr); }
   .hero-stage { max-width: 35rem; }
   .hero-stage .phone { margin-inline: auto 0; }
@@ -462,11 +524,14 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
   .hero-ticket { position: relative; right: auto; bottom: auto; width: 17rem; margin: -1.25rem 0 0; }
   .hero-stage figcaption { justify-content: flex-start; }
   .ledger > div, .contact-list > div, .guide-list li { grid-template-columns: minmax(0, 1fr); }
-  .clock, .hazard-list, .hazard--split .hazard-list, .rules, .fit, .show, .founder, .field-row, .footer-grid { grid-template-columns: minmax(0, 1fr); }
-  .clock { row-gap: 0; }
-  .clock > li { display: block; padding: 0 0 2.5rem 1.75rem; border-top: 0; border-left: 3px solid var(--navy); }
-  .clock > li:last-child { padding-bottom: 0; }
-  .clock > li::before { top: 0.25rem; left: -9px; }
+  .stages, .hazard-list, .hazard--split .hazard-list, .rules, .fit, .show, .founder, .field-row, .footer-grid { grid-template-columns: minmax(0, 1fr); }
+  .rail ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stages { row-gap: 0; }
+  .stages > li { display: block; padding: 0 0 2.75rem 2rem; margin-left: 1.125rem; border-top: 0; border-left: 3px solid var(--navy); }
+  .stages > li:last-child { padding-bottom: 0; }
+  .stage-n { top: -0.25rem; left: -1.25rem; }
+  .stages h3 { margin-top: 0; }
+  .pipe > ol { grid-template-columns: repeat(5, 15rem); }
   .field-row { gap: 0; }
   .demo-block--tall { grid-template-columns: minmax(0, 1fr); }
   .queue table { display: block; min-width: 0; }
@@ -481,6 +546,15 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
   .queue .is-urgent { background: #fff1e8; }
   .founder img { max-width: 16rem; }
   .hazard-list { gap: 1.5rem; }
+
+  /* Phones: the call to action moves to a docked bar. The page keeps the same amount of room free at its
+     end, and focus and anchor jumps stop above it. The script hides it next to anything you can operate. */
+  .header-cta { display: none; }
+  .has-bar { --bar: calc(3.75rem + env(safe-area-inset-bottom)); padding-bottom: var(--bar); background: #061325; }
+  .has-bar main { background: var(--white); }
+  html:has(.has-bar) { scroll-padding-bottom: 5rem; }
+  .sticky-cta:not([hidden]) { display: block; position: fixed; inset: auto 0 0; z-index: 25; height: var(--bar); padding: 0.5rem 1rem calc(0.5rem + env(safe-area-inset-bottom)); background: var(--navy); border-top: 1px solid var(--navy-line); }
+  .sticky-cta .btn { min-height: 2.75rem; padding-block: 0.5rem; font-size: 1rem; }
 }
 
 @media (max-width: 22.5rem) {

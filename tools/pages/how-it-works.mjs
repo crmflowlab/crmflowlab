@@ -13,16 +13,17 @@ const questions = [
   ['What if the AI gets something wrong?',
     '<p>When a reply is unclear, the system is set up to hand over instead of guessing. The conversation goes to a person with the full history attached. You can read every message, and we correct the wording and rules as real conversations come in.</p>'],
   ['Does it work for website forms and social media messages?',
-    '<p>Yes for website inquiries and texts. Direct messages from Facebook and Instagram can be included where the platform supports it for your type of account. We confirm which channels will work before setup starts.</p>'],
+    '<p>Yes, for website inquiries and texts. Direct messages from Facebook and Instagram can be included where the platform supports it for your type of account. We confirm which channels will work before setup starts.</p>'],
 ];
 
 export default ({ clips }) => ({
   path: '/how-it-works', file: 'how-it-works.html', og: 'how-it-works',
-  title: 'How Missed-Call Text-Back Works + Demo | CRM Flow Lab',
-  description: 'See a missed call become a booked job: the text back, the questions, the booking, the owner alert and the rules for sending emergencies to a human.',
+  title: 'How It Works: Missed Call to Booked Job | CRM Flow Lab',
+  description: 'Two videos and a full example: the text back, the emergency check, the booking, the estimate follow-up, the review request and the pipeline you see.',
   h1: 'How a missed call turns into a booked job',
   trail,
-  schema: [videoSchema('demo', clips.demo, '/how-it-works'), faqPage(questions, '/how-it-works')],
+  schema: [videoSchema('demo', clips.demo, '/how-it-works'), videoSchema('system', clips.system, '/how-it-works'), faqPage(questions, '/how-it-works')],
+  videos: ['demo', 'system'],
   body: `<section class="page-head">
     <div class="wrap">
       ${crumbs(trail)}
@@ -35,6 +36,7 @@ export default ({ clips }) => ({
     <div class="wrap">
       <h2 id="demo-h">Watch the demo</h2>
       ${videoSection('demo', clips.demo, { eager: true })}
+      <p class="section-link"><a href="#full-system">Skip to the full-system video</a></p>
     </div>
   </section>
 
@@ -105,7 +107,20 @@ export default ({ clips }) => ({
     </div>
   </section>
 
-  <section class="section" id="setup" aria-labelledby="setup-h">
+  <section class="section" id="full-system" aria-labelledby="full-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="full-h">After the booking: the full system</h2>
+        <p class="lead">A booked job isn’t the end of it. Estimates need chasing, finished jobs need a review request, and every lead needs a place where you can see it. This video covers all eight stages.</p>
+      </div>
+      ${videoSection('system', clips.system)}
+      <h3 class="queue-h">The pipeline behind it</h3>
+      ${ui.pipelineBoard()}
+      <p class="section-link"><a href="/services">Read about each service</a></p>
+    </div>
+  </section>
+
+  <section class="section section--tint" id="setup" aria-labelledby="setup-h">
     <div class="wrap split">
       <div>
         <h2 id="setup-h">What we need from you</h2>

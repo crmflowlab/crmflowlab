@@ -26,7 +26,7 @@ In `site.config.mjs`, `TODO` shows a marked placeholder on the page and `null` h
 
 ## Prices
 
-Plans live in `lib/pricing.mjs`. Change a number there and the Services page, home page FAQ, structured data and `llms.txt` all follow after `npm run build`.
+Plans live in `lib/pricing.mjs`, and what each one covers is listed against the eight stages in `lib/stages.mjs`. Change a number there and the Services page, home page FAQ, structured data and `llms.txt` all follow after `npm run build`.
 
 ## Add a guide
 
@@ -37,15 +37,17 @@ The Resources page, sitemap, `llms.txt`, contents list, article markup and "Keep
 
 ## Videos
 
-The two site videos are drawn from the same mockups the pages use:
+`videos/crm-flow-lab-full-system.mp4` was supplied by the owner. Its transcript and caption times are the `system` entry in `video/timings.json`, so update that entry if the file is ever replaced.
+
+The other two (`demo` and `services`) are drawn from the same mockups the pages use:
 
 - `video/scripts.json`: the spoken lines and the pause after each one
 - `video/voice.py`: narration (Kokoro, offline, free) and exact line times
 - `video/film.mjs`: the picture. Add `--stills 3,12.5` to check moments before a full render
 - `video/sound.py`: phone ring, message pops and a quiet pad, all synthesized
-- `video/make.sh <model folder> <work folder> [demo|services]`: does everything
+- `video/make.sh <model folder> <work folder> [names]`: does everything, for the names you list
 
-To use your own recording instead, save it over `videos/crm-flow-lab-demo.mp4` (under 25 MB, fast-start), then run `npm run build`. Vertical or landscape layout switches by itself, and captions are spread across the new length.
+To use your own recording instead, save it over the file (for example `videos/crm-flow-lab-demo.mp4`) (under 25 MB, fast-start), then run `npm run build`. Vertical or landscape layout switches by itself, and captions are spread across the new length.
 
 ## Make the forms deliver
 

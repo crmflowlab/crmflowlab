@@ -121,9 +121,12 @@ export const estimateFollowUp = () => `<div class="ui ui--text">
         <p class="ui-status">${ICON.check}<span>Passed to a person to answer</span></p>
       </div>`.replace('Heating & Air', 'Heating &amp; Air');
 
+const STAR = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M12 3l2.7 5.9 6.3.7-4.7 4.3 1.3 6.3L12 17l-5.6 3.2 1.3-6.3L3 9.6l6.3-.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+
 export const reviewRequest = () => `<div class="ui ui--text">
         <p class="ui-title">Sent after the job is marked done</p>
-        <p class="ui-bubble">Thanks for having us out today. If you have a minute, an honest Google review helps your neighbors find us: [your review link]</p>
+        <p class="ui-bubble">Thanks for having us out today. If you have a minute, an honest Google review helps your neighbors find us.</p>
+        <p class="ui-stars"><span>${STAR.repeat(5)}</span><strong>Leave a review</strong></p>
         <p class="ui-status">${ICON.check}<span>Same message to every customer</span></p>
       </div>`;
 
@@ -132,4 +135,79 @@ export const webLead = () => `<div class="ui ui--text">
         <p class="ui-reply">Looking for a quote to replace a 15-year-old furnace.</p>
         <p class="ui-bubble ui-bubble--next">Thanks for writing. Is it still heating all right for now? We can send someone to look tomorrow, 10 AM to noon, or Thursday, 2 to 4 PM. Which works?</p>
         <p class="ui-status">${ICON.check}<span>Replied 9:08 PM</span></p>
+      </div>`;
+
+export const leadInbox = () => `<div class="ui ui--inbox">
+        <p class="ui-title">New today, every channel</p>
+        <ul>
+          <li><span class="chan">Call</span><span><strong>(215) 555-0142</strong> Missed at 2:14 PM</span></li>
+          <li><span class="chan">Text</span><span><strong>(215) 555-0163</strong> “No hot water since last night”</span></li>
+          <li><span class="chan">Website</span><span><strong>Quote form</strong> “Furnace is 15 years old”</span></li>
+          <li><span class="chan">Message</span><span><strong>Facebook</strong> “Do you work weekends?”</span></li>
+        </ul>
+      </div>`;
+
+export const daySheet = () => `<div class="ui ui--day">
+        <p class="ui-title">Your calendar, tomorrow</p>
+        <ul>
+          <li class="is-new"><span>8 to 10</span><strong>AC running, not cooling</strong></li>
+          <li class="is-busy"><span>10 to 12</span>Busy</li>
+          <li><span>1 to 3</span>Open</li>
+          <li><span>3 to 5</span>Open</li>
+        </ul>
+        <p class="ui-status">${ICON.check}<span>Booked, and you got a text</span></p>
+      </div>`;
+
+export const estimateTrail = () => `<div class="ui ui--trail">
+        <p class="ui-title">Estimate for a new furnace</p>
+        <ul>
+          <li><strong>Monday</strong> Estimate sent</li>
+          <li><strong>Thursday</strong> “Any questions about the estimate?”</li>
+          <li><strong>Friday</strong> “Does it include removing the old one?”</li>
+        </ul>
+        <p class="ui-status">${ICON.check}<span>Messages stopped, Mike is answering</span></p>
+      </div>`;
+
+export const reactivation = () => `<div class="ui ui--text">
+        <p class="ui-title">To a past customer who said yes to texts</p>
+        <p class="ui-bubble">Hi, it’s Sample Heating &amp; Air. It’s been about a year since your AC checkup. Want a time for this year’s? Reply STOP to opt out.</p>
+        <p class="ui-status">${ICON.check}<span>Consent on file</span></p>
+      </div>`;
+
+const board = [
+  ['New lead', [
+    ['(215) 555-0178', 'No heat, infant at home', 'Mike is calling now', 'urgent'],
+    ['Website form', 'Quote for a water heater', 'Reply sent 9:08 AM'],
+  ]],
+  ['Replied', [
+    ['(215) 555-0163', 'No hot water since last night', 'Choosing a time'],
+    ['Facebook message', 'Asked about weekend visits', 'Office answers by 10 AM'],
+  ]],
+  ['Booked', [
+    ['(215) 555-0142', 'AC running, not cooling', 'Tomorrow, 8 to 10 AM'],
+    ['(215) 555-0121', 'Kitchen drain backed up', 'Today, 1 to 3 PM'],
+  ]],
+  ['Estimate sent', [
+    ['(215) 555-0135', 'New furnace', 'Next message goes Thursday'],
+  ]],
+  ['Review asked', [
+    ['(215) 555-0108', 'Water heater installed', 'Request sent yesterday'],
+  ]],
+];
+
+export const pipelineBoard = () => `<figure class="pipe-figure">
+        <div class="pipe" role="region" aria-label="Sample CRM pipeline" tabindex="0">
+          <ol>
+            ${board.map(([stage, cards]) => `<li class="pipe-col">
+              <p class="pipe-head">${stage} <span><span class="sr-only">, sample count </span>${cards.length}</span></p>
+              <ul>${cards.map(([who, job, next, flag]) => `<li class="pipe-card${flag ? ' pipe-card--urgent' : ''}">${flag ? '<span class="tag tag--urgent">Emergency</span>' : ''}<strong>${who}</strong><span>${job}</span><em>${next}</em></li>`).join('')}</ul>
+            </li>`).join('\n            ')}
+          </ol>
+        </div>
+        <figcaption>Sample pipeline. Every name, number and job here is made up.</figcaption>
+      </figure>`;
+
+export const miniPipeline = () => `<div class="ui ui--stages">
+        <p class="ui-title">Where today’s leads stand</p>
+        <ul>${board.map(([stage, cards]) => `<li><span>${stage}</span><strong>${cards.length}</strong></li>`).join('')}</ul>
       </div>`;
