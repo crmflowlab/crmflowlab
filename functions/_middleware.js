@@ -4,7 +4,7 @@
 export const REDIRECTS = {
   '/dental': '/',
   '/medspa': '/',
-  '/pricing': '/services',
+  '/pricing': '/services#pricing',
   '/results': '/how-it-works',
   '/automation': '/services',
   '/blog': '/resources/',
@@ -13,8 +13,8 @@ export const REDIRECTS = {
   '/demo': '/how-it-works',
 };
 
-/** Temporary: becomes a real booking page again if an online calendar is added. */
-export const TEMPORARY = { '/book': '/contact' };
+/** Temporary, because these addresses may get their own page again. */
+export const TEMPORARY = { '/book': '/contact#book' };
 
 /** Lower-level form of a path: no trailing slash, no .html, no index. */
 const normalize = (/** @type {string} */ path) =>
@@ -43,7 +43,9 @@ export async function onRequest(context) {
 
   const hit = redirectFor(url.pathname);
   if (hit) {
-    url.pathname = hit.to;
+    const [pathname, hash = ''] = hit.to.split('#');
+    url.pathname = pathname;
+    url.hash = hash;
     return Response.redirect(url.toString(), hit.status);
   }
   if (bareDomain) return Response.redirect(url.toString(), 301);

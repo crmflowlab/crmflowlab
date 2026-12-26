@@ -1,5 +1,5 @@
 import { site } from '../site.config.mjs';
-import { crumbs, faq, auditForm, inspectionSheet } from '../lib/components.mjs';
+import { crumbs, faq, auditForm, inspectionSheet, bookingSection } from '../lib/components.mjs';
 import { faqPage } from '../lib/schema.mjs';
 
 const trail = [['/free-lead-leak-audit', 'Free Lead-Leak Audit']];
@@ -47,7 +47,7 @@ export default () => ({
           <li><strong>Follow-up gaps:</strong> estimates nobody chased</li>
           <li><strong>Booking process:</strong> where ready customers give up</li>
         </ul>
-        <p class="note">We reply ${site.responseTime}. You don’t have to buy anything.</p>
+        <p class="note">We reply ${site.responseTime}. You don’t have to buy anything. ${site.bookingUrl ? 'Rather talk first? <a href="#book">Pick a time</a>.' : ''}</p>
       </div>
       <div class="form-card" id="form">
         ${auditForm()}
@@ -55,7 +55,9 @@ export default () => ({
     </div>
   </section>
 
-  <section class="section section--tint" aria-labelledby="checks-h">
+  ${bookingSection({ heading: 'Rather pick a time now?', body: 'Skip the form and book your audit call directly. It’s a video call, and the times you see are in your own time zone.' })}
+
+  <section class="section" aria-labelledby="checks-h">
     <div class="wrap split">
       <div>
         <h2 id="checks-h">Exactly what we check</h2>

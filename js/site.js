@@ -81,9 +81,45 @@
       }, { rootMargin: '300px 0px' });
       near.observe(v);
     }
-    v.addEventListener('play', () => track('video_play', { video: 'missed-call-demo' }), { once: true });
-    v.addEventListener('ended', () => track('video_complete', { video: 'missed-call-demo' }), { once: true });
+    const name = v.dataset.video || 'video';
+    v.addEventListener('play', () => track('video_play', { video: name }), { once: true });
+    v.addEventListener('ended', () => track('video_complete', { video: name }), { once: true });
   });
+
+  // Booking calendar (Cal.com). Nothing is requested until someone scrolls close to it.
+  const booking = /** @type {HTMLElement | null} */ (doc.querySelector('.booking[data-cal]'));
+  if (booking) {
+    const load = () => {
+      const w = /** @type {any} */ (window);
+      // Cal.com's own queue: calls made before its script arrives are replayed when it does.
+      const cal = w.Cal = w.Cal || function (/** @type {any[]} */ ...args) {
+        if (args[0] === 'init') {
+          const api = Object.assign((/** @type {any[]} */ ...a) => { api.q.push(a); }, { q: /** @type {any[][]} */ ([]) });
+          cal.ns[args[1]] = cal.ns[args[1]] || api;
+          cal.ns[args[1]].q.push(args);
+          cal.q.push(['initNamespace', args[1]]);
+        } else cal.q.push(args);
+      };
+      cal.ns = cal.ns || {};
+      cal.q = cal.q || [];
+      cal.loaded = true;
+      const script = doc.createElement('script');
+      script.src = 'https://app.cal.com/embed/embed.js';
+      script.async = true;
+      const wait = booking.querySelector('.booking-wait');
+      script.onerror = () => { if (wait) wait.textContent = 'The calendar couldn’t load here. Use the link below to see open times.'; };
+      doc.head.append(script);
+      cal('init', 'book', { origin: 'https://app.cal.com' });
+      cal.ns.book('inline', { elementOrSelector: booking, calLink: booking.dataset.cal, config: { layout: 'month_view', theme: 'light' } });
+      cal.ns.book('ui', { theme: 'light', layout: 'month_view', cssVarsPerTheme: { light: { 'cal-brand': '#0A1B30' } } });
+      cal.ns.book('on', { action: 'linkReady', callback: () => { if (wait) wait.remove(); } });
+      cal.ns.book('on', { action: 'bookingSuccessful', callback: () => track('book_appointment', { method: 'calendar' }) });
+    };
+    const near = new IntersectionObserver((entries) => {
+      if (entries.some((x) => x.isIntersecting)) { near.disconnect(); load(); }
+    }, { rootMargin: '250px 0px' });
+    near.observe(booking);
+  }
 
   // Sticky mobile call to action. Hidden near the top, near any form or matching button, and while typing.
   const sticky = /** @type {HTMLElement | null} */ (doc.querySelector('.sticky-cta'));
@@ -100,7 +136,7 @@
       entries.forEach((x) => { if (x.isIntersecting) visible.add(x.target); else visible.delete(x.target); });
       update();
     });
-    doc.querySelectorAll('.hero-copy, .page-head h1, .form-card, main .btn--primary, .site-footer').forEach((el) => watch.observe(el));
+    doc.querySelectorAll('.hero-copy, .page-head h1, .form-card, .booking, main .btn--primary, .site-footer').forEach((el) => watch.observe(el));
     const isField = (/** @type {EventTarget | null} */ t) => t instanceof Element && t.matches('input, select, textarea');
     doc.addEventListener('focusin', (e) => { if (isField(e.target)) { typing = true; update(); } });
     doc.addEventListener('focusout', () => { typing = false; update(); });

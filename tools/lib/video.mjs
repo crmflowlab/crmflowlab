@@ -1,6 +1,7 @@
+import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { site, video, TODO } from '../site.config.mjs';
+import { site, videos } from '../site.config.mjs';
 import { esc } from './html.mjs';
 
 /** Read duration, size and fast-start state from an MP4 without any dependency. */
@@ -22,14 +23,18 @@ export function probeMp4(buffer) {
   return { seconds: ticks / timescale, width, height, fastStart: mdat < 0 || mvhd < mdat };
 }
 
-/** The demo video as it exists on disk right now, or null while the owner has not supplied it. */
-export function loadVideo(root) {
+const timings = JSON.parse(readFileSync(new URL('../video/timings.json', import.meta.url), 'utf8'));
+export const transcript = (key) => timings[key].cues.map((c) => c.text);
+
+/** A site video as it exists on disk right now, or null if the file is missing. */
+export function loadVideo(root, key) {
+  const video = videos[key];
   const path = join(root, video.file);
   if (!existsSync(path)) return null;
   const buffer = readFileSync(path);
   const probe = probeMp4(buffer);
   if (!probe) throw new Error(`${video.file} is not a readable MP4`);
-  return { ...probe, bytes: buffer.length, tall: probe.height > probe.width };
+  return { ...probe, key, bytes: buffer.length, version: createHash('sha256').update(buffer).digest('hex').slice(0, 8), tall: probe.height > probe.width };
 }
 
 const stamp = (s) => {
@@ -38,65 +43,60 @@ const stamp = (s) => {
   return `${p(Math.floor(ms / 3600000))}:${p(Math.floor(ms / 60000) % 60)}:${p(Math.floor(ms / 1000) % 60)}.${p(ms % 1000, 3)}`;
 };
 
-/** Captions from the approved transcript, timed in proportion to the length of each line. */
-export function writeCaptions(root, seconds = 46) {
-  const lines = video.transcript;
-  const weights = lines.map((l) => l.split(/\s+/).length + 1.5);
-  const total = weights.reduce((a, b) => a + b, 0);
-  const lead = 0.4;
-  const span = Math.max(seconds - lead - 0.6, 1);
-  let t = lead;
-  const cues = lines.map((line, i) => {
-    const start = t;
-    t += (weights[i] / total) * span;
-    return `${i + 1}\n${stamp(start)} --> ${stamp(t - 0.08)}\n${line}`;
-  });
-  const out = join(root, video.captions);
+/** Exact cue times for the videos we made; for any other file, spread the lines across its length. */
+export function writeCaptions(root, key, seconds) {
+  const made = timings[key];
+  let cues = made.cues;
+  if (seconds && Math.abs(seconds - made.seconds) > 1) {
+    const weights = cues.map((c) => c.text.split(/\s+/).length + 1.5);
+    const total = weights.reduce((a, b) => a + b, 0);
+    let t = 0.4;
+    cues = cues.map((c, i) => {
+      const start = t;
+      t += (weights[i] / total) * Math.max(seconds - 1, 1);
+      return { text: c.text, start, end: t - 0.08 };
+    });
+  }
+  const out = join(root, videos[key].captions);
   mkdirSync(dirname(out), { recursive: true });
-  writeFileSync(out, `WEBVTT\n\n${cues.join('\n\n')}\n`);
+  writeFileSync(out, `WEBVTT\n\n${cues.map((c, i) => `${i + 1}\n${stamp(c.start)} --> ${stamp(c.end)}\n${c.text}`).join('\n\n')}\n`);
 }
 
-export function videoSection(clip, { eager = false } = {}) {
-  const tall = clip?.tall ?? false;
-  const poster = `/${tall ? video.posterTall : video.posterWide}`;
-  const [w, h] = clip ? [clip.width, clip.height] : [1280, 720];
-  const player = clip
-    ? `<video class="player" controls playsinline preload="${eager ? 'metadata' : 'none'}" ${eager ? '' : 'data-lazy-metadata '}poster="${poster}" width="${w}" height="${h}" aria-label="${esc(video.title)}">
-        <source src="/${video.file}" type="video/mp4" />
-        <track kind="captions" src="/${video.captions}" srclang="en" label="English" default />
-        <p>Your browser cannot play this video. <a href="/${video.file}">Download the demo</a> or read the transcript below.</p>
-      </video>`
-    : `<div class="player player--pending">
-        <img src="${poster}" width="1280" height="720" loading="lazy" decoding="async" alt="Demo cover: a missed call on a phone turns into a text conversation and a booked job ticket" />
-        <p class="player-note"><strong>Demo video coming soon.</strong> The full transcript is below, and the <a href="/how-it-works#conversation">example conversation</a> shows the same call step by step.</p>
-      </div>`;
-  return `<div class="demo-block${tall ? ' demo-block--tall' : ''}">
+export function videoSection(key, clip, { eager = false } = {}) {
+  const video = videos[key];
+  if (!clip) throw new Error(`${video.file} is missing`);
+  const poster = `/${clip.tall ? video.posterTall : video.posterWide}`;
+  return `<div class="demo-block${clip.tall ? ' demo-block--tall' : ''}">
     <figure class="demo">
-      ${player}
-      <figcaption>Demonstration with a sample company and a sample caller. It is not a client result.</figcaption>
+      <video class="player" data-video="${key}" controls playsinline preload="${eager ? 'metadata' : 'none'}" ${eager ? '' : 'data-lazy-metadata '}poster="${poster}" width="${clip.width}" height="${clip.height}" aria-label="${esc(video.title)}">
+        <source src="/${video.file}?v=${clip.version}" type="video/mp4" />
+        <track kind="captions" src="/${video.captions}" srclang="en" label="English" />
+        <p>Your browser cannot play this video. <a href="/${video.file}">Download it</a> or read the transcript below.</p>
+      </video>
+      <figcaption>${video.note}</figcaption>
     </figure>
-    <details class="transcript"${tall ? ' open' : ''}>
-      <summary>Read the full demo transcript</summary>
+    <details class="transcript"${clip.tall ? ' open' : ''}>
+      <summary>${video.transcriptLabel}</summary>
       <div class="transcript-body">
-        ${video.transcript.map((l) => `<p>${esc(l)}</p>`).join('\n        ')}
+        ${transcript(key).map((l) => `<p>${esc(l)}</p>`).join('\n        ')}
       </div>
     </details>
     </div>`;
 }
 
-export function videoSchema(clip, pagePath) {
-  if (!clip) return null; // never describe a file that is not there
+export function videoSchema(key, clip, pagePath) {
+  const video = videos[key];
   const s = Math.round(clip.seconds);
   return {
     '@type': 'VideoObject',
-    '@id': `${site.url}${pagePath}#demo-video`,
+    '@id': `${site.url}${pagePath}#${key}-video`,
     name: video.title,
     description: video.description,
     thumbnailUrl: [`${site.url}/${clip.tall ? video.posterTall : video.posterWide}`],
-    uploadDate: video.uploadDate === TODO ? site.published : video.uploadDate,
+    uploadDate: video.uploadDate,
     duration: `PT${s >= 60 ? `${Math.floor(s / 60)}M` : ''}${s % 60}S`,
     contentUrl: `${site.url}/${video.file}`,
-    transcript: video.transcript.join(' '),
+    transcript: transcript(key).join(' '),
     inLanguage: 'en-US',
     publisher: { '@id': `${site.url}/#organization` },
   };
