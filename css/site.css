@@ -149,15 +149,10 @@ sup a { padding: 0.35em 0.3em; }
 .demo video.player { aspect-ratio: 16 / 9; height: auto; }
 .demo-block--tall { display: grid; grid-template-columns: minmax(0, 23rem) minmax(0, 1fr); gap: 1.5rem clamp(2rem, 6vw, 5rem); align-items: center; }
 .demo-block--tall video.player { aspect-ratio: 9 / 16; }
-.demo-block--tall .transcript { margin-top: 0; }
 .video-label { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.125rem 1.5rem; padding-bottom: 0.75rem; }
 .video-label span { color: var(--steel); }
 .demo figcaption, .caption { margin-top: 0.75rem; font-size: 0.9375rem; color: var(--steel); }
 h2 + .demo-block { margin-top: 1.75rem; }
-.transcript { max-width: 60rem; margin-top: 1rem; border-block: 1px solid var(--rule); }
-.transcript summary { padding: 0.875rem 0; font-weight: 600; cursor: pointer; }
-.transcript-body { max-width: 60ch; padding-bottom: 1.25rem; }
-.transcript-body p + p { margin-top: 0.5rem; }
 
 /* The eight stages: a numbered line in the hero, then a card for each */
 .rail { padding-bottom: clamp(2rem, 3vw, 2.5rem); }

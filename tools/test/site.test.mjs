@@ -4,7 +4,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { pages, root, build } from '../build.mjs';
 import { site, videos, TODO } from '../site.config.mjs';
-import { loadVideo, transcript } from '../lib/video.mjs';
+import { loadVideo, spokenLines } from '../lib/video.mjs';
 import { plans, usd } from '../lib/pricing.mjs';
 import { stages } from '../lib/stages.mjs';
 import { text } from '../lib/html.mjs';
@@ -84,7 +84,7 @@ test('structured data parses and FAQ answers match the visible page exactly', ()
   }
 });
 
-test('every video is embedded with controls, cover, captions, transcript and matching schema', () => {
+test('every video is embedded with controls, cover, captions and matching schema', () => {
   const where = { demo: ['/', '/how-it-works'], system: ['/', '/how-it-works'], services: ['/services'] };
   for (const [key, paths] of Object.entries(where)) {
     const clip = loadVideo(root, key);
@@ -98,7 +98,8 @@ test('every video is embedded with controls, cover, captions, transcript and mat
       assert.match(h, new RegExp(`<video[^>]*data-video="${key}"[^>]*controls`));
       assert.ok(!/<video[^>]*autoplay/.test(h));
       assert.ok(existsSync(join(root, videos[key].posterWide)));
-      for (const line of transcript(key)) { assert.ok(vtt.includes(line)); assert.ok(body(h).includes(line), `${path}: ${line}`); }
+      for (const line of spokenLines(key)) assert.ok(vtt.includes(line), line);
+      assert.ok(!h.includes('class="transcript"'), `${path} shows a video script`);
       assert.match(body(h), /[Nn]ot (a )?client result/);
       const node = graph(h).find((n) => n['@type'] === 'VideoObject' && n.contentUrl === `${site.url}/${videos[key].file}`);
       assert.ok(node, `${path}: no schema for the ${key} video`);

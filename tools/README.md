@@ -37,7 +37,7 @@ The Resources page, sitemap, `llms.txt`, contents list, article markup and "Keep
 
 ## Videos
 
-`videos/crm-flow-lab-full-system.mp4` was supplied by the owner. Its transcript and caption times are the `system` entry in `video/timings.json`, so update that entry if the file is ever replaced.
+`videos/crm-flow-lab-full-system.mp4` was supplied by the owner. Its cover, `images/video/full-system-cover.jpg`, is a frame from the same file. Its spoken lines and caption times are the `system` entry in `video/timings.json`, so update that entry if the file is ever replaced.
 
 The other two (`demo` and `services`) are drawn from the same mockups the pages use:
 
