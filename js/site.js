@@ -46,31 +46,23 @@
     else if (/^(mailto|tel):/.test(href)) track('contact_link_click', { link_type: href.split(':')[0] });
   });
 
-  // Home page: play the example conversation once it is visible
+  // Home page: the conversation plays by itself in CSS. Restart it when a phone user scrolls to it, or on request.
   const phone = doc.getElementById('hero-phone');
   const replay = doc.getElementById('replay');
   if (phone && replay && !calm) {
     const ticket = doc.querySelector('.hero-ticket');
-    const parts = Array.from(phone.querySelectorAll('.msg'));
-    if (ticket) parts.push(ticket);
-    /** @type {number[]} */
-    let timers = [];
     const play = () => {
-      timers.forEach(clearTimeout);
-      timers = [];
-      parts.forEach((p) => { p.classList.remove('is-shown'); p.classList.add('is-waiting'); });
-      let at = 250;
-      parts.forEach((p) => {
-        timers.push(window.setTimeout(() => { p.classList.remove('is-waiting'); p.classList.add('is-shown'); }, at));
-        at += p.classList.contains('msg--event') ? 900 : 1050;
-      });
+      const moving = [phone, ticket].flatMap((el) => (el ? el.getAnimations({ subtree: true }) : []));
+      moving.forEach((m) => { m.currentTime = 0; m.play(); });
     };
     replay.hidden = false;
     replay.addEventListener('click', play);
-    const seen = new IntersectionObserver((entries) => {
-      if (entries.some((x) => x.isIntersecting)) { seen.disconnect(); play(); }
-    }, { threshold: 0.2 });
-    seen.observe(phone);
+    if (phone.getBoundingClientRect().top > window.innerHeight * 0.8) {
+      const seen = new IntersectionObserver((entries) => {
+        if (entries.some((x) => x.isIntersecting)) { seen.disconnect(); play(); }
+      }, { threshold: 0.2 });
+      seen.observe(phone);
+    }
   }
 
   // Demo video: read its details only when it is close to the screen, and count plays
@@ -121,22 +113,23 @@
     near.observe(booking);
   }
 
-  // Sticky mobile call to action. Hidden near the top, near any form or matching button, and while typing.
+  // Docked call to action on phones. It steps aside for anything a visitor can operate: buttons, videos, forms,
+  // the calendar, questions and the footer. It also hides while typing.
   const sticky = /** @type {HTMLElement | null} */ (doc.querySelector('.sticky-cta'));
   if (sticky) {
     /** @type {Set<Element>} */
     const visible = new Set();
     let typing = false;
+    doc.body.classList.add('has-bar');
     const update = () => {
       const show = visible.size === 0 && !typing;
       sticky.hidden = !show;
-      doc.body.classList.toggle('has-sticky', show);
     };
     const watch = new IntersectionObserver((entries) => {
       entries.forEach((x) => { if (x.isIntersecting) visible.add(x.target); else visible.delete(x.target); });
       update();
     });
-    doc.querySelectorAll('.hero-copy, .page-head h1, .form-card, .booking, main .btn--primary, .site-footer').forEach((el) => watch.observe(el));
+    doc.querySelectorAll('.hero-copy, .page-head h1, .form-card, .booking, .player, .pipe, .queue, summary, main .btn, main button, .site-footer').forEach((el) => watch.observe(el));
     const isField = (/** @type {EventTarget | null} */ t) => t instanceof Element && t.matches('input, select, textarea');
     doc.addEventListener('focusin', (e) => { if (isField(e.target)) { typing = true; update(); } });
     doc.addEventListener('focusout', () => { typing = false; update(); });
