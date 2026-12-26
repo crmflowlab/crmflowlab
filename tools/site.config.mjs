@@ -57,7 +57,7 @@ export const videos = {
     captions: 'captions/crm-flow-lab-demo.en.vtt',
     posterWide: 'images/video/missed-call-recovery-demo-poster.jpg',
     posterTall: 'images/video/missed-call-recovery-demo-poster-vertical.jpg',
-    label: 'The short demo: one missed call, from ring to booked job',
+    label: 'One missed call, step by step',
     title: 'Missed call to booked job: CRM Flow Lab demo',
     description:
       'A demonstration of missed-call recovery for HVAC and plumbing companies: a homeowner calls, nobody answers, and a text goes out within seconds to sort emergency from routine and book the job. Sample scenario, not a client result.',
@@ -66,7 +66,7 @@ export const videos = {
   },
   system: {
     file: 'videos/crm-flow-lab-full-system.mp4',
-    captions: 'captions/crm-flow-lab-full-system.en.vtt',
+    captions: null, // his file already shows captions in the picture, so a second track would put two lines on screen
     posterWide: 'images/video/full-system-cover.jpg',
     posterTall: 'images/video/full-system-cover.jpg',
     label: 'The full system, end to end',
@@ -81,7 +81,7 @@ export const videos = {
     captions: 'captions/crm-flow-lab-services.en.vtt',
     posterWide: 'images/video/crm-flow-lab-services-poster.jpg',
     posterTall: 'images/video/crm-flow-lab-services-poster.jpg',
-    label: 'Four places jobs slip away, and what closes each one',
+    label: 'The short version: four services',
     title: 'Four places jobs slip away, and how CRM Flow Lab closes each one',
     description:
       'A short overview of four services for HVAC and plumbing companies: missed-call recovery, AI lead follow-up, estimate follow-up and review requests. Sample messages, not client results.',

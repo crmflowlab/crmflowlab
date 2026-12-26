@@ -37,11 +37,11 @@ function sitemap(all, clips) {
     const v = videos[key];
     return `
     <video:video>
-      <video:thumbnail_loc>${site.url}/${clips[key].tall ? v.posterTall : v.posterWide}</video:thumbnail_loc>
+      <video:thumbnail_loc>${site.url}${clips[key].poster}</video:thumbnail_loc>
       <video:title>${esc(v.title)}</video:title>
       <video:description>${esc(v.description)}</video:description>
-      <video:content_loc>${site.url}/${v.file}</video:content_loc>
-      <video:duration>${Math.round(clips[key].seconds)}</video:duration>
+      <video:content_loc>${site.url}${clips[key].src}</video:content_loc>
+      <video:duration>${Math.floor(clips[key].seconds)}</video:duration>
       <video:publication_date>${v.uploadDate}</video:publication_date>
     </video:video>`;
   };

@@ -14,11 +14,12 @@ export const crumbs = (trail) => `<nav class="crumbs" aria-label="Breadcrumb"><o
 export const faq = (items, { heading = 'Questions owners ask', id = 'faq' } = {}) => `<section class="section" id="${id}" aria-labelledby="${id}-h">
     <div class="wrap split">
       <h2 id="${id}-h">${esc(heading)}</h2>
-      <div class="faq">
+      <div class="faq${items.length > 8 ? ' faq--long' : ''}">
         ${items.map(([q, a]) => `<details>
           <summary><h3>${q}</h3></summary>
           <div class="faq-a">${a}</div>
         </details>`).join('\n        ')}
+        ${items.length > 8 ? `<button type="button" class="faq-more">Show all ${items.length} questions</button>` : ''}
       </div>
     </div>
   </section>`;
@@ -68,7 +69,7 @@ const options = (list) => list.map((o) => `<option>${o}</option>`).join('');
 
 const field = ({ name, label, type = 'text', required = false, autocomplete, hint, attrs = '', control }) => {
   const describe = [hint && `${name}-hint`, `${name}-error`].filter(Boolean).join(' ');
-  const shared = `id="${name}" name="${name}"${required ? ' required' : ''}${autocomplete ? ` autocomplete="${autocomplete}"` : ''} aria-describedby="${describe}"${attrs ? ` ${attrs}` : ''}`;
+  const shared = `id="${name}" name="${name}"${required ? ' required' : ''}${autocomplete ? ` autocomplete="${autocomplete}"` : ''} aria-invalid="false" aria-describedby="${describe}"${attrs ? ` ${attrs}` : ''}`;
   return `<div class="field">
           <label for="${name}">${label}${required ? '' : ' <span class="optional">(optional)</span>'}</label>
           ${hint ? `<p class="hint" id="${name}-hint">${hint}</p>` : ''}
@@ -138,6 +139,12 @@ export const contactForm = () => formShell({
         <p><a class="btn btn--primary" href="${cta.href}">${cta.label}</a></p>`,
 });
 
+/** Holds the calendar's place, in its shape, until Cal.com has drawn the real one on top. */
+const bookingSkeleton = `<div class="booking-wait">
+        <p role="status">Getting open times</p>
+        <div class="sk" aria-hidden="true"><div class="sk-info"><i></i><i></i><i></i><i></i></div><div class="sk-month">${'<i></i>'.repeat(35)}</div><div class="sk-times">${'<i></i>'.repeat(8)}</div></div>
+      </div>`;
+
 /** Live calendar. Loads only when someone scrolls near it, and always has a plain link beside it. */
 export const bookingSection = ({ heading, body }) => (site.bookingUrl && site.bookingUrl !== TODO ? `<section class="section section--tint" id="book" aria-labelledby="book-h">
     <div class="wrap">
@@ -145,7 +152,7 @@ export const bookingSection = ({ heading, body }) => (site.bookingUrl && site.bo
         <h2 id="book-h">${heading}</h2>
         <p class="lead">${body}</p>
       </div>
-      <div class="booking" data-cal="${esc(new URL(site.bookingUrl).pathname.slice(1))}"><p class="booking-wait">Loading available times…</p></div>
+      <div class="booking" data-cal="${esc(new URL(site.bookingUrl).pathname.slice(1))}">${bookingSkeleton}</div>
       <p class="note">Calendar not showing? <a href="${esc(site.bookingUrl)}" rel="noopener" data-track="book_call_click">Open the booking page</a>.</p>
     </div>
   </section>` : '');

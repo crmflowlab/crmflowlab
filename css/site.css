@@ -149,12 +149,15 @@ sup a { padding: 0.35em 0.3em; }
 .sound-btn { position: absolute; top: clamp(0.5rem, 2vw, 1.25rem); right: clamp(0.5rem, 2vw, 1.25rem); display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0.375rem 0.875rem 0.375rem 0.625rem; border: 2px solid var(--navy); border-radius: 6px; background: var(--white); color: var(--navy); font: 700 1rem/1.2 var(--font); cursor: pointer; }
 .sound-btn[hidden] { display: none; }
 .sound-btn:hover { background: var(--orange); }
+.play-btn { position: absolute; inset: 0; width: 5rem; height: 5rem; margin: auto; display: grid; place-items: center; padding: 0 0 0 0.25rem; border: 4px solid var(--navy); border-radius: 50%; background: var(--orange); color: var(--navy); cursor: pointer; }
+.play-btn[hidden] { display: none; }
+.play-btn:hover { background: var(--orange-hover); }
 .demo .player { width: 100%; background: var(--navy); border-radius: 6px; overflow: hidden; }
 .demo video.player { aspect-ratio: 16 / 9; height: auto; }
 .demo-block--tall { display: grid; grid-template-columns: minmax(0, 23rem) minmax(0, 1fr); gap: 1.5rem clamp(2rem, 6vw, 5rem); align-items: center; }
 .demo-block--tall video.player { aspect-ratio: 9 / 16; }
 .video-label { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.125rem 1.5rem; padding-bottom: 0.75rem; }
-.video-label span { color: var(--steel); }
+.video-label time { color: var(--steel); font-variant-numeric: tabular-nums; }
 .demo figcaption, .caption { margin-top: 0.75rem; font-size: 0.9375rem; color: var(--steel); }
 h2 + .demo-block { margin-top: 1.75rem; }
 h2.sr-only + .demo-block { margin-top: 0; }
@@ -297,8 +300,32 @@ h2.sr-only + .demo-block { margin-top: 0; }
 .btn--line:hover { background: var(--navy); color: var(--white); }
 
 /* Booking calendar */
-.booking { min-height: 36rem; padding: 0.5rem; background: var(--white); border: 1px solid #b9c5d2; border-radius: 6px; }
-.booking-wait { padding: 1.5rem; color: var(--steel); }
+/* Heights are Cal.com's own at each width, measured. Under 768px wide it stacks the month on top of the times. */
+.booking { position: relative; min-height: 578px; background: var(--white); border: 1px solid #b9c5d2; border-radius: 6px; }
+/* The wait covers the real calendar while it draws itself, and the box already has its final height, so nothing moves. */
+.booking-wait { position: absolute; inset: 0; z-index: 1; overflow: hidden; padding: 1.25rem; background: var(--white); border-radius: 6px; color: var(--steel); }
+.booking-failed { padding: 1.25rem; }
+.sk { display: grid; grid-template-columns: 12rem minmax(0, 1fr) 14rem; gap: 2rem; margin-top: 1rem; }
+.sk i { display: block; border-radius: 6px; background: var(--tint); }
+.sk-info { display: grid; align-content: start; gap: 0.75rem; }
+.sk-info i { height: 1rem; }
+.sk-info i:first-child { width: 3rem; height: 3rem; border-radius: 50%; }
+.sk-info i:nth-child(2) { height: 1.75rem; }
+.sk-info i:last-child { width: 60%; }
+.sk-month { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.375rem; align-content: start; }
+.sk-month i { height: 4rem; }
+.sk-month i:nth-child(-n + 8) { visibility: hidden; }
+.sk-times { display: grid; align-content: start; gap: 0.625rem; }
+.sk-times i { height: 2.75rem; }
+@media (max-width: 50.625rem) {
+  .booking { max-width: 32rem; min-height: 1102px; }
+  .sk { grid-template-columns: minmax(0, 1fr); }
+  .sk-month i { height: 2.75rem; }
+  .sk-info { display: none; }
+}
+@media (max-width: 30rem) {
+  .booking { min-height: 998px; }
+}
 .booking + .note { margin-top: 1rem; }
 
 /* FAQ */
@@ -308,6 +335,8 @@ h2.sr-only + .demo-block { margin-top: 0; }
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary::after { content: ""; flex: none; width: 0.6875rem; height: 0.6875rem; margin-right: 0.25rem; border: solid var(--rust); border-width: 0 3px 3px 0; transform: rotate(45deg) translate(-3px, -3px); }
 .faq details[open] summary::after { transform: rotate(-135deg) translate(-3px, -3px); }
+.faq-more, .plan-more { display: none; min-height: 2.75rem; padding: 0.5rem 0; border: 0; background: none; color: var(--rust); font: 700 1rem/1.3 var(--font); text-align: left; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+.plan--pick .plan-more { color: var(--white); }
 .faq-a { max-width: 62ch; padding-bottom: 1.375rem; }
 
 .closer .lead { max-width: 40rem; margin-top: 1rem; }
@@ -317,6 +346,8 @@ h2.sr-only + .demo-block { margin-top: 0; }
 .page-head { padding-block: clamp(1.75rem, 4vw, 3rem) clamp(2.25rem, 5vw, 3.5rem); }
 .page-head h1 { max-width: 17em; font-size: clamp(2.125rem, 4.6vw, 3.5rem); line-height: 1.06; }
 .page-head .lead { max-width: 44rem; margin-top: 1.25rem; }
+.page-head:has(+ .section .demo-block) { padding-block: clamp(1.25rem, 2vw, 1.75rem) 1.5rem; } /* keeps the video on the first screen */
+.page-head:has(+ .section .demo-block) .crumbs { margin-bottom: 0.75rem; }
 .page-head--tall { min-height: 60vh; padding-top: clamp(3rem, 8vw, 6rem); }
 .page-head--tall p { margin-top: 1.25rem; }
 .page-head--tall .jump { margin-block: 1.5rem 2rem; }
@@ -374,6 +405,8 @@ tbody tr:first-child > * { border-top: 0; }
 
 .founder { display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 4rem); align-items: center; }
 .founder img { width: 100%; border-radius: 6px; }
+.founder figcaption { margin-top: 0.75rem; color: var(--steel); }
+.founder figcaption strong { display: block; font-size: 1.1875rem; color: var(--navy); }
 .founder p { margin-top: 1rem; max-width: 60ch; }
 
 /* Forms */
@@ -462,7 +495,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
 /* Conversation playback on the home page. The first four messages are part of the first paint. Only the answer
    and the booking arrive after that, by CSS alone, so nothing depends on the script. */
 @media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
+  html.smooth { scroll-behavior: smooth; }
   .btn { transition: background-color 0.15s, border-color 0.15s, color 0.15s; }
   #hero-phone .msg:nth-child(n + 5), .hero-ticket { animation: arrive 0.3s ease-out both; }
   #hero-phone .msg:nth-child(5) { animation-delay: 1s; }
@@ -528,6 +561,18 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
   .plan, .plan-stages { grid-template-rows: none; grid-row: auto; }
   .plan + .plan { margin-top: 1.5rem; }
   .plan + .plan--pick { margin-top: 3.75rem; }
+  /* Stacked plans start with the nine stage names. The detail behind each one is a tap away, prices and limits always show. */
+  .js .plan-more { display: block; order: 1; }
+  .js .plan-extras { order: 2; }
+  .js .plan .btn { order: 3; }
+  .js .plan:not(.is-open) .plan-stages { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1rem; border-bottom: 1px solid var(--rule); padding-block: 0.375rem; }
+  .js .plan:not(.is-open) .plan-stages li { padding: 0.3125rem 0 0.3125rem 1.75rem; border: 0; font-size: 0.9375rem; }
+  .js .plan:not(.is-open) .plan-stages strong { font-weight: 600; }
+  .js .plan:not(.is-open) .plan-stages .hasnt strong { font-weight: 400; }
+  .js .plan:not(.is-open) .plan-stages span { display: none; }
+  .js .plan:not(.is-open) .has::before { top: 0.5625rem; }
+  .js .plan:not(.is-open) .hasnt::before { top: 0.875rem; }
+  .js .plan--pick:not(.is-open) .plan-stages { border-color: var(--navy-line); }
   .hero-grid, .form-grid, .split, .convo, .service-grid { grid-template-columns: minmax(0, 1fr); }
   .hero-stage { max-width: 35rem; }
   .hero-stage .phone { margin-inline: auto 0; }
@@ -539,10 +584,28 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
 
 @media (max-width: 40rem) {
   body { font-size: 1rem; }
+  /* First screen: headline, offer and a short, still version of the conversation, all in view together. */
+  .page-home .hero-grid { gap: 1.25rem; padding-block: 1.375rem 1.5rem; }
+  .hero h1 { font-size: clamp(1.75rem, 8.4vw, 2.125rem); }
+  .hero .lead { margin-top: 0.75rem; font-size: 1.0625rem; line-height: 1.5; }
+  .lead-more { display: none; }
+  .hero .btn-row { gap: 0.25rem; margin-top: 1.125rem; }
   .hero .btn { width: 100%; }
-  .hero-stage .phone { width: 100%; max-width: 20.5rem; margin-inline: auto; }
-  .hero-ticket { position: relative; right: auto; bottom: auto; width: 17rem; margin: -1.25rem 0 0; }
-  .hero-stage figcaption { justify-content: flex-start; }
+  .hero .btn--ghost { min-height: 2.75rem; padding-block: 0.375rem; border-color: transparent; text-decoration: underline; text-underline-offset: 0.2em; }
+  .hero-stage .phone { width: 100%; max-width: none; border-width: 6px; border-radius: 24px; }
+  .hero-stage .phone-bar { padding: 0.5rem 0.875rem; }
+  .hero-stage .phone-avatar { width: 1.75rem; height: 1.75rem; font-size: 0.9375rem; }
+  .hero-stage .phone-name small { display: inline; margin-left: 0.5rem; }
+  .hero-stage .thread { gap: 0.375rem; padding: 0.75rem 0.875rem 1.75rem; }
+  .hero-stage .msg p { padding: 0.5rem 0.75rem; }
+  .hero-stage .msg:not(.msg--event) time, #hero-phone .msg:nth-child(n + 4) { display: none; }
+  .hero-ticket { position: relative; right: auto; bottom: auto; width: auto; margin: -1.125rem 0.875rem 0; animation: none; }
+  .hero-ticket .ticket { padding: 0.75rem 1.125rem; }
+  .hero-ticket .ticket-head { padding: 0; margin: 0 0 0.25rem; border: 0; font-size: 1rem; }
+  .hero-ticket .ticket dl { gap: 0; }
+  .hero-ticket .ticket dl div:nth-child(n + 3) { display: none; }
+  .hero-stage figcaption { justify-content: flex-start; margin-top: 0.75rem; }
+  .replay { display: none; }
   .ledger > div, .contact-list > div, .guide-list li { grid-template-columns: minmax(0, 1fr); }
   .stages, .hazard-list, .hazard--split .hazard-list, .rules, .fit, .show, .founder, .field-row, .footer-grid { grid-template-columns: minmax(0, 1fr); }
   .rail ol { gap: 0.5rem 0.625rem; }
@@ -567,6 +630,11 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
   .queue tr > :nth-child(4) { grid-column: 1 / -1; color: var(--steel); }
   .queue .is-urgent { background: #fff1e8; }
   .founder img { max-width: 16rem; }
+  .sound-btn { min-height: 2.25rem; padding: 0.25rem 0.5rem 0.25rem 0.375rem; gap: 0.25rem; border-width: 1px; font-size: 0.8125rem; }
+  .sound-btn svg { width: 18px; height: 18px; }
+  .play-btn { width: 4rem; height: 4rem; }
+  .js .faq--long:not(.is-all) details:nth-of-type(n + 7) { display: none; }
+  .js .faq--long:not(.is-all) .faq-more { display: block; width: 100%; min-height: 3.25rem; }
   .hazard-list { gap: 1.5rem; }
 
   /* Phones: a compact button and an icon-only menu share the header, so nothing floats over the page. */

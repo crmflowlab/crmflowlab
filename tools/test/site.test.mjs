@@ -89,25 +89,47 @@ test('every video is embedded with controls, cover, captions and matching schema
   for (const [key, paths] of Object.entries(where)) {
     const clip = loadVideo(root, key);
     assert.ok(clip && clip.fastStart && clip.bytes < 25 * 1024 * 1024, `${key} video must exist, start fast and fit the hosting limit`);
-    const vtt = readFileSync(join(root, videos[key].captions), 'utf8');
-    assert.match(vtt, /^WEBVTT\n/);
-    const last = vtt.match(/--> (\d+):(\d+):([\d.]+)/g).pop().match(/(\d+):(\d+):([\d.]+)/);
-    assert.ok(Number(last[2]) * 60 + Number(last[3]) <= clip.seconds, `${key} captions run past the video`);
+    // The owner's film has captions in the picture. A track as well would show every line twice.
+    const vtt = videos[key].captions ? readFileSync(join(root, videos[key].captions), 'utf8') : '';
+    assert.equal(Boolean(vtt), key !== 'system');
+    for (const path of paths) assert.equal((html.get(path).match(/<track /g) ?? []).length, vtt ? 1 : 0, `${path} caption tracks`);
+    if (vtt) {
+      assert.match(vtt, /^WEBVTT\n/);
+      const last = vtt.match(/--> (\d+):(\d+):([\d.]+)/g).pop().match(/(\d+):(\d+):([\d.]+)/);
+      assert.ok(Number(last[2]) * 60 + Number(last[3]) <= clip.seconds, `${key} captions run past the video`);
+      for (const line of spokenLines(key)) assert.ok(vtt.includes(line), line);
+    }
     for (const path of paths) {
       const h = html.get(path);
       assert.match(h, new RegExp(`<video[^>]*data-video="${key}"[^>]*controls`));
       assert.ok(!/<video[^>]*autoplay/.test(h));
       assert.ok(existsSync(join(root, videos[key].posterWide)));
-      for (const line of spokenLines(key)) assert.ok(vtt.includes(line), line);
+      // Files are cached for 30 days: an address without a version mark would keep showing the old one
+      assert.ok(!/(videos\/|images\/video\/)[\w-]+\.(mp4|jpg)(?!\?v=)/.test(h), `${path} has a video or cover address without a version`);
       assert.ok(!h.includes('class="transcript"'), `${path} shows a video script`);
       assert.match(body(h), /[Nn]ot (a )?client result/);
-      const node = graph(h).find((n) => n['@type'] === 'VideoObject' && n.contentUrl === `${site.url}/${videos[key].file}`);
+      const node = graph(h).find((n) => n['@type'] === 'VideoObject' && n.contentUrl === `${site.url}${clip.src}`);
       assert.ok(node, `${path}: no schema for the ${key} video`);
       assert.ok(body(h).includes(videos[key].label), `${path}: the ${key} video has no visible label`);
-      const s = Math.round(clip.seconds);
+      const s = Math.floor(clip.seconds); // players round down
       assert.equal(node.duration, `PT${s >= 60 ? `${Math.floor(s / 60)}M` : ''}${s % 60}S`);
     }
   }
+});
+
+test('the price answer covers every plan, and the call length is the same everywhere', () => {
+  for (const path of ['/']) {
+    const answer = graph(html.get(path)).find((n) => n['@type'] === 'FAQPage').mainEntity.find((q) => /How much/.test(q.name)).acceptedAnswer.text;
+    for (const p of plans) for (const part of [p.name, usd(p.month), usd(p.setup)]) assert.ok(answer.includes(part), `${path}: ${part}`);
+  }
+  for (const [path, h] of html) assert.ok(!/15[- ]min/i.test(h), `${path} mentions 15 minutes`);
+  for (const path of ['/contact', '/free-lead-leak-audit']) assert.match(body(html.get(path)), /45-minute/);
+});
+
+test('the About page names the founder and says where the business is run from', () => {
+  const about = body(html.get('/about'));
+  for (const part of [site.founder.name, site.founder.role, 'Lahore, Pakistan', site.phone.display, site.address.street]) assert.ok(about.includes(part), part);
+  assert.match(html.get('/about'), new RegExp(`<img src="${site.founder.photo}"`));
 });
 
 test('published prices match in the page, the structured data and llms.txt', () => {
@@ -192,7 +214,7 @@ test('sitemap, robots and llms.txt list the right pages', () => {
     assert.ok(urls.includes(page), u);
     if (hash) assert.ok(html.get(page.replace(site.url, '')).includes(`id="${hash}"`), u);
   }
-  for (const key of ['demo', 'system', 'services']) assert.ok(map.includes(`<video:content_loc>${site.url}/${videos[key].file}</video:content_loc>`), key);
+  for (const key of ['demo', 'system', 'services']) assert.ok(map.includes(`<video:content_loc>${site.url}${loadVideo(root, key).src}</video:content_loc>`), key);
 });
 
 test('no secrets or generator leftovers in public files', () => {

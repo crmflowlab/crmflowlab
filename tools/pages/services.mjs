@@ -94,7 +94,7 @@ export default ({ clips }) => ({
         ${services.map((s) => `<li><a href="#${s.id}">${esc(s.name)}</a></li>`).join('\n        ')}
         <li><a href="#pricing">Pricing</a></li>
       </ul>
-      <p class="section-link"><a href="/#demo">Watch the full system, end to end</a></p>
+      <p class="section-link">This is the short version. <a href="/#demo">Watch the full system, end to end</a></p>
     </div>
   </section>
   ${services.map((s, i) => `<section class="section${i % 2 ? '' : ' section--tint'} service" id="${s.id}" aria-labelledby="${s.id}-h">

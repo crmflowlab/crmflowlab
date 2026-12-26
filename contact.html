@@ -49,7 +49,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/site.css?v=e5c635e110" />
+  <link rel="stylesheet" href="/css/site.css?v=5eee5d4390" />
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.crmflowlab.com/#organization","name":"CRM Flow Lab","url":"https://www.crmflowlab.com/","logo":{"@type":"ImageObject","url":"https://www.crmflowlab.com/images/icon-512.png","width":512,"height":512},"image":"https://www.crmflowlab.com/images/og/home.jpg","description":"CRM Flow Lab builds complete follow-up systems for HVAC and plumbing companies in the United States: missed-call recovery, AI replies to texts, website inquiries and messages, booking, estimate follow-up, review requests and one CRM pipeline.","founder":{"@id":"https://www.crmflowlab.com/about#founder"},"email":"info@crmflowlab.com","telephone":"+1-445-447-7874","address":{"@type":"PostalAddress","streetAddress":"30 S 15th St, Ste 1550","addressLocality":"Philadelphia","addressRegion":"PA","postalCode":"19102","addressCountry":"US"},"contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"info@crmflowlab.com","telephone":"+1-445-447-7874","areaServed":"US","availableLanguage":"English"},"areaServed":{"@type":"Country","name":"United States"},"audience":{"@type":"BusinessAudience","audienceType":"HVAC and plumbing companies"},"knowsAbout":["Missed-call text-back","Lead follow-up","Estimate follow-up","Review requests","CRM pipeline management","After-hours call handling","HVAC companies","Plumbing companies"],"sameAs":["https://www.linkedin.com/in/usman-ali-b810b6411/","https://www.instagram.com/crmflowlab/"]},{"@type":"Person","@id":"https://www.crmflowlab.com/about#founder","name":"Usman Ali","jobTitle":"Founder","url":"https://www.crmflowlab.com/about","image":"https://www.crmflowlab.com/images/usman-ali.webp","worksFor":{"@id":"https://www.crmflowlab.com/#organization"},"sameAs":["https://www.linkedin.com/in/usman-ali-b810b6411/"]},{"@type":"WebSite","@id":"https://www.crmflowlab.com/#website","url":"https://www.crmflowlab.com/","name":"CRM Flow Lab","description":"CRM Flow Lab builds complete follow-up systems for HVAC and plumbing companies in the United States: missed-call recovery, AI replies to texts, website inquiries and messages, booking, estimate follow-up, review requests and one CRM pipeline.","inLanguage":"en-US","publisher":{"@id":"https://www.crmflowlab.com/#organization"}},{"@type":"ContactPage","@id":"https://www.crmflowlab.com/contact#webpage","url":"https://www.crmflowlab.com/contact","name":"Contact CRM Flow Lab | HVAC & Plumbing Call Recovery","description":"Contact CRM Flow Lab about a follow-up system for your HVAC or plumbing company. Send a message, email or call. We reply within one business day.","inLanguage":"en-US","isPartOf":{"@id":"https://www.crmflowlab.com/#website"},"about":{"@id":"https://www.crmflowlab.com/#organization"},"dateModified":"2026-12-27"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.crmflowlab.com/"},{"@type":"ListItem","position":2,"name":"Contact","item":"https://www.crmflowlab.com/contact"}]}]}</script>
 </head>
 <body class="page-contact">
@@ -101,31 +101,31 @@
         <div class="field">
           <label for="name">Your name</label>
           
-          <input type="text" id="name" name="name" required autocomplete="name" aria-describedby="name-error" maxlength="100" />
+          <input type="text" id="name" name="name" required autocomplete="name" aria-invalid="false" aria-describedby="name-error" maxlength="100" />
           <p class="error" id="name-error" hidden></p>
         </div>
         <div class="field">
           <label for="email">Email</label>
           
-          <input type="email" id="email" name="email" required autocomplete="email" aria-describedby="email-error" maxlength="160" />
+          <input type="email" id="email" name="email" required autocomplete="email" aria-invalid="false" aria-describedby="email-error" maxlength="160" />
           <p class="error" id="email-error" hidden></p>
         </div>
         <div class="field">
           <label for="company">Company <span class="optional">(optional)</span></label>
           
-          <input type="text" id="company" name="company" autocomplete="organization" aria-describedby="company-error" maxlength="120" />
+          <input type="text" id="company" name="company" autocomplete="organization" aria-invalid="false" aria-describedby="company-error" maxlength="120" />
           <p class="error" id="company-error" hidden></p>
         </div>
         <div class="field">
           <label for="phone">Phone <span class="optional">(optional)</span></label>
           
-          <input type="tel" id="phone" name="phone" autocomplete="tel" aria-describedby="phone-error" inputmode="tel" maxlength="30" />
+          <input type="tel" id="phone" name="phone" autocomplete="tel" aria-invalid="false" aria-describedby="phone-error" inputmode="tel" maxlength="30" />
           <p class="error" id="phone-error" hidden></p>
         </div>
         <div class="field">
           <label for="message">Message</label>
           
-          <textarea id="message" name="message" required aria-describedby="message-error" rows="5" maxlength="3000"></textarea>
+          <textarea id="message" name="message" required aria-invalid="false" aria-describedby="message-error" rows="5" maxlength="3000"></textarea>
           <p class="error" id="message-error" hidden></p>
         </div>
         <div class="field field--check">
@@ -150,7 +150,10 @@
         <h2 id="book-h">Book a call</h2>
         <p class="lead">Pick a time that suits you. It’s a free 45-minute video call, and the times you see are in your own time zone.</p>
       </div>
-      <div class="booking" data-cal="crmflowlab/45mins"><p class="booking-wait">Loading available times…</p></div>
+      <div class="booking" data-cal="crmflowlab/45mins"><div class="booking-wait">
+        <p role="status">Getting open times</p>
+        <div class="sk" aria-hidden="true"><div class="sk-info"><i></i><i></i><i></i><i></i></div><div class="sk-month"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="sk-times"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      </div></div>
       <p class="note">Calendar not showing? <a href="https://cal.com/crmflowlab/45mins" rel="noopener" data-track="book_call_click">Open the booking page</a>.</p>
     </div>
   </section>
@@ -198,6 +201,6 @@
       <ul><li><a href="/privacy-policy">Privacy policy</a></li><li><a href="/terms">Terms</a></li></ul>
     </div>
   </footer>
-  <script defer src="/js/site.js?v=2c8bd362bc"></script>
+  <script defer src="/js/site.js?v=8d2ef2420d"></script>
 </body>
 </html>
