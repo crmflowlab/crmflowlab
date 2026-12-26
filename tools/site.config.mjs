@@ -37,8 +37,8 @@ export const site = {
   // Shown next to every form. Owner to confirm it is a promise they can keep.
   responseTime: 'within one business day',
 
-  // Set to true only after the owner (and ideally a lawyer) has reviewed both legal pages.
-  legalReviewed: false,
+  // The owner asked for the "Draft for review" notice to come off on 27 December 2026.
+  // No lawyer has reviewed the privacy policy or the terms, so never say on the site that one has.
 
   analyticsId: 'G-HMBVV8P91J',
   themeColor: '#0A1B30',

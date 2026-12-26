@@ -55,7 +55,7 @@ export default () => ({
     </div>
   </section>
 
-  ${bookingSection({ heading: 'Rather pick a time now?', body: 'Skip the form and book your audit call directly. It’s a video call, and the times you see are in your own time zone.' })}
+  ${bookingSection({ heading: 'Rather pick a time now?', body: 'Skip the form and book your audit call directly. It’s a free 45-minute video call, and the times you see are in your own time zone.' })}
 
   <section class="section" aria-labelledby="checks-h">
     <div class="wrap split">

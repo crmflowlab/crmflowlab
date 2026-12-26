@@ -33,5 +33,5 @@ export default () => ({
       </div>
     </div>
   </section>
-  ${bookingSection({ heading: 'Book a call', body: 'Pick a time that suits you. It’s a video call, and the times you see are in your own time zone.' })}`,
+  ${bookingSection({ heading: 'Book a call', body: 'Pick a time that suits you. It’s a free 45-minute video call, and the times you see are in your own time zone.' })}`,
 });

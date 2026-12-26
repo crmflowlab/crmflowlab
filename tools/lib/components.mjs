@@ -90,7 +90,7 @@ const formShell = ({ id, kind, title, fields, submit, success }) => `<form class
         ${honeypot}
         ${fields}
         <button class="btn btn--primary btn--full" type="submit">${submit}</button>
-        <p class="privacy-note">We use these details to reply to you and nothing else. We don’t sell or rent them. Read the <a href="/privacy-policy">privacy policy</a>.</p>
+        <p class="privacy-note">We use these details to reply to you and nothing else. We don’t sell or rent them. Read the <a href="/privacy-policy">privacy policy</a> and <a href="/terms">terms</a>.</p>
         <div class="form-status" role="alert" hidden></div>
       </form>
       <div class="form-success" id="${id}-success" tabindex="-1" hidden>
@@ -115,7 +115,7 @@ export const auditForm = () => formShell({
   ].join('\n        '),
   success: `<h2>Your audit request is in</h2>
         <p>We’ll reply ${site.responseTime} to set up the checks. Nothing gets tested until we’ve agreed on it with you.</p>
-        <p><strong>Want a time on the calendar now?</strong> <a href="#book">Pick one below</a>.</p>
+        <p><strong>Want a time on the calendar now?</strong> <a href="#book">Pick a 45-minute slot below</a>.</p>
         <p>To save time, find out where you can see your call log: your phone provider’s website or app usually has it.</p>
         <p><a href="/resources/what-happens-when-an-hvac-company-misses-a-call">Read: what happens when a call gets missed</a></p>`,
 });

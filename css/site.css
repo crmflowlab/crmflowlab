@@ -324,7 +324,6 @@ h2.sr-only + .demo-block { margin-top: 0; }
 .crumbs ol { display: flex; flex-wrap: wrap; list-style: none; color: var(--steel); }
 .crumbs li + li::before { content: "/"; margin-inline: 0.625rem; color: var(--steel); }
 .byline { margin-top: 1.25rem; color: var(--steel); }
-.draft-note { width: fit-content; margin-top: 1.25rem; padding: 0.75rem 1rem; border: 2px dashed var(--rust); }
 .jump { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; margin-top: 1.5rem; list-style: none; font-weight: 600; }
 .jump a { display: inline-block; padding-block: 0.375rem; }
 

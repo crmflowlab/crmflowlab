@@ -31,6 +31,10 @@ const msg = (t, who, text) => (who === 'event'
   ? `<li class="msg msg--event m" data-in="${t}">${ui.ICON.missed}<span>${text}</span><time>2:14 PM</time></li>`
   : `<li class="msg msg--${who} m" data-in="${t}"><p>${text}</p></li>`);
 
+/** The homeowner's keyboard: types `text` between two moments, then slides away. */
+const keyboard = (from, sent, away, text) => `<div class="compose" data-from="${from}" data-sent="${sent}" data-text="${text}"><span></span></div>
+  <div class="keys" data-away="${away}"><div>${['qwertyuiop', 'asdfghjkl', 'zxcvbnm'].map((row) => `<p>${[...row].map((k) => `<b>${k}</b>`).join('')}</p>`).join('')}<p><b class="wide">123</b><b class="space">space</b><b class="wide">return</b></p></div></div>`;
+
 const endCard = (from, line1, askFrom) => [
   show(from, END, 'inset:0;background:#0a1b30', '', 'fade'),
   show(from, END, 'left:120px;top:220px;width:1500px', `<div class="brand brand--xl">${mark}<span>CRM Flow Lab</span></div>`),
@@ -44,7 +48,7 @@ const films = {
     const q = at(10) + 0.1;
     const offer = at(10) + ask * 0.92;
     const booked = at(10) + ask * 1.55;
-    const threadFrom = at(7);
+    const textAt = at(7) + 1.6; // "within seconds"
     const threadTo = at(11) - 0.2;
     return [
       // Crew busy, phone ringing
@@ -67,15 +71,16 @@ const films = {
       left(at(7), at(8) - 0.1, 'The call is missed.<br>Within seconds, they get a text.', 260, 96),
       show(at(8) - 0.05, at(9) - 0.1, 'left:120px;top:290px;width:900px', '<p class="quote">Sorry we missed your call. Is this an emergency, or can we book you in?</p>'),
       left(at(9) - 0.05, at(10) - 0.1, 'They reply.', 420),
-      phoneShell(threadFrom - 0.15, threadTo, `${bar('Sample Heating &amp; Air', 'Business line')}<div class="view"><ol class="thread">
-        ${msg(threadFrom + 0.2, 'event', 'Missed call')}
-        ${msg(at(8) - 0.1, 'us', 'Sorry we missed your call. Is this an emergency, or can we book you in?')}
+      phoneShell(at(7) - 0.15, textAt - 0.1, `<div class="call call--missed"><p>Missed call</p><strong>(215) 555-0142</strong><div class="big-missed">${ui.ICON.missed}</div><p>2:14 PM</p></div>`, 'cut'),
+      phoneShell(textAt - 0.1, threadTo, `${bar('Sample Heating &amp; Air', 'Business line')}<div class="view"><ol class="thread">
+        ${msg(textAt - 0.5, 'event', 'Missed call')}
+        ${msg(textAt + 0.1, 'us', 'Sorry we missed your call. Is this an emergency, or can we book you in?')}
         ${msg(at(9) + 0.15, 'them', 'Not an emergency. AC is running but not cooling.')}
         ${msg(q, 'us', 'Got it. Is anyone at home very young, elderly or unwell?')}
         ${msg(q + 1.05, 'them', 'No, we’re fine')}
         ${msg(offer, 'us', 'Thanks. We have tomorrow, 8 to 10 AM or 1 to 3 PM. Which works?')}
         ${msg(offer + 0.95, 'them', '8 to 10')}
-        ${msg(booked, 'us', 'You’re booked: tomorrow, 8 to 10 AM.')}</ol></div>`, 'cut'),
+        ${msg(booked, 'us', 'You’re booked: tomorrow, 8 to 10 AM.')}</ol></div>${keyboard(at(8) + 2.4, at(9) + 0.12, at(10) - 0.25, 'Not an emergency. AC is running but not cooling.')}`, 'cut'),
       show(at(10) - 0.05, threadTo, 'left:120px;top:210px;width:900px', `<ul class="ticks">
         <li class="k2" data-in="${q}">Asks the right questions</li><li class="k2" data-in="${offer}">Offers a time</li><li class="k2" data-in="${booked}">Confirms the job</li></ul>`),
       scaled(booked + 0.55, threadTo, 560, 610, 540, 1.75, ui.ticket(), 'drop'),
@@ -140,6 +145,13 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:#0a1b30;color:#f
 .view{flex:1;overflow:hidden;position:relative}
 .view .thread{position:absolute;left:0;right:0;top:0;zoom:1.55}
 .m{opacity:0}
+.compose{flex:none;margin:12px 18px 14px;padding:13px 22px;border:2px solid #cfd8e2;border-radius:32px;font-size:25px;line-height:1.25;white-space:pre;overflow:hidden}
+.compose.empty{color:#6b7c90}
+.keys{flex:none;height:300px;overflow:hidden;background:#dbe2ea}
+.keys div{height:300px;padding:14px 8px}
+.keys p{display:flex;justify-content:center;gap:7px;margin-bottom:10px}
+.keys b{flex:0 0 39px;height:58px;display:grid;place-items:center;border-radius:8px;background:#fff;font-size:25px;font-weight:500}
+.keys .wide{flex-basis:92px;font-size:20px;background:#c1ccd8}.keys .space{flex:1;font-size:20px}
 .call{height:100%;display:flex;flex-direction:column;align-items:center;padding:96px 30px 60px;background:#0a1b30;color:#fff;text-align:center;font-size:30px}
 .call strong{margin-top:14px;font-size:46px;font-weight:700;white-space:nowrap}
 .ring{position:relative;display:grid;place-items:center;flex:1;width:100%}
@@ -178,6 +190,7 @@ const ks=[...document.querySelectorAll('.k')].map(e=>({e,a:+e.dataset.in,b:+e.da
 const k2=[...document.querySelectorAll('.k2')].map(e=>({e,a:+e.dataset.in}));
 const ms=[...document.querySelectorAll('.m')].map(e=>({e,a:+e.dataset.in}));
 const rings=[...document.querySelectorAll('.ring i')], view=document.querySelector('.view'), thread=document.querySelector('.view .thread');
+const comp=document.querySelector('.compose'), keys=document.querySelector('.keys');
 window.seek=(t)=>{
   const sig=[]; const r=(v)=>Math.round(v*1000)/1000;
   for(const {e,a,b,fx} of ks){
@@ -187,6 +200,11 @@ window.seek=(t)=>{
     e.style.transform=tr; sig.push(op,op?tr:'');
   }
   for(const {e,a} of k2){const i=r(ease(clamp((t-a)/.3))); e.style.opacity=i; e.style.transform='translateX('+r((1-i)*-18)+'px)'; sig.push(i);}
+  if(comp){
+    const {from,sent,text}=comp.dataset, on=t>=+from&&t<+sent, n=on?Math.ceil(clamp((t-from)/(sent-from-.25))*text.length):0;
+    comp.className='compose'+(n?'':' empty'); comp.firstChild.textContent=n?text.slice(Math.max(0,n-30),n)+'|':'Text message';
+    const h=r(300*(1-ease(clamp((t-keys.dataset.away)/.4)))); keys.style.height=h+'px'; sig.push(n,h);
+  }
   let bottom=0;
   for(const {e,a} of ms){const i=ease(clamp((t-a)/.28)); e.style.opacity=r(i); e.style.transform='translateY('+r((1-i)*12)+'px)'; bottom+= (e.offsetTop+e.offsetHeight+18-bottom)*i; sig.push(r(i));}
   if(thread){const h=view.clientHeight/1.55, y=r(Math.max(0,bottom-h)); thread.style.transform='translateY('+-y+'px)'; sig.push(y);}

@@ -6,7 +6,6 @@ import { root } from './build.mjs';
 const open = [];
 if (site.bookingUrl === TODO) open.push('bookingUrl: online booking link (or null to hide it)');
 for (const [key, value] of Object.entries(site.social)) if (value === TODO) open.push(`social.${key}: page URL (or null to hide it)`);
-if (!site.legalReviewed) open.push('legalReviewed: privacy policy and terms still carry the draft notice');
 for (const [key, video] of Object.entries(videos)) {
   const clip = loadVideo(root, key);
   if (!clip) { open.push(`${key} video: ${video.file} is missing`); continue; }
