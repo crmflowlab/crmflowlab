@@ -1,0 +1,224 @@
+/* CRM Flow Lab site behavior. No dependencies. Every page works without it. */
+// @ts-check
+(function () {
+  'use strict';
+
+  const doc = document;
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /** Send an analytics event. Never pass personal details here.
+   * @param {string} name @param {Record<string, string>} [params] */
+  function track(name, params) {
+    const gtag = /** @type {any} */ (window).gtag;
+    if (typeof gtag === 'function') gtag('event', name, Object.assign({ page_path: location.pathname }, params));
+  }
+
+  // Mobile menu
+  const menuBtn = doc.querySelector('.menu-btn');
+  const nav = doc.getElementById('site-nav');
+  if (menuBtn && nav) {
+    /** @param {boolean} open */
+    const setMenu = (open) => {
+      menuBtn.setAttribute('aria-expanded', String(open));
+      nav.classList.toggle('is-open', open);
+      const label = menuBtn.querySelector('.menu-label');
+      if (label) label.textContent = open ? 'Close' : 'Menu';
+    };
+    const isOpen = () => menuBtn.getAttribute('aria-expanded') === 'true';
+    menuBtn.addEventListener('click', () => setMenu(!isOpen()));
+    nav.addEventListener('click', (e) => { if (/** @type {Element} */ (e.target).closest('a')) setMenu(false); });
+    doc.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && isOpen()) { setMenu(false); /** @type {HTMLElement} */ (menuBtn).focus(); }
+    });
+    doc.addEventListener('focusin', (e) => {
+      const t = /** @type {Node} */ (e.target);
+      if (isOpen() && !nav.contains(t) && !menuBtn.contains(t)) setMenu(false);
+    });
+  }
+
+  // Click tracking for calls to action, email and phone links
+  doc.addEventListener('click', (e) => {
+    const a = /** @type {Element} */ (e.target).closest('a[href]');
+    if (!a) return;
+    const event = a.getAttribute('data-track');
+    const href = a.getAttribute('href') || '';
+    if (event) track(event, { location: a.getAttribute('data-where') || 'inline' });
+    else if (/^(mailto|tel):/.test(href)) track('contact_link_click', { link_type: href.split(':')[0] });
+  });
+
+  // Home page: play the example conversation once it is visible
+  const phone = doc.getElementById('hero-phone');
+  const replay = doc.getElementById('replay');
+  if (phone && replay && !calm) {
+    const ticket = doc.querySelector('.hero-ticket');
+    const parts = Array.from(phone.querySelectorAll('.msg'));
+    if (ticket) parts.push(ticket);
+    /** @type {number[]} */
+    let timers = [];
+    const play = () => {
+      timers.forEach(clearTimeout);
+      timers = [];
+      parts.forEach((p) => { p.classList.remove('is-shown'); p.classList.add('is-waiting'); });
+      let at = 250;
+      parts.forEach((p) => {
+        timers.push(window.setTimeout(() => { p.classList.remove('is-waiting'); p.classList.add('is-shown'); }, at));
+        at += p.classList.contains('msg--event') ? 900 : 1050;
+      });
+    };
+    replay.hidden = false;
+    replay.addEventListener('click', play);
+    const seen = new IntersectionObserver((entries) => {
+      if (entries.some((x) => x.isIntersecting)) { seen.disconnect(); play(); }
+    }, { threshold: 0.2 });
+    seen.observe(phone);
+  }
+
+  // Demo video: read its details only when it is close to the screen, and count plays
+  doc.querySelectorAll('video').forEach((v) => {
+    if (v.hasAttribute('data-lazy-metadata')) {
+      const near = new IntersectionObserver((entries) => {
+        if (entries.some((x) => x.isIntersecting)) { near.disconnect(); v.preload = 'metadata'; }
+      }, { rootMargin: '300px 0px' });
+      near.observe(v);
+    }
+    v.addEventListener('play', () => track('video_play', { video: 'missed-call-demo' }), { once: true });
+    v.addEventListener('ended', () => track('video_complete', { video: 'missed-call-demo' }), { once: true });
+  });
+
+  // Sticky mobile call to action. Hidden near the top, near any form or matching button, and while typing.
+  const sticky = /** @type {HTMLElement | null} */ (doc.querySelector('.sticky-cta'));
+  if (sticky) {
+    /** @type {Set<Element>} */
+    const visible = new Set();
+    let typing = false;
+    const update = () => {
+      const show = visible.size === 0 && !typing;
+      sticky.hidden = !show;
+      doc.body.classList.toggle('has-sticky', show);
+    };
+    const watch = new IntersectionObserver((entries) => {
+      entries.forEach((x) => { if (x.isIntersecting) visible.add(x.target); else visible.delete(x.target); });
+      update();
+    });
+    doc.querySelectorAll('.hero-copy, .page-head h1, .form-card, main .btn--primary, .site-footer').forEach((el) => watch.observe(el));
+    const isField = (/** @type {EventTarget | null} */ t) => t instanceof Element && t.matches('input, select, textarea');
+    doc.addEventListener('focusin', (e) => { if (isField(e.target)) { typing = true; update(); } });
+    doc.addEventListener('focusout', () => { typing = false; update(); });
+  }
+
+  // Lead forms
+  /** @type {Record<string, string>} */
+  const missing = {
+    name: 'Enter your name.',
+    company: 'Enter your company name.',
+    phone: 'Enter a phone number we can reach you on.',
+    email: 'Enter your email address.',
+    trade: 'Choose your trade.',
+    message: 'Write a short message.',
+  };
+  /** @param {HTMLInputElement} el */
+  function problemWith(el) {
+    const value = el.value.trim();
+    if (el.required && !value) return missing[el.name] || 'Fill in this field.';
+    if (el.name === 'email' && value && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)) return 'Check the email address. It should look like name@company.com.';
+    if (el.name === 'phone' && value && value.replace(/\D/g, '').length < 10) return 'Check the phone number. Include the area code.';
+    return '';
+  }
+  /** @param {HTMLInputElement} el @param {string} message */
+  function setError(el, message) {
+    const out = doc.getElementById(`${el.id}-error`);
+    if (!out) return;
+    out.textContent = message;
+    out.hidden = !message;
+    if (message) el.setAttribute('aria-invalid', 'true');
+    else el.removeAttribute('aria-invalid');
+  }
+
+  /** @type {NodeListOf<HTMLFormElement>} */ (doc.querySelectorAll('form[data-lead-form]')).forEach((form) => {
+    const started = Date.now();
+    const kind = form.dataset.leadForm || 'contact';
+    const button = /** @type {HTMLButtonElement} */ (form.querySelector('button[type="submit"]'));
+    const label = button.textContent || '';
+    const status = /** @type {HTMLElement} */ (form.querySelector('.form-status'));
+    const success = /** @type {HTMLElement} */ (doc.getElementById(`${form.id}-success`));
+    const fields = /** @type {HTMLInputElement[]} */ (Array.from(form.elements).filter((el) => doc.getElementById(`${el.id}-error`)));
+    form.noValidate = true;
+    let busy = false;
+
+    fields.forEach((el) => {
+      el.addEventListener('blur', () => { if (el.value.trim() || el.hasAttribute('aria-invalid')) setError(el, problemWith(el)); });
+      el.addEventListener('input', () => { if (el.hasAttribute('aria-invalid') && !problemWith(el)) setError(el, ''); });
+    });
+
+    /** The visitor's answers as a ready-to-send email, so nothing typed is ever lost. */
+    const mailto = () => {
+      const lines = fields.filter((el) => el.value.trim()).map((el) => {
+        const l = form.querySelector(`label[for="${el.id}"]`);
+        const name = l && l.firstChild ? (l.firstChild.textContent || '').trim() : el.name;
+        return `${name}: ${el.value.trim()}`;
+      });
+      const to = /** @type {HTMLAnchorElement} */ (doc.querySelector('.site-footer a[href^="mailto:"]')).href;
+      const subject = kind === 'audit' ? 'Lead-Leak Audit request' : 'Website message';
+      return `${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
+    };
+
+    /** @param {string} text @param {boolean} offerEmail */
+    const showStatus = (text, offerEmail) => {
+      status.replaceChildren();
+      const p = doc.createElement('p');
+      p.textContent = text;
+      status.append(p);
+      if (offerEmail) {
+        const alt = doc.createElement('p');
+        const a = doc.createElement('a');
+        a.href = mailto();
+        a.textContent = 'Send it as an email instead';
+        alt.append(a, '. Your answers are already filled in.');
+        status.append(alt);
+      }
+      status.hidden = false;
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (busy) return;
+      status.hidden = true;
+      const bad = fields.filter((el) => { const m = problemWith(el); setError(el, m); return m; });
+      if (bad.length) { bad[0].focus(); return; }
+
+      busy = true;
+      button.setAttribute('aria-disabled', 'true');
+      button.textContent = 'Sending…';
+      try {
+        /** @type {Record<string, string>} */
+        const data = {};
+        new FormData(form).forEach((v, k) => { data[k] = String(v); });
+        data.page = location.pathname;
+        data.elapsed_ms = String(Date.now() - started);
+        const res = await fetch(form.action, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
+        const body = await res.json().catch(() => ({}));
+        if (res.ok && body.ok) {
+          track('generate_lead', { method: kind === 'audit' ? 'lead_leak_audit' : 'contact_form' });
+          form.hidden = true;
+          success.hidden = false;
+          success.focus();
+          return;
+        }
+        if (res.status === 422 && body.errors) {
+          /** @type {HTMLInputElement | undefined} */
+          let first;
+          fields.forEach((el) => { const m = body.errors[el.name]; if (m) { setError(el, m); first = first || el; } });
+          if (first) { first.focus(); return; }
+        }
+        showStatus('Your request didn’t go through. Nothing you typed was lost.', true);
+        track('lead_form_error', { form: kind, status: String(res.status) });
+      } catch {
+        showStatus('We couldn’t reach the server. Check your connection and try again.', true);
+      } finally {
+        busy = false;
+        button.removeAttribute('aria-disabled');
+        button.textContent = label;
+      }
+    });
+  });
+})();

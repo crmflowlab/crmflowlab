@@ -1,0 +1,36 @@
+import { site, cta, TODO } from '../site.config.mjs';
+import { crumbs, contactForm, placeholder } from '../lib/components.mjs';
+
+const trail = [['/contact', 'Contact']];
+const row = (dt, dd) => `<div><dt>${dt}</dt><dd>${dd}</dd></div>`;
+
+export default () => ({
+  path: '/contact', file: 'contact.html', og: 'contact', schemaType: 'ContactPage',
+  title: 'Contact CRM Flow Lab | HVAC & Plumbing Call Recovery',
+  description: 'Contact CRM Flow Lab about missed-call recovery for your HVAC or plumbing company. Send a message, email or call. We reply within one business day.',
+  h1: 'Talk to a person',
+  bodyClass: 'page-contact',
+  trail,
+  body: `<section class="page-head page-head--form">
+    <div class="wrap form-grid">
+      <div>
+        ${crumbs(trail)}
+        <h1>Talk to a person</h1>
+        <p class="lead">Have a question about missed calls, follow-up or how setup would work with your phones? Send it over. A person reads and answers every message.</p>
+        <dl class="contact-list">
+          ${row('Email', `<a href="mailto:${site.email}">${site.email}</a>`)}
+          ${site.phone ? row('Phone', `<a href="tel:${site.phone.e164}">${site.phone.display}</a>`) : ''}
+          ${site.whatsapp ? row('WhatsApp', `<a href="https://wa.me/${site.whatsapp.replace(/\D/g, '')}" rel="noopener">${site.whatsapp}</a>`) : ''}
+          ${site.bookingUrl === TODO ? row('Book a call', placeholder('online booking link')) : site.bookingUrl ? row('Book a call', `<a href="${site.bookingUrl}" rel="noopener" data-track="book_call_click">Pick a time online</a>`) : ''}
+          ${row('When you’ll hear back', `We reply ${site.responseTime}, Monday to Friday, US time.`)}
+          ${row('Mailing address', `${site.address.street}<br />${site.address.city}, ${site.address.region} ${site.address.postalCode}`)}
+        </dl>
+        <p class="note">Homeowner with an emergency? We’re not a repair company. If you smell gas or a carbon monoxide alarm is sounding, go outside and call 911.</p>
+        <p>Want to know where your calls are going? The <a href="${cta.href}">free Lead-Leak Audit</a> is the better place to start.</p>
+      </div>
+      <div class="form-card" id="form">
+        ${contactForm()}
+      </div>
+    </div>
+  </section>`,
+});
