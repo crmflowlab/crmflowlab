@@ -6,6 +6,7 @@ import { pages, root, build } from '../build.mjs';
 import { site, videos, TODO } from '../site.config.mjs';
 import { loadVideo, transcript } from '../lib/video.mjs';
 import { plans, usd } from '../lib/pricing.mjs';
+import { stages } from '../lib/stages.mjs';
 import { text } from '../lib/html.mjs';
 
 build();
@@ -83,8 +84,8 @@ test('structured data parses and FAQ answers match the visible page exactly', ()
   }
 });
 
-test('both videos are embedded with controls, cover, captions, transcript and matching schema', () => {
-  const where = { demo: ['/', '/how-it-works'], services: ['/services'] };
+test('every video is embedded with controls, cover, captions, transcript and matching schema', () => {
+  const where = { demo: ['/', '/how-it-works'], system: ['/', '/how-it-works'], services: ['/services'] };
   for (const [key, paths] of Object.entries(where)) {
     const clip = loadVideo(root, key);
     assert.ok(clip && clip.fastStart && clip.bytes < 25 * 1024 * 1024, `${key} video must exist, start fast and fit the hosting limit`);
@@ -99,9 +100,11 @@ test('both videos are embedded with controls, cover, captions, transcript and ma
       assert.ok(existsSync(join(root, videos[key].posterWide)));
       for (const line of transcript(key)) { assert.ok(vtt.includes(line)); assert.ok(body(h).includes(line), `${path}: ${line}`); }
       assert.match(body(h), /[Nn]ot (a )?client result/);
-      const node = graph(h).find((n) => n['@type'] === 'VideoObject');
-      assert.equal(node.contentUrl, `${site.url}/${videos[key].file}`);
-      assert.equal(node.duration, `PT${Math.round(clip.seconds)}S`);
+      const node = graph(h).find((n) => n['@type'] === 'VideoObject' && n.contentUrl === `${site.url}/${videos[key].file}`);
+      assert.ok(node, `${path}: no schema for the ${key} video`);
+      assert.ok(body(h).includes(videos[key].label), `${path}: the ${key} video has no visible label`);
+      const s = Math.round(clip.seconds);
+      assert.equal(node.duration, `PT${s >= 60 ? `${Math.floor(s / 60)}M` : ''}${s % 60}S`);
     }
   }
 });
@@ -116,6 +119,24 @@ test('published prices match in the page, the structured data and llms.txt', () 
     assert.equal(offers[i].name, p.name);
     assert.deepEqual(offers[i].priceSpecification.map((s) => s.price ?? s.minPrice), [p.month, p.setup]);
   });
+});
+
+test('the home page explains all eight stages, and every plan says where it stands on each', () => {
+  const h = html.get('/');
+  const cards = [...h.matchAll(/<li id="stage-([\w-]+)">/g)].map((m) => m[1]);
+  assert.deepEqual(cards, ['capture', 'reply', 'triage', 'book', 'estimates', 'reactivation', 'reviews', 'pipeline']);
+  for (const path of ['/', '/services']) {
+    const page = html.get(path);
+    assert.equal((page.match(/<li class="(has|hasnt)">/g) ?? []).length, plans.length * stages.length, path);
+    assert.match(body(page), /don’t guarantee more booked jobs/);
+  }
+});
+
+test('every service in the footer has its own section on the services page', () => {
+  const footer = html.get('/').split('<footer')[1];
+  const ids = [...footer.matchAll(/href="\/services#([\w-]+)"/g)].map((m) => m[1]);
+  assert.ok(ids.length >= 6);
+  for (const id of ids) assert.match(html.get('/services'), new RegExp(`<section[^>]*id="${id}"`));
 });
 
 test('the calendar is on the audit and contact pages, with a plain link as backup', () => {
@@ -150,7 +171,12 @@ test('sitemap, robots and llms.txt list the right pages', () => {
   assert.deepEqual(urls.sort(), all.filter((p) => !p.noindex).map((p) => site.url + p.path).sort());
   assert.match(readFileSync(join(root, 'robots.txt'), 'utf8'), /Sitemap: https:\/\/www\.crmflowlab\.com\/sitemap\.xml/);
   const llms = readFileSync(join(root, 'llms.txt'), 'utf8');
-  for (const [, u] of llms.matchAll(/\]\((https:\/\/www\.crmflowlab\.com[^)]+)\)/g)) assert.ok(urls.includes(u), u);
+  for (const [, u] of llms.matchAll(/\]\((https:\/\/www\.crmflowlab\.com[^)]+)\)/g)) {
+    const [page, hash] = u.split('#');
+    assert.ok(urls.includes(page), u);
+    if (hash) assert.ok(html.get(page.replace(site.url, '')).includes(`id="${hash}"`), u);
+  }
+  for (const key of ['demo', 'system', 'services']) assert.ok(map.includes(`<video:content_loc>${site.url}/${videos[key].file}</video:content_loc>`), key);
 });
 
 test('no secrets or generator leftovers in public files', () => {
