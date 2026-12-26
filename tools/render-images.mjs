@@ -58,6 +58,15 @@ for (const p of pages()) {
   await shoot(1200, 630, card(p.h1), `images/og/${key}.jpg`);
 }
 await shoot(1280, 720, coverWide, 'images/video/missed-call-recovery-demo-poster.jpg');
+const coverServices = doc(1280, 720, `
+.cover{display:grid;grid-template-columns:1fr 520px;gap:56px;align-items:center;height:720px;padding:0 64px}
+h1{font-size:64px;line-height:1.04;margin-top:36px}
+ol{list-style:none;counter-reset:c;background:#fff;color:#0a1b30;border-radius:6px;overflow:hidden}
+li{counter-increment:c;display:flex;align-items:center;gap:20px;padding:24px 26px;font-size:28px;font-weight:700;line-height:1.2}
+li+li{border-top:1px solid #cfd8e2}
+li::before{content:counter(c);flex:none;display:grid;place-items:center;width:42px;height:42px;border:3px solid #0a1b30;font-size:22px}`,
+`<div class="cover"><div>${brand}<h1>Four places jobs slip away</h1></div><ol><li>The missed call</li><li>The slow reply</li><li>The forgotten estimate</li><li>The review nobody asked for</li></ol></div>`);
+await shoot(1280, 720, coverServices, 'images/video/crm-flow-lab-services-poster.jpg');
 await shoot(720, 1280, coverTall, 'images/video/missed-call-recovery-demo-poster-vertical.jpg');
 
 const icon = (size, file, pad = 0) => shoot(size, size, `<!DOCTYPE html><style>html,body{margin:0;background:#ff6a13}svg{display:block;width:${size - pad * 2}px;height:${size - pad * 2}px;margin:${pad}px}</style>${mark}`, file, 'png');
@@ -73,4 +82,4 @@ const head = Buffer.alloc(22);
 head.writeUInt16LE(1, 2); head.writeUInt16LE(1, 4); head[6] = 32; head[7] = 32;
 head.writeUInt16LE(1, 10); head.writeUInt16LE(32, 12); head.writeUInt32LE(png.length, 14); head.writeUInt32LE(22, 18);
 writeFileSync(join(root, 'favicon.ico'), Buffer.concat([head, png]));
-console.log(`Rendered ${seen.size} share cards, 2 video covers and 5 icons.`);
+console.log(`Rendered ${seen.size} share cards, 3 video covers and 5 icons.`);

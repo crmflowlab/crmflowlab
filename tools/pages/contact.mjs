@@ -1,5 +1,5 @@
-import { site, cta, TODO } from '../site.config.mjs';
-import { crumbs, contactForm, placeholder } from '../lib/components.mjs';
+import { site, cta } from '../site.config.mjs';
+import { crumbs, contactForm, bookingSection } from '../lib/components.mjs';
 
 const trail = [['/contact', 'Contact']];
 const row = (dt, dd) => `<div><dt>${dt}</dt><dd>${dd}</dd></div>`;
@@ -21,7 +21,7 @@ export default () => ({
           ${row('Email', `<a href="mailto:${site.email}">${site.email}</a>`)}
           ${site.phone ? row('Phone', `<a href="tel:${site.phone.e164}">${site.phone.display}</a>`) : ''}
           ${site.whatsapp ? row('WhatsApp', `<a href="https://wa.me/${site.whatsapp.replace(/\D/g, '')}" rel="noopener">${site.whatsapp}</a>`) : ''}
-          ${site.bookingUrl === TODO ? row('Book a call', placeholder('online booking link')) : site.bookingUrl ? row('Book a call', `<a href="${site.bookingUrl}" rel="noopener" data-track="book_call_click">Pick a time online</a>`) : ''}
+          ${site.bookingUrl ? row('Book a call', '<a href="#book">Pick a time on the calendar</a>') : ''}
           ${row('When you’ll hear back', `We reply ${site.responseTime}, Monday to Friday, US time.`)}
           ${row('Mailing address', `${site.address.street}<br />${site.address.city}, ${site.address.region} ${site.address.postalCode}`)}
         </dl>
@@ -32,5 +32,6 @@ export default () => ({
         ${contactForm()}
       </div>
     </div>
-  </section>`,
+  </section>
+  ${bookingSection({ heading: 'Book a call', body: 'Pick a time that suits you. It’s a video call, and the times you see are in your own time zone.' })}`,
 });

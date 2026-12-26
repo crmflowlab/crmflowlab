@@ -151,9 +151,6 @@ sup a { padding: 0.35em 0.3em; }
 .demo-block--tall video.player { aspect-ratio: 9 / 16; }
 .demo-block--tall .transcript { margin-top: 0; }
 .demo figcaption, .caption { margin-top: 0.75rem; font-size: 0.9375rem; color: var(--steel); }
-.player--pending img { width: 100%; }
-.player-note { border-top: 1px solid var(--navy-line); padding: 0.875rem 1.25rem; background: var(--navy); color: var(--white); font-size: 0.9375rem; }
-.player-note a { color: var(--white); }
 h2 + .demo-block { margin-top: 1.75rem; }
 .transcript { max-width: 60rem; margin-top: 1rem; border-block: 1px solid var(--rule); }
 .transcript summary { padding: 0.875rem 0; font-weight: 600; cursor: pointer; }
@@ -219,6 +216,31 @@ h2 + .demo-block { margin-top: 1.75rem; }
 .list-yes li::before { top: 1.0625rem; width: 1rem; height: 0.5rem; border: solid var(--rust); border-width: 0 0 3px 3px; transform: rotate(-45deg); }
 .list-no li::before { top: 1.3125rem; width: 1rem; height: 3px; background: var(--steel); }
 .list-yes--big { margin-block: 1.5rem; }
+
+/* Plans */
+.plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; align-items: stretch; }
+.plan { display: flex; flex-direction: column; padding: 1.75rem; background: var(--white); border-top: 6px solid var(--navy); }
+.plan--pick { background: var(--navy); color: var(--white); border-top-color: var(--orange); }
+.plan h3 { font-size: 1.5rem; font-weight: 800; font-stretch: 110%; letter-spacing: -0.02em; }
+.plan-who { margin-top: 0.5rem; min-height: 3.2em; color: var(--steel); }
+.plan-price { margin-top: 1.25rem; line-height: 1; }
+.plan-price strong { font-size: 3.25rem; font-weight: 800; font-stretch: 110%; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.plan-setup { margin-top: 0.5rem; font-weight: 600; }
+.plan-pick { margin-top: 0.75rem; font-weight: 700; color: var(--orange); }
+.plan ul { margin-block: 1.25rem 1.75rem; border-top: 1px solid var(--rule); padding-top: 0.75rem; }
+.plan .btn { margin-top: auto; padding-inline: 1rem; }
+.plan--pick .plan-who { color: var(--steel-on-navy); }
+.plan--pick ul { border-top-color: var(--navy-line); }
+.plan--pick .list-yes li::before { border-color: var(--orange); }
+.plan--pick :focus-visible { outline-color: var(--white); }
+.plan-terms { margin-top: 3rem; max-width: 60rem; }
+.btn--line { border-color: var(--navy); color: var(--navy); }
+.btn--line:hover { background: var(--navy); color: var(--white); }
+
+/* Booking calendar */
+.booking { min-height: 36rem; padding: 0.5rem; background: var(--white); border: 1px solid #b9c5d2; border-radius: 6px; }
+.booking-wait { padding: 1.5rem; color: var(--steel); }
+.booking + .note { margin-top: 1rem; }
 
 /* FAQ */
 .faq { border-top: 2px solid var(--navy); }
@@ -422,6 +444,8 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
 }
 
 @media (max-width: 60rem) {
+  .plans { grid-template-columns: minmax(0, 1fr); max-width: 34rem; }
+  .plan-who { min-height: 0; }
   .hero-grid, .form-grid, .split, .convo, .service-grid { grid-template-columns: minmax(0, 1fr); }
   .hero-stage { max-width: 35rem; }
   .hero-stage .phone { margin-inline: auto 0; }

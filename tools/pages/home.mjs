@@ -2,6 +2,7 @@ import { ctaButton, faq, finalCta, inspectionSheet, triageRules } from '../lib/c
 import * as ui from '../lib/mockups.mjs';
 import { videoSection, videoSchema } from '../lib/video.mjs';
 import { faqPage } from '../lib/schema.mjs';
+import { priceAnswer } from '../lib/pricing.mjs';
 
 const PEW = 'https://www.pewresearch.org/short-reads/2020/12/14/most-americans-dont-answer-cellphone-calls-from-unknown-numbers/';
 const HBR = 'https://hbr.org/2011/03/the-short-life-of-online-sales-leads';
@@ -23,17 +24,18 @@ const questions = [
     '<p>Setup needs your business number, your schedule, the jobs and areas you cover, and the names of your on-call people. The timeline depends mostly on your phone provider and on business text registration, which US carriers require and which can take several business days or longer to approve. You’ll get a written timeline before you commit to anything.</p>'],
   ['What does the free Lead-Leak Audit cover?',
     '<p>The audit covers missed calls, response time, after-hours coverage, follow-up gaps and your booking process. You get a short written summary of what we found and which leak to fix first. It’s free, and you don’t have to buy anything to get it.</p>'],
+  ['How much does it cost?', priceAnswer],
   ['Can you guarantee more booked jobs?',
     '<p>No. We can make sure missed callers hear from you quickly and that nobody drops off the list. How many of them book depends on your prices, your schedule and what they need. We’ll measure it with you, so you can see for yourself.</p>'],
 ];
 
-export default ({ clip }) => ({
+export default ({ clips }) => ({
   path: '/', file: 'index.html', og: 'home',
   title: 'Missed-Call Recovery for HVAC & Plumbing | CRM Flow Lab',
   description: 'CRM Flow Lab helps HVAC and plumbing companies recover missed calls and book more jobs with AI follow-up. Start with a free Lead-Leak Audit.',
   h1: 'Your next job is calling. Make sure someone answers.',
   bodyClass: 'page-home',
-  schema: [faqPage(questions, '/'), videoSchema(clip, '/')],
+  schema: [faqPage(questions, '/'), videoSchema('demo', clips.demo, '/')],
   body: `<section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
@@ -58,7 +60,7 @@ export default ({ clip }) => ({
         <h2 id="demo-h">The business that answers first wins</h2>
         <p class="lead">A homeowner with a dead furnace isn’t comparing brands. They’re working down a list until somebody responds. Here’s what it looks like when that somebody is you.</p>
       </div>
-      ${videoSection(clip)}
+      ${videoSection('demo', clips.demo)}
     </div>
   </section>
 

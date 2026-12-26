@@ -6,9 +6,10 @@ import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { site, video, cta, TODO } from './site.config.mjs';
+import { site, videos, cta, TODO } from './site.config.mjs';
 import { render } from './lib/layout.mjs';
 import { loadVideo, writeCaptions } from './lib/video.mjs';
+import { plans, usd } from './lib/pricing.mjs';
 import home from './pages/home.mjs';
 import how from './pages/how-it-works.mjs';
 import services from './pages/services.mjs';
@@ -22,8 +23,10 @@ import utility from './pages/utility.mjs';
 export const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const hash = (file) => createHash('sha256').update(readFileSync(join(root, file))).digest('hex').slice(0, 10);
 
+const clipsOnDisk = () => Object.fromEntries(Object.keys(videos).map((key) => [key, loadVideo(root, key)]));
+
 export function pages() {
-  const ctx = { clip: loadVideo(root) };
+  const ctx = { clips: clipsOnDisk() };
   return [home, how, services, audit, about, contact, resources, legal, utility].flatMap((p) => p(ctx));
 }
 
@@ -60,12 +63,16 @@ function llms() {
 ## Main offer
 - [Free Lead-Leak Audit](${u}${cta.href}): a free check of missed calls, response time, after-hours coverage, follow-up gaps and booking process, with a short written summary
 
+## Pricing
+${plans.map((p) => `- ${p.name}: ${p.from ? 'from ' : ''}${usd(p.month)} a month plus ${p.from ? 'from ' : ''}${usd(p.setup)} one-time setup. ${p.who}`).join('\n')}
+- Month to month with 30 days' notice. Carrier registration, phone provider charges and extra texts are passed on at cost.
+
 ## Key pages
 - [Home](${u}/): what the service does and who it is for
 - [How it works and demo](${u}/how-it-works): the recovery flow, example conversation, owner alerts and escalation rules
-- [Services](${u}/services): missed-call recovery, AI lead follow-up, estimate follow-up and review requests
+- [Services](${u}/services): missed-call recovery, AI lead follow-up, estimate follow-up, review requests and plan prices
 - [About](${u}/about): who runs the company and how it works
-- [Contact](${u}/contact): message form, email and phone
+- [Contact](${u}/contact): message form, booking calendar, email and phone
 
 ## Guides
 ${guides.map((g) => `- [${g.title}](${u}/resources/${g.slug}): ${g.summary}`).join('\n')}
@@ -77,7 +84,6 @@ ${guides.map((g) => `- [${g.title}](${u}/resources/${g.slug}): ${g.summary}`).jo
 ${socials.join('\n')}
 
 ## Notes on accuracy
-- Pricing is quoted in writing after the audit and is not published
 - Demonstrations on the site use sample companies and callers, not client results
 - The site publishes no testimonials or client results
 
@@ -88,8 +94,8 @@ ${socials.join('\n')}
 }
 
 export function build() {
-  const clip = loadVideo(root);
-  writeCaptions(root, clip?.seconds);
+  const clips = clipsOnDisk();
+  for (const key of Object.keys(videos)) writeCaptions(root, key, clips[key]?.seconds);
   const all = pages();
   const assets = { css: hash('css/site.css'), js: hash('js/site.js') };
   for (const page of all) {
@@ -99,13 +105,13 @@ export function build() {
   }
   writeFileSync(join(root, 'sitemap.xml'), sitemap(all));
   writeFileSync(join(root, 'llms.txt'), llms());
-  return { count: all.length, clip };
+  return { count: all.length, clips };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const { count, clip } = build();
+  const { count, clips } = build();
   console.log(`Built ${count} pages.`);
-  console.log(clip
-    ? `Demo video: ${clip.width}x${clip.height}, ${clip.seconds.toFixed(1)}s, ${(clip.bytes / 1e6).toFixed(1)} MB${clip.fastStart ? '' : ' (WARNING: not fast-start, run ffmpeg -movflags +faststart)'}${clip.bytes > 25 * 1024 * 1024 ? ' (WARNING: over the 25 MB Cloudflare Pages file limit)' : ''}`
-    : `Demo video: not found at ${video.file}. Pages show the cover image and transcript, and VideoObject schema is left out.`);
+  for (const [key, c] of Object.entries(clips)) {
+    console.log(`${key} video: ${c.width}x${c.height}, ${c.seconds.toFixed(1)}s, ${(c.bytes / 1e6).toFixed(1)} MB${c.fastStart ? '' : ' (WARNING: not fast-start, run ffmpeg -movflags +faststart)'}${c.bytes > 25 * 1024 * 1024 ? ' (WARNING: over the 25 MB Cloudflare Pages file limit)' : ''}`);
+  }
 }

@@ -115,6 +115,7 @@ export const auditForm = () => formShell({
   ].join('\n        '),
   success: `<h2>Your audit request is in</h2>
         <p>We’ll reply ${site.responseTime} to set up the checks. Nothing gets tested until we’ve agreed on it with you.</p>
+        <p><strong>Want a time on the calendar now?</strong> <a href="#book">Pick one below</a>.</p>
         <p>To save time, find out where you can see your call log: your phone provider’s website or app usually has it.</p>
         <p><a href="/resources/what-happens-when-an-hvac-company-misses-a-call">Read: what happens when a call gets missed</a></p>`,
 });
@@ -136,6 +137,18 @@ export const contactForm = () => formShell({
         <p>We’ll reply ${site.responseTime}. If you haven’t asked for the audit yet, it’s the quickest way to get something useful from us.</p>
         <p><a class="btn btn--primary" href="${cta.href}">${cta.label}</a></p>`,
 });
+
+/** Live calendar. Loads only when someone scrolls near it, and always has a plain link beside it. */
+export const bookingSection = ({ heading, body }) => (site.bookingUrl && site.bookingUrl !== TODO ? `<section class="section section--tint" id="book" aria-labelledby="book-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="book-h">${heading}</h2>
+        <p class="lead">${body}</p>
+      </div>
+      <div class="booking" data-cal="${esc(new URL(site.bookingUrl).pathname.slice(1))}"><p class="booking-wait">Loading available times…</p></div>
+      <p class="note">Calendar not showing? <a href="${esc(site.bookingUrl)}" rel="noopener" data-track="book_call_click">Open the booking page</a>.</p>
+    </div>
+  </section>` : '');
 
 export const sourceList = (sources) => `<section class="sources" aria-labelledby="sources-h">
         <h2 id="sources-h">Sources</h2>

@@ -38,6 +38,7 @@ const privacy = shell({
     <h2>What is collected automatically</h2>
     <p>We use Google Analytics to understand how the site is used. It sets cookies and collects information such as pages visited, approximate location, browser and device type. We also count actions such as clicking a button, playing the demo or sending a form. We don’t send your name, email, phone number or message to Google Analytics.</p>
     <p>Our hosting provider, Cloudflare, processes technical data such as IP addresses to deliver the site and protect it from abuse.</p>
+    <p><strong>Booking a call:</strong> our calendar is provided by Cal.com. It loads when you scroll to it, and it may set cookies it needs to work. What you enter there goes to Cal.com and to us, and is used to hold the call.</p>
     <p>This site doesn’t use advertising cookies or live chat tools.</p>
     <h2>How we use it</h2>
     <ul>
@@ -51,7 +52,7 @@ const privacy = shell({
     <p>If you agree to receive texts, we may message you about your request, the audit and any services you buy. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. Consent isn’t a condition of buying anything.</p>
     <p>${smsNote}</p>
     <h2>Who helps us process it</h2>
-    <p>We don’t sell or rent your information. We share it only with companies that help us run the site and our business: website hosting (Cloudflare), analytics (Google), and the email, form-delivery and record-keeping tools that carry your request to us. They may use it only to provide that service. We may also disclose information if the law requires it.</p>
+    <p>We don’t sell or rent your information. We share it only with companies that help us run the site and our business: website hosting (Cloudflare), analytics (Google), call booking (Cal.com), and the email, form-delivery and record-keeping tools that carry your request to us. They may use it only to provide that service. We may also disclose information if the law requires it.</p>
     <h2>Information we handle for clients</h2>
     <p>When we run a system for an HVAC or plumbing company, we process its customers’ details on that company’s behalf and under its instructions. If you’re a customer of one of our clients, contact that company first about your information.</p>
     <h2>Cookies</h2>
@@ -92,7 +93,7 @@ const terms = shell({
       <li>Review and approve message wording, including safety messages, before it’s used.</li>
     </ul>
     <h2>Payment</h2>
-    <p>Fees and payment terms are set out in your proposal. Monthly services renew each month until cancelled with 30 days’ written notice. Outside costs, such as phone lines, text messages and registration fees, are your responsibility unless we agree otherwise in writing.</p>
+    <p>Prices on this site are for the plans as described there. Your final fees and payment terms are set out in your proposal. If we can’t get missed-call text-back working on your phone line, we refund the full setup fee. Monthly services renew each month until cancelled with 30 days’ written notice. Outside costs, such as phone lines, text messages and registration fees, are your responsibility unless we agree otherwise in writing.</p>
     <h2>Ownership</h2>
     <p>Your data is always yours. Once paid for, the message wording and workflows we create specifically for you belong to you. We keep our general methods and templates and may reuse them without your confidential information.</p>
     <h2>Results</h2>

@@ -16,13 +16,13 @@ const questions = [
     '<p>Yes for website inquiries and texts. Direct messages from Facebook and Instagram can be included where the platform supports it for your type of account. We confirm which channels will work before setup starts.</p>'],
 ];
 
-export default ({ clip }) => ({
+export default ({ clips }) => ({
   path: '/how-it-works', file: 'how-it-works.html', og: 'how-it-works',
   title: 'How Missed-Call Text-Back Works + Demo | CRM Flow Lab',
   description: 'See a missed call become a booked job: the text back, the questions, the booking, the owner alert and the rules for sending emergencies to a human.',
   h1: 'How a missed call turns into a booked job',
   trail,
-  schema: [videoSchema(clip, '/how-it-works'), faqPage(questions, '/how-it-works')],
+  schema: [videoSchema('demo', clips.demo, '/how-it-works'), faqPage(questions, '/how-it-works')],
   body: `<section class="page-head">
     <div class="wrap">
       ${crumbs(trail)}
@@ -34,7 +34,7 @@ export default ({ clip }) => ({
   <section class="section section--flush" id="demo" aria-labelledby="demo-h">
     <div class="wrap">
       <h2 id="demo-h">Watch the demo</h2>
-      ${videoSection(clip, { eager: true })}
+      ${videoSection('demo', clips.demo, { eager: true })}
     </div>
   </section>
 

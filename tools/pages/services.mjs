@@ -1,6 +1,8 @@
-import { crumbs, finalCta, ctaButton } from '../lib/components.mjs';
+import { crumbs, finalCta } from '../lib/components.mjs';
 import * as ui from '../lib/mockups.mjs';
 import { service } from '../lib/schema.mjs';
+import { pricingSection, offerCatalog } from '../lib/pricing.mjs';
+import { videoSection, videoSchema } from '../lib/video.mjs';
 
 const trail = [['/services', 'Services']];
 
@@ -51,13 +53,13 @@ const services = [
   },
 ];
 
-export default () => ({
+export default ({ clips }) => ({
   path: '/services', file: 'services.html', og: 'services',
   title: 'Missed-Call Recovery & AI Follow-Up Services | CRM Flow Lab',
-  description: 'Four services for HVAC and plumbing companies: missed-call recovery, AI lead follow-up, estimate follow-up and review requests. See what each one changes.',
+  description: 'Four services for HVAC and plumbing companies: missed-call recovery, AI lead follow-up, estimate follow-up and review requests. Plans from $297 a month.',
   h1: 'Lead recovery and follow-up for HVAC and plumbing companies',
   trail,
-  schema: services.map(service),
+  schema: [...services.map(service), offerCatalog(), videoSchema('services', clips.services, '/services')],
   body: `<section class="page-head">
     <div class="wrap">
       ${crumbs(trail)}
@@ -65,7 +67,14 @@ export default () => ({
       <p class="lead">Four services, each aimed at one place jobs get lost: the missed call, the slow reply, the forgotten estimate and the review nobody asked for. Take one or all four. The audit tells you which to start with.</p>
       <ul class="jump">
         ${services.map((s) => `<li><a href="#${s.id}">${s.name}</a></li>`).join('\n        ')}
+        <li><a href="#pricing">Pricing</a></li>
       </ul>
+    </div>
+  </section>
+  <section class="section section--flush" id="overview" aria-labelledby="overview-h">
+    <div class="wrap">
+      <h2 id="overview-h">All four in under a minute</h2>
+      ${videoSection('services', clips.services, { eager: true })}
     </div>
   </section>
   ${services.map((s, i) => `<section class="section${i % 2 ? '' : ' section--tint'} service" id="${s.id}" aria-labelledby="${s.id}-h">
@@ -78,15 +87,6 @@ export default () => ({
       <div class="service-mock">${s.mock()}<p class="caption">Sample messages and details.</p></div>
     </div>
   </section>`).join('\n  ')}
-  <section class="section" aria-labelledby="price-h">
-    <div class="wrap split">
-      <h2 id="price-h">What does it cost?</h2>
-      <div>
-        <p>It depends on your call volume, your phone setup and which services you need, so we don’t post a price we’d have to walk back. After the audit you get a written quote that separates our fee from outside costs such as text messages and phone lines.</p>
-        <p>You see the full number before you decide. The audit itself is free.</p>
-        ${ctaButton('services-price')}
-      </div>
-    </div>
-  </section>
-  ${finalCta({ heading: 'Not sure which leak is costing you most?', body: 'That’s what the audit is for. Five checks, one written summary, no obligation.', where: 'services-final' })}`,
+  ${pricingSection()}
+  ${finalCta({ heading: 'Not sure which plan you need?', body: 'That’s what the audit is for. Five checks, one written summary, no obligation.', where: 'services-final' })}`,
 });

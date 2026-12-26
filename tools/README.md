@@ -24,19 +24,28 @@ npm run serve      # preview at http://localhost:8788
 
 In `site.config.mjs`, `TODO` shows a marked placeholder on the page and `null` hides the item. `npm run launch-check` lists whatever is still open.
 
-## Add the demo video
+## Prices
 
-1. Save it as `videos/crm-flow-lab-demo.mp4` in the repository root. Keep it under 25 MB (a Cloudflare Pages limit) and fast-start: `ffmpeg -i in.mp4 -c copy -movflags +faststart out.mp4`.
-2. Set `video.uploadDate` in `site.config.mjs`.
-3. Run `npm run build`. The player, vertical or landscape layout, caption timing and VideoObject schema all switch on by themselves.
+Plans live in `lib/pricing.mjs`. Change a number there and the Services page, home page FAQ, structured data and `llms.txt` all follow after `npm run build`.
 
-Caption timing is estimated from the transcript and the length of the video. Watch it once and adjust `captions/crm-flow-lab-demo.en.vtt` if a line is early or late. A rebuild overwrites that file, so edit it last.
+## Videos
+
+The two site videos are drawn from the same mockups the pages use:
+
+- `video/scripts.json`: the spoken lines and the pause after each one
+- `video/voice.py`: narration (Kokoro, offline, free) and exact line times
+- `video/film.mjs`: the picture. Add `--stills 3,12.5` to check moments before a full render
+- `video/sound.py`: phone ring, message pops and a quiet pad, all synthesized
+- `video/make.sh <model folder> <work folder> [demo|services]`: does everything
+
+To use your own recording instead, save it over `videos/crm-flow-lab-demo.mp4` (under 25 MB, fast-start), then run `npm run build`. Vertical or landscape layout switches by itself, and captions are spread across the new length.
 
 ## Make the forms deliver
 
 Both forms post to `functions/api/lead.js`. In Cloudflare Pages, under Settings > Environment variables, set one or both of these for Production and Preview, then redeploy:
 
-- **Email:** `RESEND_API_KEY` and `LEAD_TO_EMAIL` (optional `LEAD_FROM_EMAIL` once your domain is verified with Resend)
-- **Webhook:** `LEAD_WEBHOOK_URL` (optional `LEAD_WEBHOOK_SECRET`), for n8n, Zapier, Make, a CRM or a spreadsheet
+- **Google Sheet and Gmail (recommended):** follow the four steps at the top of `lead-inbox.gs`, then set `LEAD_WEBHOOK_URL`
+- **Email service:** `RESEND_API_KEY` and `LEAD_TO_EMAIL` (optional `LEAD_FROM_EMAIL` once your domain is verified with Resend)
+- **Any other webhook:** `LEAD_WEBHOOK_URL` (optional `LEAD_WEBHOOK_SECRET`), for n8n, Zapier, Make, a CRM or a spreadsheet
 
 Until one is set, the forms say the request didn't go through and offer a pre-filled email. They never show a false success.

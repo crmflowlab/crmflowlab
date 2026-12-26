@@ -3,7 +3,7 @@
  * Receives the audit and contact forms and passes them on.
  *
  * Set at least one destination in Cloudflare Pages > Settings > Environment variables:
- *   LEAD_WEBHOOK_URL     https URL that accepts a JSON POST (n8n, Zapier, Make, a CRM, a spreadsheet script)
+ *   LEAD_WEBHOOK_URL     https URL that accepts a JSON POST (tools/lead-inbox.gs for Google Sheets, n8n, Zapier, Make, a CRM)
  *   LEAD_WEBHOOK_SECRET  optional, sent as the X-Webhook-Secret header
  *   RESEND_API_KEY       key from resend.com, to receive each lead by email
  *   LEAD_TO_EMAIL        where those emails go (required with RESEND_API_KEY)
@@ -75,8 +75,12 @@ async function deliver(env, record) {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', ...(env.LEAD_WEBHOOK_SECRET ? { 'X-Webhook-Secret': env.LEAD_WEBHOOK_SECRET } : {}) },
       body: JSON.stringify(record),
-      signal: AbortSignal.timeout(8000),
-    }).then((r) => r.ok));
+      signal: AbortSignal.timeout(15000),
+    }).then(async (r) => {
+      // Google Apps Script answers 200 even when the script failed, so read what it said.
+      const strict = new URL(env.LEAD_WEBHOOK_URL || '').hostname === 'script.google.com';
+      return r.ok && (!strict || /"ok"\s*:\s*true/.test(await r.text()));
+    }));
   }
   if (env.RESEND_API_KEY && env.LEAD_TO_EMAIL) {
     const title = record.form === 'audit' ? 'Lead-Leak Audit request' : 'Website message';

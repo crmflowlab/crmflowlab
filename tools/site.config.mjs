@@ -30,9 +30,9 @@ export const site = {
   social: {
     linkedin: 'https://www.linkedin.com/in/usman-ali-b810b6411/',
     instagram: 'https://www.instagram.com/crmflowlab/',
-    facebook: TODO,
+    facebook: null, // add the page URL to show it in the footer
   },
-  bookingUrl: TODO,
+  bookingUrl: 'https://cal.com/crmflowlab/45mins', // any cal.com event link
 
   // Shown next to every form. Owner to confirm it is a promise they can keep.
   responseTime: 'within one business day',
@@ -46,31 +46,36 @@ export const site = {
   updated: '2026-12-27',
 };
 
-export const video = {
-  // Drop the finished file at this path and run `npm run build`.
-  // Duration, dimensions and orientation are read from the file itself.
-  file: 'videos/crm-flow-lab-demo.mp4',
-  captions: 'captions/crm-flow-lab-demo.en.vtt',
-  posterWide: 'images/video/missed-call-recovery-demo-poster.jpg',
-  posterTall: 'images/video/missed-call-recovery-demo-poster-vertical.jpg',
-  title: 'Missed call to booked job: CRM Flow Lab demo',
-  description:
-    'A demonstration of missed-call recovery for HVAC and plumbing companies: a homeowner calls, nobody answers, and a text goes out within seconds to sort emergency from routine and book the job. Sample scenario, not a client result.',
-  uploadDate: TODO, // ISO date the video goes live, for example 2027-01-05
-  // One entry per spoken line. Caption timing is spread across the real video length.
-  transcript: [
-    'Your crew is on a job. A homeowner calls. Nobody answers.',
-    'What happens next?',
-    "Most people don't wait for voicemail. They call the next company.",
-    'Now watch this.',
-    'The call is missed, and within seconds, they get a text:',
-    'Sorry we missed your call. Is this an emergency, or can we book you in?',
-    'They reply.',
-    'The system asks the right questions, offers a time, and confirms the job.',
-    "That's the difference between a missed call and a booked job.",
-    'Want to know where your company is losing calls?',
-    'Message CRM Flow Lab for a free lead-leak audit.',
-  ],
+/**
+ * Site videos. To replace one, save the new MP4 over `file` and run `npm run build`.
+ * Duration, dimensions and orientation are read from the file itself. Exact caption times come
+ * from video/timings.json while the file is the one we made, and are estimated for any other file.
+ */
+export const videos = {
+  demo: {
+    file: 'videos/crm-flow-lab-demo.mp4',
+    captions: 'captions/crm-flow-lab-demo.en.vtt',
+    posterWide: 'images/video/missed-call-recovery-demo-poster.jpg',
+    posterTall: 'images/video/missed-call-recovery-demo-poster-vertical.jpg',
+    title: 'Missed call to booked job: CRM Flow Lab demo',
+    description:
+      'A demonstration of missed-call recovery for HVAC and plumbing companies: a homeowner calls, nobody answers, and a text goes out within seconds to sort emergency from routine and book the job. Sample scenario, not a client result.',
+    note: 'Demonstration with a sample company and a sample caller. It is not a client result.',
+    transcriptLabel: 'Read the full demo transcript',
+    uploadDate: '2026-12-27',
+  },
+  services: {
+    file: 'videos/crm-flow-lab-services.mp4',
+    captions: 'captions/crm-flow-lab-services.en.vtt',
+    posterWide: 'images/video/crm-flow-lab-services-poster.jpg',
+    posterTall: 'images/video/crm-flow-lab-services-poster.jpg',
+    title: 'Four places jobs slip away, and how CRM Flow Lab closes each one',
+    description:
+      'A short overview of four services for HVAC and plumbing companies: missed-call recovery, AI lead follow-up, estimate follow-up and review requests. Sample messages, not client results.',
+    note: 'Sample messages, names and numbers. Not client results.',
+    transcriptLabel: 'Read the video transcript',
+    uploadDate: '2026-12-27',
+  },
 };
 
 export const cta = { label: 'Get My Free Lead-Leak Audit', href: '/free-lead-leak-audit' };
