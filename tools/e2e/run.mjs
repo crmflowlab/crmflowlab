@@ -85,46 +85,27 @@ try {
   check('menu opens and says so', (await page.locator('#site-nav').isVisible()) && (await menu.getAttribute('aria-expanded')) === 'true');
   await page.keyboard.press('Escape');
   check('Escape closes the menu and returns focus', !(await page.locator('#site-nav').isVisible()) && (await menu.evaluate((e) => e === document.activeElement)));
-  const sticky = page.locator('.sticky-cta');
-  check('sticky button stays away while the hero button is visible', !(await sticky.isVisible()));
-  await page.locator('#stage-reactivation h3').scrollIntoViewIfNeeded();
-  await page.waitForTimeout(300);
-  check('sticky button appears further down', await sticky.isVisible());
-  await page.locator('.site-footer').scrollIntoViewIfNeeded();
-  await page.waitForTimeout(300);
-  check('sticky button does not cover the footer', !(await sticky.isVisible()));
   check('a phone page never grows wider than the screen', await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await done(page);
-  page = await open(`${BASE}/free-lead-leak-audit`, { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
-  await page.locator('#email').focus();
-  await page.waitForTimeout(300);
-  check('sticky button does not cover form fields', !(await page.locator('.sticky-cta').isVisible()));
-  await done(page);
 
-  // The docked bar: walk every page on a phone and make sure it never sits on something you can operate
-  for (const path of ['/', '/how-it-works', '/services', '/free-lead-leak-audit', '/contact', '/resources/missed-call-text-back-for-plumbing-companies']) {
-    page = await open(BASE + path, { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, reducedMotion: 'reduce' });
-    const covered = await page.evaluate(async () => {
-      const bar = document.querySelector('.sticky-cta');
-      const hits = new Set();
-      let shown = 0;
-      for (let y = 0; y <= document.documentElement.scrollHeight; y += 180) {
-        scrollTo(0, y);
-        await new Promise((r) => { setTimeout(r, 70); });
-        if (bar.hidden) continue;
-        shown += 1;
-        const top = bar.getBoundingClientRect().top;
-        for (const el of document.querySelectorAll('main input, main select, main textarea, main button, main .btn, main video, main iframe, main summary, .booking, .site-footer')) {
-          const box = el.getBoundingClientRect();
-          if (box.height && box.top < innerHeight && box.bottom > top) hits.add(el.className || el.tagName);
-        }
-      }
-      return { shown, hits: [...hits] };
+  // The call to action rides in the header at every width, and nothing else floats over the page
+  for (const [width, height] of [[320, 640], [390, 844], [820, 1180], [900, 900], [1366, 900]]) {
+    page = await open(`${BASE}/`, { viewport: { width, height } });
+    await page.evaluate(() => scrollTo(0, 5200));
+    await page.waitForTimeout(500);
+    const state = await page.evaluate(() => {
+      const header = document.querySelector('.site-header');
+      const cta = [...header.querySelectorAll('a.btn')].filter((e) => e.offsetParent).map((e) => e.getBoundingClientRect());
+      const menu = header.querySelector('.menu-btn').getBoundingClientRect();
+      const floating = [...document.querySelectorAll('body *')].filter((e) => getComputedStyle(e).position === 'fixed').map((e) => e.className || e.tagName);
+      return { cta: cta.length, inside: cta.every((r) => r.top >= 0 && r.bottom <= header.offsetHeight && r.left >= 0 && r.right <= innerWidth && r.height >= 44), clear: !menu.width || cta.every((r) => r.right <= menu.left), floating };
     });
-    check(`${path} docked bar covers no control, video, form or footer`, !covered.hits.length, covered.hits.join(', '));
-    if (path === '/') check('docked bar does show while reading', covered.shown > 5, String(covered.shown));
+    check(`${width}px: one audit button, inside the header, nothing floating over content`, state.cta === 1 && state.inside && state.clear && !state.floating.length, JSON.stringify(state));
     await done(page);
   }
+  page = await open(`${BASE}/`, { viewport: { width: 390, height: 844 } });
+  check('icon menu keeps its name for screen readers', (await page.locator('.menu-btn').textContent()).trim() === 'Menu');
+  await done(page);
 
   // First paint: with the script blocked entirely, the hero phone already has its first messages
   page = await open(`${BASE}/`, { javaScriptEnabled: false });
@@ -139,17 +120,22 @@ try {
   await page.waitForSelector('#hero-phone .msg');
   const seen = [];
   for (let i = 0; i < 40; i += 1) {
-    seen.push(await page.evaluate(() => [...document.querySelectorAll('#hero-phone .msg')].slice(0, 3).every((e) => getComputedStyle(e).opacity === '1')));
+    seen.push(await page.evaluate(() => [...document.querySelectorAll('#hero-phone .msg')].slice(0, 4).every((e) => getComputedStyle(e).opacity === '1')));
     await page.waitForTimeout(80);
   }
   check('hero phone is never blank while the page and a slow script load', seen.every(Boolean), seen.join());
   await slow.close();
 
-  // Tablet: the call to action sits in the header, not over the page
-  page = await open(`${BASE}/`, { viewport: { width: 768, height: 1024 } });
-  await page.mouse.wheel(0, 3000);
-  await page.waitForTimeout(300);
-  check('tablet keeps the button in the header and shows no bar', (await page.locator('.header-cta').isVisible()) && !(await page.locator('.sticky-cta').isVisible()));
+  // Pipeline: the sample lead moves once and stops, and stays out of the way with reduced motion
+  page = await open(`${BASE}/`);
+  await page.locator('.pipe').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(6000);
+  const lead = await page.evaluate(() => {
+    const dot = document.querySelector('.pipe-flow span').getBoundingClientRect();
+    const last = [...document.querySelectorAll('.pipe-col')].pop().getBoundingClientRect();
+    return { rest: Math.abs(dot.left - last.left), running: document.querySelector('.pipe').getAnimations({ subtree: true }).filter((x) => x.playState === 'running' && x.animationName === 'walk').length };
+  });
+  check('sample lead walks to the last stage and stops', lead.rest < 6 && lead.running === 0, JSON.stringify(lead));
   await done(page);
 
   // Keyboard and motion
@@ -210,19 +196,19 @@ try {
   await done(page);
 
   // Videos: every player on every page
-  for (const [path, count] of [['/how-it-works', 2], ['/services', 1], ['/', 2]]) {
+  for (const [path, count] of [['/how-it-works', 1], ['/services', 1], ['/', 1]]) {
     page = await open(BASE + path);
-    check(`${path} has ${count} video${count > 1 ? 's' : ''}`, (await page.locator('video').count()) === count);
+    check(`${path} has exactly ${count} video`, (await page.locator('video').count()) === count);
     for (let n = 0; n < count; n += 1) {
       await page.locator('video').nth(n).scrollIntoViewIfNeeded();
       const meta = await page.evaluate(async (i) => {
         const v = document.querySelectorAll('video')[i]; v.muted = true; await v.play();
         v.textTracks[0].mode = 'hidden'; await new Promise((r) => { setTimeout(r, 1200); });
-        const out = { key: v.dataset.video, t: v.currentTime, cues: v.textTracks[0]?.cues?.length, controls: v.controls, autoplay: v.autoplay, poster: v.poster, wide: v.videoWidth };
+        const out = { key: v.dataset.video, t: v.currentTime, cues: v.textTracks[0]?.cues?.length, controls: v.controls, autoplay: v.autoplay, poster: v.poster, wide: v.videoWidth, track: `${v.textTracks[0]?.kind} ${v.textTracks[0]?.label}`, preload: v.preload };
         v.pause();
         return out;
       }, n);
-      check(`${path} ${meta.key} video plays with controls, captions and a cover`, meta.t > 0 && meta.cues > 5 && meta.controls && !meta.autoplay && meta.wide === 1920 && Boolean(meta.poster), JSON.stringify(meta));
+      check(`${path} ${meta.key} video plays with controls, captions and a cover`, meta.t > 0 && meta.cues > 5 && meta.controls && !meta.autoplay && meta.wide === 1920 && Boolean(meta.poster) && meta.track === 'captions English' && meta.preload === 'metadata', JSON.stringify(meta));
     }
     await done(page);
   }

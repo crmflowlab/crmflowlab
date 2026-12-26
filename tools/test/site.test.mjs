@@ -85,7 +85,7 @@ test('structured data parses and FAQ answers match the visible page exactly', ()
 });
 
 test('every video is embedded with controls, cover, captions and matching schema', () => {
-  const where = { demo: ['/', '/how-it-works'], system: ['/', '/how-it-works'], services: ['/services'] };
+  const where = { demo: ['/how-it-works'], system: ['/'], services: ['/services'] };
   for (const [key, paths] of Object.entries(where)) {
     const clip = loadVideo(root, key);
     assert.ok(clip && clip.fastStart && clip.bytes < 25 * 1024 * 1024, `${key} video must exist, start fast and fit the hosting limit`);
@@ -122,15 +122,30 @@ test('published prices match in the page, the structured data and llms.txt', () 
   });
 });
 
-test('the home page explains all eight stages, and every plan says where it stands on each', () => {
+test('the home page explains all nine stages, and every plan says where it stands on each', () => {
   const h = html.get('/');
   const cards = [...h.matchAll(/<li id="stage-([\w-]+)">/g)].map((m) => m[1]);
-  assert.deepEqual(cards, ['capture', 'reply', 'triage', 'book', 'estimates', 'reactivation', 'reviews', 'pipeline']);
+  assert.deepEqual(cards, ['capture', 'reply', 'triage', 'emergency', 'book', 'estimates', 'reactivation', 'reviews', 'pipeline']);
   for (const path of ['/', '/services']) {
     const page = html.get(path);
     assert.equal((page.match(/<li class="(has|hasnt)">/g) ?? []).length, plans.length * stages.length, path);
     assert.match(body(page), /don’t guarantee more booked jobs/);
   }
+});
+
+test('the home page has one video, right after the hero, with an honest heading', () => {
+  const h = html.get('/');
+  assert.deepEqual([...h.matchAll(/data-video="(\w+)"/g)].map((m) => m[1]), ['system']);
+  assert.equal(graph(h).filter((n) => n['@type'] === 'VideoObject').length, 1);
+  const main = h.slice(h.indexOf('<main'));
+  assert.equal([...main.matchAll(/<section[^>]*>/g)][1][0].includes('id="demo"'), true);
+  assert.match(h, /href="#demo"[^>]*>Watch the Demo/);
+  for (const [path, page] of html) assert.doesNotMatch(page, /five-star/i, path);
+});
+
+test('the FAQ and the plans say the same thing about price', () => {
+  for (const path of ['/', '/services']) assert.match(body(html.get(path)), /in writing after the audit, before you commit to anything/, path);
+  assert.match(body(html.get('/')), /no long contract, and we confirm your exact price in writing after the audit/);
 });
 
 test('every service in the footer has its own section on the services page', () => {
