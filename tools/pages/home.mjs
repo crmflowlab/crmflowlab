@@ -35,7 +35,7 @@ export default ({ clips }) => ({
   description: 'CRM Flow Lab helps HVAC and plumbing companies recover missed calls and book more jobs with AI follow-up. Start with a free Lead-Leak Audit.',
   h1: 'Your next job is calling. Make sure someone answers.',
   bodyClass: 'page-home',
-  schema: [faqPage(questions, '/'), videoSchema('demo', clips.demo, '/')],
+  schema: [faqPage(questions, '/'), videoSchema('demo', clips.demo, '/'), videoSchema('system', clips.system, '/')],
   body: `<section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
@@ -61,6 +61,16 @@ export default ({ clips }) => ({
         <p class="lead">A homeowner with a dead furnace isn’t comparing brands. They’re working down a list until somebody responds. Here’s what it looks like when that somebody is you.</p>
       </div>
       ${videoSection('demo', clips.demo)}
+    </div>
+  </section>
+
+  <section class="section" id="full-system" aria-labelledby="full-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="full-h">One system, from first call to five-star review.</h2>
+        <p class="lead">Catching the missed call is the start. This video follows a lead the rest of the way: the reply, the emergency check, the booking, the estimate, the review and the pipeline that holds it all together.</p>
+      </div>
+      ${videoSection('system', clips.system)}
     </div>
   </section>
 

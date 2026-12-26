@@ -4,7 +4,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { pages, root, build } from '../build.mjs';
 import { site, videos, TODO } from '../site.config.mjs';
-import { loadVideo, transcript } from '../lib/video.mjs';
+import { loadVideo, spokenLines } from '../lib/video.mjs';
 import { plans, usd } from '../lib/pricing.mjs';
 import { text } from '../lib/html.mjs';
 
@@ -83,8 +83,8 @@ test('structured data parses and FAQ answers match the visible page exactly', ()
   }
 });
 
-test('both videos are embedded with controls, cover, captions, transcript and matching schema', () => {
-  const where = { demo: ['/', '/how-it-works'], services: ['/services'] };
+test('both videos are embedded with controls, cover, captions and matching schema', () => {
+  const where = { demo: ['/', '/how-it-works'], system: ['/'], services: ['/services'] };
   for (const [key, paths] of Object.entries(where)) {
     const clip = loadVideo(root, key);
     assert.ok(clip && clip.fastStart && clip.bytes < 25 * 1024 * 1024, `${key} video must exist, start fast and fit the hosting limit`);
@@ -97,11 +97,13 @@ test('both videos are embedded with controls, cover, captions, transcript and ma
       assert.match(h, new RegExp(`<video[^>]*data-video="${key}"[^>]*controls`));
       assert.ok(!/<video[^>]*autoplay/.test(h));
       assert.ok(existsSync(join(root, videos[key].posterWide)));
-      for (const line of transcript(key)) { assert.ok(vtt.includes(line)); assert.ok(body(h).includes(line), `${path}: ${line}`); }
+      for (const line of spokenLines(key)) assert.ok(vtt.includes(line), line);
+      assert.ok(!h.includes('class="transcript"'), `${path} shows a video script`);
       assert.match(body(h), /[Nn]ot (a )?client result/);
-      const node = graph(h).find((n) => n['@type'] === 'VideoObject');
-      assert.equal(node.contentUrl, `${site.url}/${videos[key].file}`);
-      assert.equal(node.duration, `PT${Math.round(clip.seconds)}S`);
+      const node = graph(h).find((n) => n['@type'] === 'VideoObject' && n.contentUrl === `${site.url}/${videos[key].file}`);
+      assert.ok(node, `${path}: no schema for the ${key} video`);
+      const s = Math.round(clip.seconds);
+      assert.equal(node.duration, `PT${s >= 60 ? `${Math.floor(s / 60)}M` : ''}${s % 60}S`);
     }
   }
 });

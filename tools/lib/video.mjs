@@ -24,7 +24,8 @@ export function probeMp4(buffer) {
 }
 
 const timings = JSON.parse(readFileSync(new URL('../video/timings.json', import.meta.url), 'utf8'));
-export const transcript = (key) => timings[key].cues.map((c) => c.text);
+/** The spoken lines, used for captions. */
+export const spokenLines = (key) => timings[key].cues.map((c) => c.text);
 
 /** A site video as it exists on disk right now, or null if the file is missing. */
 export function loadVideo(root, key) {
@@ -71,16 +72,10 @@ export function videoSection(key, clip, { eager = false } = {}) {
       <video class="player" data-video="${key}" controls playsinline preload="${eager ? 'metadata' : 'none'}" ${eager ? '' : 'data-lazy-metadata '}poster="${poster}" width="${clip.width}" height="${clip.height}" aria-label="${esc(video.title)}">
         <source src="/${video.file}?v=${clip.version}" type="video/mp4" />
         <track kind="captions" src="/${video.captions}" srclang="en" label="English" />
-        <p>Your browser cannot play this video. <a href="/${video.file}">Download it</a> or read the transcript below.</p>
+        <p>Your browser cannot play this video. <a href="/${video.file}">Download it</a>.</p>
       </video>
       <figcaption>${video.note}</figcaption>
     </figure>
-    <details class="transcript"${clip.tall ? ' open' : ''}>
-      <summary>${video.transcriptLabel}</summary>
-      <div class="transcript-body">
-        ${transcript(key).map((l) => `<p>${esc(l)}</p>`).join('\n        ')}
-      </div>
-    </details>
     </div>`;
 }
 
@@ -96,7 +91,6 @@ export function videoSchema(key, clip, pagePath) {
     uploadDate: video.uploadDate,
     duration: `PT${s >= 60 ? `${Math.floor(s / 60)}M` : ''}${s % 60}S`,
     contentUrl: `${site.url}/${video.file}`,
-    transcript: transcript(key).join(' '),
     inLanguage: 'en-US',
     publisher: { '@id': `${site.url}/#organization` },
   };

@@ -160,9 +160,9 @@ try {
   // Videos
   for (const path of ['/how-it-works', '/services', '/']) {
     page = await open(BASE + path);
-    await page.locator('video').scrollIntoViewIfNeeded();
+    await page.locator('video').last().scrollIntoViewIfNeeded();
     const meta = await page.evaluate(async () => {
-      const v = document.querySelector('video'); v.muted = true; await v.play();
+      const v = [...document.querySelectorAll('video')].pop(); v.muted = true; await v.play();
       v.textTracks[0].mode = 'hidden'; await new Promise((r) => { setTimeout(r, 1200); });
       return { t: v.currentTime, cues: v.textTracks[0]?.cues?.length, controls: v.controls, poster: v.poster, wide: v.videoWidth };
     });

@@ -149,13 +149,8 @@ sup a { padding: 0.35em 0.3em; }
 .demo video.player { aspect-ratio: 16 / 9; height: auto; }
 .demo-block--tall { display: grid; grid-template-columns: minmax(0, 23rem) minmax(0, 1fr); gap: 1.5rem clamp(2rem, 6vw, 5rem); align-items: center; }
 .demo-block--tall video.player { aspect-ratio: 9 / 16; }
-.demo-block--tall .transcript { margin-top: 0; }
 .demo figcaption, .caption { margin-top: 0.75rem; font-size: 0.9375rem; color: var(--steel); }
 h2 + .demo-block { margin-top: 1.75rem; }
-.transcript { max-width: 60rem; margin-top: 1rem; border-block: 1px solid var(--rule); }
-.transcript summary { padding: 0.875rem 0; font-weight: 600; cursor: pointer; }
-.transcript-body { max-width: 60ch; padding-bottom: 1.25rem; }
-.transcript-body p + p { margin-top: 0.5rem; }
 
 /* The clock: four steps on one timeline */
 .clock { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.75rem; list-style: none; }
