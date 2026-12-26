@@ -3,14 +3,15 @@
 > CRM Flow Lab builds complete follow-up systems for HVAC and plumbing companies in the United States: missed-call recovery, AI replies to texts, website inquiries and messages, booking, estimate follow-up, review requests and one CRM pipeline. It is founder-led by Usman Ali. The central idea: the business that answers first wins.
 
 ## The full system, in order
-1. Capture every lead: Missed calls, texts, website forms and direct messages land in one place, with the name, the number and what they asked for.
+1. Capture every lead: Missed calls, texts, website forms and social messages land in one place, with the name, the number and what they asked for.
 2. Reply in seconds: The caller hears from your company within seconds, at noon or at midnight. Nobody sits by the phone waiting for a callback.
-3. Emergency triage: It asks what’s wrong, how urgent it is and where the job is. True emergencies stop the automation and go to a named person immediately.
-4. Book the job: Routine jobs get your open times. The customer picks one, gets a confirmation, and it goes on your calendar.
-5. Estimate follow-up: Quotes nobody has accepted get a few polite messages, spaced out over days. They stop as soon as the customer answers.
-6. Past-customer reactivation: Past customers who agreed to hear from you get a reminder when it’s useful, such as a yearly checkup. No purchased lists.
-7. Review requests: When a job is marked done, every customer gets the same short thank-you with your review link, while the visit is still fresh.
-8. CRM pipeline: Every lead has a stage, from new to review asked. You can see who’s waiting, who’s booked and which estimate is going quiet.
+3. Smart triage: It asks what’s wrong, how urgent it is and where the job is. The caller answers in their own words, not by pressing 1 for service.
+4. Emergency escalation: A gas smell, a carbon monoxide alarm, active flooding, or a vulnerable person without heat or cooling stops the automation. A named human is alerted immediately.
+5. Routine booking: Routine jobs get your open times. The customer picks one, gets a confirmation, and it goes on your calendar.
+6. Estimate follow-up: Quotes nobody has accepted get a few polite messages, spaced out over days. They stop as soon as the customer answers.
+7. Past-customer reactivation: Past customers who agreed to hear from you get a reminder when it’s useful, such as a yearly checkup. No purchased lists.
+8. Review requests: When a job is marked done, every customer gets the same short thank-you with your review link, while the visit is still fresh.
+9. CRM pipeline: Every lead has a stage, from new to review asked. You can see who’s waiting, who’s booked and which estimate is going quiet.
 
 True emergencies are gas smells, carbon monoxide alarms, active flooding, and no heat or cooling with a vulnerable person at home. Direct messages are included where the platform supports it. Past customers are contacted only with their consent.
 
@@ -34,14 +35,14 @@ True emergencies are gas smells, carbon monoxide alarms, active flooding, and no
 - [Free Lead-Leak Audit](https://www.crmflowlab.com/free-lead-leak-audit): a free check of missed calls, response time, after-hours coverage, follow-up gaps and booking process, with a short written summary
 
 ## Pricing
-- Missed-Call Recovery: $297 a month plus $497 one-time setup. For shops where calls go to voicemail when everyone’s busy. Includes: Capture every lead, Reply in seconds, Emergency triage, Book the job, CRM pipeline. Up to 1,000 texts a month.
-- Full Follow-Up: $497 a month plus $997 one-time setup. For shops that also have slow replies and estimates nobody chased. Includes: Capture every lead, Reply in seconds, Emergency triage, Book the job, Estimate follow-up, Review requests, CRM pipeline. A monthly check-in on missed calls, replies and bookings. Up to 2,500 texts a month.
-- Multi-Location: from $797 a month plus from $1,497 one-time setup. For companies with more than one location, trade or on-call team. Includes: Capture every lead, Reply in seconds, Emergency triage, Book the job, Estimate follow-up, Past-customer reactivation, Review requests, CRM pipeline. A monthly check-in on missed calls, replies and bookings. Up to 5,000 texts a month.
+- Missed-Call Recovery: $297 a month plus $497 one-time setup. For shops where calls go to voicemail when everyone’s busy. Includes: Capture every lead, Reply in seconds, Smart triage, Emergency escalation, Routine booking, CRM pipeline. Up to 1,000 texts a month.
+- Full Follow-Up: $497 a month plus $997 one-time setup. For shops that also have slow replies and estimates nobody chased. Includes: Capture every lead, Reply in seconds, Smart triage, Emergency escalation, Routine booking, Estimate follow-up, Review requests, CRM pipeline. A monthly check-in on missed calls, replies and bookings. Up to 2,500 texts a month.
+- Multi-Location: from $797 a month plus from $1,497 one-time setup. For companies with more than one location, trade or on-call team. Includes: Capture every lead, Reply in seconds, Smart triage, Emergency escalation, Routine booking, Estimate follow-up, Past-customer reactivation, Review requests, CRM pipeline. A monthly check-in on missed calls, replies and bookings. Up to 5,000 texts a month.
 - Month to month with 30 days' notice. Carrier registration, phone provider charges and extra texts are passed on at cost.
 
 ## Key pages
-- [Home](https://www.crmflowlab.com/): what the service does and who it is for
-- [How it works and demo](https://www.crmflowlab.com/how-it-works): the short demo, the full-system video, an example conversation, owner alerts and escalation rules
+- [Home](https://www.crmflowlab.com/): the full system in nine stages, the full-system video, plan prices and common questions
+- [How it works and demo](https://www.crmflowlab.com/how-it-works): the short missed-call demo, an example conversation, owner alerts and escalation rules
 - [Services](https://www.crmflowlab.com/services): the five services in detail
 - [Pricing](https://www.crmflowlab.com/services#pricing): what each plan includes
 - [About](https://www.crmflowlab.com/about): who runs the company and how it works
