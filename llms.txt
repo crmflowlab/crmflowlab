@@ -1,40 +1,51 @@
 # CRM Flow Lab
 
-> CRM Flow Lab is an automation agency that builds CRM and marketing automation systems for dental clinics and med spas in the US, UK, Canada, Australia and New Zealand. It also builds n8n and Zapier business automations for any business. Founded by Usman Ali, who has about three years of hands-on experience building CRM and automation systems.
+> CRM Flow Lab helps HVAC and plumbing companies in the United States recover missed calls and book more jobs with AI follow-up. It is founder-led by Usman Ali. The central idea: the business that answers first wins.
 
-Key facts:
-- Services: booking funnels, instant lead response (sub-60-second SMS/email), no-show reminders, review generation, hygiene recall and patient reactivation, complete CRM setup, and n8n/Zapier automation.
-- Pricing: Starter from $497 one-time; Growth (managed) from $997/month; Scale (multi-location) custom. The software subscription is paid directly to the platform provider by the client.
-- Typical launch time: 7-14 days from the strategy call.
-- Clients own their account, data and automations. Monthly plans cancel with 30 days' notice.
-- Contact: book a free 15-minute strategy call at https://www.crmflowlab.com/book
+## What it does
+- Texts missed callers back within seconds
+- Follows up with AI on calls, texts, website inquiries and, where the platform supports it, direct messages
+- Sorts emergencies from routine jobs
+- Books routine jobs into the company's open times
+- Follows up on unbooked estimates and older inquiries
+- Sends review requests after completed jobs
+- Gives owners alerts and a clear callback queue
 
-## Main pages
-- [Home](https://www.crmflowlab.com/): patient follow-up systems for dental clinics and med spas
-- [Dental clinics](https://www.crmflowlab.com/dental): lead follow-up, reminders, hygiene recall, treatment-plan follow-up, reviews
-- [Med spas](https://www.crmflowlab.com/medspa): inquiry response, consult deposits, rebooking, memberships, reviews
-- [Services](https://www.crmflowlab.com/services): the six systems CRM Flow Lab builds, in detail
-- [n8n & Zapier automation](https://www.crmflowlab.com/automation): business process automation for any business
-- [Pricing](https://www.crmflowlab.com/pricing): plans and what each includes
-- [Results](https://www.crmflowlab.com/results): examples of systems built
-- [About](https://www.crmflowlab.com/about): the founder and how the agency works
-- [Book a call](https://www.crmflowlab.com/book): free 15-minute strategy call
-- [Contact](https://www.crmflowlab.com/contact): free practice automation audit request
+## What it does not do
+- It does not handle emergencies with AI. Gas smells, carbon monoxide alarms, active flooding, and no heat or cooling with a vulnerable person at home are escalated immediately to a named human. The service does not contact 911.
+- It does not answer live phone calls or run a call center
+- It does not run ads
+- It does not guarantee leads, bookings or sales
+
+## Who it serves
+- Owners and managers of HVAC and plumbing companies in the United States, especially those with crews in the field and no 24/7 dispatcher
+
+## Main offer
+- [Free Lead-Leak Audit](https://www.crmflowlab.com/free-lead-leak-audit): a free check of missed calls, response time, after-hours coverage, follow-up gaps and booking process, with a short written summary
+
+## Key pages
+- [Home](https://www.crmflowlab.com/): what the service does and who it is for
+- [How it works and demo](https://www.crmflowlab.com/how-it-works): the recovery flow, example conversation, owner alerts and escalation rules
+- [Services](https://www.crmflowlab.com/services): missed-call recovery, AI lead follow-up, estimate follow-up and review requests
+- [About](https://www.crmflowlab.com/about): who runs the company and how it works
+- [Contact](https://www.crmflowlab.com/contact): message form, email and phone
 
 ## Guides
-- [Blog & guides index](https://www.crmflowlab.com/blog/): all guides
-- [Dental CRM automation guide](https://www.crmflowlab.com/blog/dental-practice-crm-automation): what CRM automation does for a dental practice, cost and setup order
-- [Dental patient reactivation text templates](https://www.crmflowlab.com/blog/dental-patient-reactivation-text-templates): 15 copy-and-paste recall and win-back texts
-- [How to reduce med spa no-shows](https://www.crmflowlab.com/blog/reduce-med-spa-no-shows): nine practical fixes
-- [Dental appointment reminder text templates](https://www.crmflowlab.com/blog/dental-appointment-reminder-text-templates): 14 copy-and-paste confirmation, 48-hour, same-day and missed-appointment texts, with timing and privacy tips
-- [Missed call text back for dental offices](https://www.crmflowlab.com/blog/missed-call-text-back-for-dental-offices): how an automatic text after a missed call works, when to send it and 8 copy-and-paste templates
-- [Dental CRM setup guide](https://www.crmflowlab.com/blog/dental-crm-setup-guide): the build order, timeline and cost of setting up a CRM for a dental practice
-- [Dental treatment plan follow-up](https://www.crmflowlab.com/blog/dental-treatment-plan-follow-up): why treatment plans stall, a follow-up sequence, 6 copy-and-paste texts and what to automate
-- [Med spa membership program ideas](https://www.crmflowlab.com/blog/med-spa-membership-program-ideas): 8 membership models, how to price a membership, launch rules and what to automate
-- [Review request texts for dental and med spa](https://www.crmflowlab.com/blog/review-request-texts-for-dental-and-med-spa): when to ask, 6 copy-and-paste texts, handling unhappy patients and what to automate
-- [Med spa inquiry response texts](https://www.crmflowlab.com/blog/med-spa-inquiry-response-texts): why the first reply matters, 6 copy-and-paste texts to send within a minute, a follow-up sequence and what to automate
+- [What Happens When an HVAC Company Misses a Call?](https://www.crmflowlab.com/resources/what-happens-when-an-hvac-company-misses-a-call): What callers tend to do next, how to work out the cost with your own numbers, and what to fix first.
+- [Missed-Call Text-Back for Plumbing Companies: How It Works](https://www.crmflowlab.com/resources/missed-call-text-back-for-plumbing-companies): What triggers it, what the first text should say, sample messages you can copy, and where it falls short.
+- [After-Hours Calls: Emergency Triage Rules for Home-Service Companies](https://www.crmflowlab.com/resources/after-hours-emergency-triage-rules): Which calls wake a human right now, what to tell the caller first, and an on-call ladder you can copy.
 
-- [Med spa rebooking reminder texts](https://www.crmflowlab.com/blog/med-spa-rebooking-reminder-texts): why clients stop after one visit, 6 copy-and-paste reminders, when to send them and what to automate
+## Contact
+- Email: info@crmflowlab.com
+- Phone: +1-445-447-7874
+- Mailing address: 30 S 15th St, Ste 1550, Philadelphia, PA 19102, USA
+- Linkedin: https://www.linkedin.com/in/usman-ali-b810b6411/
+- Instagram: https://www.instagram.com/crmflowlab/
+
+## Notes on accuracy
+- Pricing is quoted in writing after the audit and is not published
+- Demonstrations on the site use sample companies and callers, not client results
+- The site publishes no testimonials or client results
 
 ## Legal
 - [Privacy policy](https://www.crmflowlab.com/privacy-policy)
