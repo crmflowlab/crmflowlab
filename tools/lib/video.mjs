@@ -62,12 +62,15 @@ export function writeCaptions(root, key, seconds) {
   writeFileSync(out, `WEBVTT\n\n${cues.map((c, i) => `${i + 1}\n${stamp(c.start)} --> ${stamp(c.end)}\n${c.text}`).join('\n\n')}\n`);
 }
 
+const spoken = (s) => (s < 60 ? `${Math.round(s)} seconds` : `${Math.floor(s / 60)} min ${Math.round(s % 60)} sec`);
+
 export function videoSection(key, clip, { eager = false } = {}) {
   const video = videos[key];
   if (!clip) throw new Error(`${video.file} is missing`);
   const poster = `/${clip.tall ? video.posterTall : video.posterWide}`;
   return `<div class="demo-block${clip.tall ? ' demo-block--tall' : ''}">
     <figure class="demo">
+      <p class="video-label"><strong>${video.label}</strong> <span>${spoken(clip.seconds)}</span></p>
       <video class="player" data-video="${key}" controls playsinline preload="${eager ? 'metadata' : 'none'}" ${eager ? '' : 'data-lazy-metadata '}poster="${poster}" width="${clip.width}" height="${clip.height}" aria-label="${esc(video.title)}">
         <source src="/${video.file}?v=${clip.version}" type="video/mp4" />
         <track kind="captions" src="/${video.captions}" srclang="en" label="English" />
