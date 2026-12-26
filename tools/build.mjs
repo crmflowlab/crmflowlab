@@ -1,0 +1,111 @@
+/**
+ * Writes the finished site to the repository root as plain static files.
+ * Cloudflare Pages serves those files directly, so there is no build step on deploy.
+ */
+import { createHash } from 'node:crypto';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { site, video, cta, TODO } from './site.config.mjs';
+import { render } from './lib/layout.mjs';
+import { loadVideo, writeCaptions } from './lib/video.mjs';
+import home from './pages/home.mjs';
+import how from './pages/how-it-works.mjs';
+import services from './pages/services.mjs';
+import audit from './pages/audit.mjs';
+import about from './pages/about.mjs';
+import contact from './pages/contact.mjs';
+import resources, { guides } from './pages/resources.mjs';
+import legal from './pages/legal.mjs';
+import utility from './pages/utility.mjs';
+
+export const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const hash = (file) => createHash('sha256').update(readFileSync(join(root, file))).digest('hex').slice(0, 10);
+
+export function pages() {
+  const ctx = { clip: loadVideo(root) };
+  return [home, how, services, audit, about, contact, resources, legal, utility].flatMap((p) => p(ctx));
+}
+
+function sitemap(all) {
+  const rows = all.filter((p) => !p.noindex).map((p) => `  <url><loc>${site.url}${p.path}</loc><lastmod>${p.updated ?? site.updated}</lastmod></url>`);
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${rows.join('\n')}\n</urlset>\n`;
+}
+
+function llms() {
+  const u = site.url;
+  const socials = Object.entries(site.social).filter(([, v]) => v && v !== TODO).map(([k, v]) => `- ${k[0].toUpperCase()}${k.slice(1)}: ${v}`);
+  return `# ${site.name}
+
+> ${site.description} It is founder-led by ${site.founder.name}. The central idea: the business that answers first wins.
+
+## What it does
+- Texts missed callers back within seconds
+- Follows up with AI on calls, texts, website inquiries and, where the platform supports it, direct messages
+- Sorts emergencies from routine jobs
+- Books routine jobs into the company's open times
+- Follows up on unbooked estimates and older inquiries
+- Sends review requests after completed jobs
+- Gives owners alerts and a clear callback queue
+
+## What it does not do
+- It does not handle emergencies with AI. Gas smells, carbon monoxide alarms, active flooding, and no heat or cooling with a vulnerable person at home are escalated immediately to a named human. The service does not contact 911.
+- It does not answer live phone calls or run a call center
+- It does not run ads
+- It does not guarantee leads, bookings or sales
+
+## Who it serves
+- Owners and managers of HVAC and plumbing companies in the ${site.areaServed}, especially those with crews in the field and no 24/7 dispatcher
+
+## Main offer
+- [Free Lead-Leak Audit](${u}${cta.href}): a free check of missed calls, response time, after-hours coverage, follow-up gaps and booking process, with a short written summary
+
+## Key pages
+- [Home](${u}/): what the service does and who it is for
+- [How it works and demo](${u}/how-it-works): the recovery flow, example conversation, owner alerts and escalation rules
+- [Services](${u}/services): missed-call recovery, AI lead follow-up, estimate follow-up and review requests
+- [About](${u}/about): who runs the company and how it works
+- [Contact](${u}/contact): message form, email and phone
+
+## Guides
+${guides.map((g) => `- [${g.title}](${u}/resources/${g.slug}): ${g.summary}`).join('\n')}
+
+## Contact
+- Email: ${site.email}
+- Phone: ${site.phone.schema}
+- Mailing address: ${site.address.street}, ${site.address.city}, ${site.address.region} ${site.address.postalCode}, USA
+${socials.join('\n')}
+
+## Notes on accuracy
+- Pricing is quoted in writing after the audit and is not published
+- Demonstrations on the site use sample companies and callers, not client results
+- The site publishes no testimonials or client results
+
+## Legal
+- [Privacy policy](${u}/privacy-policy)
+- [Terms](${u}/terms)
+`;
+}
+
+export function build() {
+  const clip = loadVideo(root);
+  writeCaptions(root, clip?.seconds);
+  const all = pages();
+  const assets = { css: hash('css/site.css'), js: hash('js/site.js') };
+  for (const page of all) {
+    const out = join(root, page.file);
+    mkdirSync(dirname(out), { recursive: true });
+    writeFileSync(out, render(page, assets));
+  }
+  writeFileSync(join(root, 'sitemap.xml'), sitemap(all));
+  writeFileSync(join(root, 'llms.txt'), llms());
+  return { count: all.length, clip };
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const { count, clip } = build();
+  console.log(`Built ${count} pages.`);
+  console.log(clip
+    ? `Demo video: ${clip.width}x${clip.height}, ${clip.seconds.toFixed(1)}s, ${(clip.bytes / 1e6).toFixed(1)} MB${clip.fastStart ? '' : ' (WARNING: not fast-start, run ffmpeg -movflags +faststart)'}${clip.bytes > 25 * 1024 * 1024 ? ' (WARNING: over the 25 MB Cloudflare Pages file limit)' : ''}`
+    : `Demo video: not found at ${video.file}. Pages show the cover image and transcript, and VideoObject schema is left out.`);
+}

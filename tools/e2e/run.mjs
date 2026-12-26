@@ -1,0 +1,174 @@
+/**
+ * Browser checks against the real Cloudflare Pages runtime.
+ * Starts two local servers: one with no lead destination, one that delivers to a local webhook.
+ * Usage: npm run e2e   (set CHROMIUM_PATH to use an installed Chromium)
+ */
+import { spawn } from 'node:child_process';
+import { createServer } from 'node:http';
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { join } from 'node:path';
+import { chromium } from 'playwright';
+import { pages, root } from '../build.mjs';
+
+const axe = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
+const results = [];
+const check = (name, ok, detail = '') => { results.push(ok); console.log(`${ok ? 'pass' : 'FAIL'}  ${name}${ok || !detail ? '' : `\n      ${detail}`}`); };
+
+const received = [];
+const hook = createServer((req, res) => {
+  let raw = '';
+  req.on('data', (c) => { raw += c; });
+  req.on('end', () => { received.push(JSON.parse(raw)); res.end('{}'); });
+}).listen(9911);
+
+const serve = async (port, ...extra) => {
+  const child = spawn(join(root, 'tools/node_modules/.bin/wrangler'), ['pages', 'dev', '.', '--port', String(port), '--inspector-port', String(port + 1000), '--compatibility-date=2026-01-01', ...extra],
+    { cwd: root, stdio: 'ignore', detached: true, env: { ...process.env, CI: '1', WRANGLER_SEND_METRICS: 'false' } });
+  for (let i = 0; i < 80; i += 1) {
+    if (await fetch(`http://localhost:${port}/robots.txt`).then((r) => r.ok, () => false)) return child;
+    await new Promise((r) => { setTimeout(r, 500); });
+  }
+  throw new Error(`Server on ${port} did not start`);
+};
+const servers = [await serve(8791), await serve(8792, '--binding', 'LEAD_WEBHOOK_URL=http://localhost:9911/hook')];
+const [BASE, LIVE] = ['http://localhost:8791', 'http://localhost:8792'];
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
+
+const open = async (url, options = {}) => {
+  const context = await browser.newContext({ viewport: { width: 1366, height: 900 }, ...options });
+  const page = await context.newPage();
+  page.problems = [];
+  await context.route(/googletagmanager|google-analytics/, (r) => r.abort());
+  page.on('console', (m) => { if (m.type() === 'error' && m.location().url !== page.url() && !/ERR_FAILED|503|422/.test(m.text())) page.problems.push(m.text()); });
+  page.on('pageerror', (e) => page.problems.push(String(e)));
+  page.on('response', (r) => { if (r.status() === 404 && r.url() !== url) page.problems.push(`404 ${r.url()}`); });
+  await page.goto(url, { waitUntil: 'load' });
+  return page;
+};
+const done = (page) => page.context().close();
+
+try {
+  // Every page: status, console, broken images, overflow at each width, accessibility
+  for (const p of pages()) {
+    const path = p.path === '/404' ? '/not-a-page' : p.path;
+    const page = await open(BASE + path, { reducedMotion: 'reduce' });
+    const status = await page.evaluate(() => performance.getEntriesByType('navigation')[0].responseStatus);
+    check(`${path} answers ${p.path === '/404' ? 404 : 200}`, status === (p.path === '/404' ? 404 : 200), String(status));
+    const wide = [];
+    for (const width of [320, 390, 768, 1024, 1366, 1920]) {
+      await page.setViewportSize({ width, height: 900 });
+      const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      if (over > 0) wide.push(`${width}px by ${over}`);
+    }
+    check(`${path} has no sideways scroll from 320 to 1920`, !wide.length, wide.join(', '));
+    await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 600) { scrollTo(0, y); await new Promise((r) => { setTimeout(r, 30); }); } });
+    await page.waitForTimeout(200);
+    const broken = await page.evaluate(() => [...document.images].filter((i) => !i.complete || !i.naturalWidth).map((i) => i.src));
+    check(`${path} images load`, !broken.length, broken.join(', '));
+    await page.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
+    await page.evaluate(axe);
+    for (const width of [390, 1366]) {
+      await page.setViewportSize({ width, height: 900 });
+      const found = await page.evaluate(() => globalThis.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'] }));
+      check(`${path} axe at ${width}px`, !found.violations.length, found.violations.map((v) => `${v.id}: ${v.nodes.slice(0, 3).map((n) => n.target).join(' | ')}`).join('\n      '));
+    }
+    check(`${path} console is clean`, !page.problems.length, page.problems.join('\n      '));
+    await done(page);
+  }
+
+  // Phone: menu, sticky button
+  let page = await open(`${BASE}/`, { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  const menu = page.locator('.menu-btn');
+  check('menu starts closed', !(await page.locator('#site-nav').isVisible()));
+  await menu.click();
+  check('menu opens and says so', (await page.locator('#site-nav').isVisible()) && (await menu.getAttribute('aria-expanded')) === 'true');
+  await page.keyboard.press('Escape');
+  check('Escape closes the menu and returns focus', !(await page.locator('#site-nav').isVisible()) && (await menu.evaluate((e) => e === document.activeElement)));
+  const sticky = page.locator('.sticky-cta');
+  check('sticky button stays away while the hero button is visible', !(await sticky.isVisible()));
+  await page.locator('#problem-h').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(300);
+  check('sticky button appears further down', await sticky.isVisible());
+  await page.locator('.site-footer').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(300);
+  check('sticky button does not cover the footer', !(await sticky.isVisible()));
+  await done(page);
+  page = await open(`${BASE}/free-lead-leak-audit`, { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  await page.locator('#email').focus();
+  await page.waitForTimeout(300);
+  check('sticky button does not cover form fields', !(await page.locator('.sticky-cta').isVisible()));
+  await done(page);
+
+  // Keyboard and motion
+  page = await open(`${BASE}/`);
+  await page.keyboard.press('Tab');
+  check('first Tab reaches the skip link', (await page.evaluate(() => document.activeElement?.className)) === 'skip');
+  check('example conversation can be replayed', await page.locator('#replay').isVisible());
+  await page.waitForTimeout(9000);
+  check('example conversation ends fully visible', await page.evaluate(() => [...document.querySelectorAll('#hero-phone .msg, .hero-ticket')].every((e) => getComputedStyle(e).opacity === '1')));
+  await page.locator('a[href="#demo"]').click();
+  await page.waitForTimeout(900);
+  check('Watch the Demo lands on the demo', await page.evaluate(() => { const y = document.getElementById('demo').getBoundingClientRect().top; return y >= 0 && y < 200; }));
+  await done(page);
+  page = await open(`${BASE}/`, { reducedMotion: 'reduce' });
+  check('reduced motion shows the whole conversation at once', (await page.locator('.is-waiting').count()) === 0 && !(await page.locator('#replay').isVisible()));
+  await done(page);
+
+  // Forms
+  const fillAudit = async (p) => {
+    await p.fill('#name', 'Pat Owner'); await p.fill('#company', 'Sample Heating'); await p.fill('#phone', '215-555-0142');
+    await p.fill('#email', 'pat@example.com'); await p.selectOption('#trade', 'HVAC'); await p.selectOption('#call_volume', '50 to 150');
+    await p.fill('#problem', 'Calls after 5 PM'); await p.check('#sms_consent');
+  };
+  page = await open(`${BASE}/free-lead-leak-audit`);
+  await page.click('#audit-form button[type=submit]');
+  check('empty form explains each missing field', (await page.locator('#audit-form .error:visible').count()) === 5);
+  check('focus moves to the first problem', (await page.evaluate(() => document.activeElement?.id)) === 'name');
+  await fillAudit(page); await page.waitForTimeout(1600);
+  await page.click('#audit-form button[type=submit]');
+  await page.locator('#audit-form .form-status').waitFor();
+  const alt = await page.locator('#audit-form .form-status a').getAttribute('href');
+  check('undelivered request is reported honestly, with an email fallback', !(await page.locator('#audit-form-success').isVisible()) && /^mailto:/.test(alt) && decodeURIComponent(alt).includes('Company: Sample Heating'), alt);
+  check('answers are kept after a failure', (await page.inputValue('#company')) === 'Sample Heating');
+  await done(page);
+
+  page = await open(`${LIVE}/free-lead-leak-audit`);
+  await fillAudit(page); await page.waitForTimeout(1600);
+  await page.click('#audit-form button[type=submit]');
+  await page.locator('#audit-form-success').waitFor();
+  check('audit request is delivered and confirmed', received.at(-1)?.form === 'audit' && received.at(-1)?.sms_consent === true && received.at(-1)?.call_volume === '50 to 150', JSON.stringify(received.at(-1)));
+  check('focus moves to the confirmation', (await page.evaluate(() => document.activeElement?.id)) === 'audit-form-success');
+  const events = await page.evaluate(() => globalThis.dataLayer.map((e) => Array.from(e)).filter((e) => e[0] === 'event'));
+  check('the lead is counted in analytics without personal details', events.some((e) => e[1] === 'generate_lead') && !/pat@|555-0142|Pat Owner/.test(JSON.stringify(events)), JSON.stringify(events));
+  await done(page);
+
+  page = await open(`${LIVE}/contact`);
+  await page.fill('#name', 'Pat'); await page.fill('#email', 'pat@example.com'); await page.fill('#message', 'Hello'); await page.waitForTimeout(1600);
+  await page.click('#contact-form button[type=submit]');
+  await page.locator('#contact-form-success').waitFor();
+  check('contact message is delivered and confirmed', received.at(-1)?.form === 'contact' && received.at(-1)?.message === 'Hello');
+  await done(page);
+
+  page = await open(`${LIVE}/contact`, { javaScriptEnabled: false });
+  await page.fill('#name', 'No Script'); await page.fill('#email', 'ns@example.com'); await page.fill('#message', 'Hi');
+  await page.click('#contact-form button[type=submit]');
+  await page.waitForURL('**/thank-you');
+  check('forms work without JavaScript', received.at(-1)?.name === 'No Script');
+  await done(page);
+
+  // Demo video, when supplied
+  page = await open(`${BASE}/how-it-works`);
+  if (await page.locator('video').count()) {
+    const meta = await page.evaluate(async () => { const v = document.querySelector('video'); v.muted = true; await v.play(); await new Promise((r) => { setTimeout(r, 700); }); return { t: v.currentTime, cues: v.textTracks[0]?.cues?.length, controls: v.controls, preload: v.preload, poster: v.poster }; });
+    check('demo plays with controls, captions and a cover', meta.t > 0 && meta.cues > 5 && meta.controls && meta.preload === 'metadata' && Boolean(meta.poster), JSON.stringify(meta));
+  } else check('demo placeholder is labeled while the file is missing', await page.getByText('Demo video coming soon.').isVisible());
+  await done(page);
+} finally {
+  await browser.close();
+  servers.forEach((s) => { try { process.kill(-s.pid); } catch { /* already stopped */ } });
+  hook.close();
+}
+const failed = results.filter((r) => !r).length;
+console.log(`\n${results.length - failed} passed, ${failed} failed`);
+process.exit(failed ? 1 : 0);

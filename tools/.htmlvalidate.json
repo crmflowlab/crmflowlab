@@ -1,0 +1,14 @@
+{
+  "root": true,
+  "extends": ["html-validate:recommended", "html-validate:document"],
+  "rules": {
+    "void-style": "off",
+    "no-trailing-whitespace": "off",
+    "long-title": "off",
+    "no-inline-style": "error",
+    "require-sri": "off",
+    "tel-non-breaking": "off",
+    "svg-focusable": "off",
+    "prefer-native-element": ["error", { "exclude": ["region"] }]
+  }
+}
