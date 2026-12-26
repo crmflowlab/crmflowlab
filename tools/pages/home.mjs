@@ -73,7 +73,7 @@ export default ({ clips }) => ({
         <h2 id="demo-h">One system, from first call to review request</h2>
         <p class="lead">Your crew is on a job, the phone rings and nobody can pick up. This video starts there and shows the whole system end to end: the reply, the emergency check, the booking, the follow-up and the pipeline that keeps track of it.</p>
       </div>
-      ${videoSection('system', clips.system, { eager: true })}
+      ${videoSection('system', clips.system)}
     </div>
   </section>
 

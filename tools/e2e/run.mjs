@@ -213,6 +213,44 @@ try {
     await done(page);
   }
 
+  // Autoplay: muted, by itself, on every kind of screen, with a button for sound
+  const screens = { laptop: [1366, 768], desktop: [1920, 1080], tablet: [820, 1180], phone: [390, 844] };
+  for (const [name, [width, height]] of Object.entries(screens)) {
+    for (const path of ['/', '/how-it-works', '/services']) {
+      const touch = width < 1000;
+      page = await open(BASE + path, { viewport: { width, height }, hasTouch: touch, isMobile: touch });
+      if (path === '/') await page.locator('a[href="#demo"]').click();
+      await page.waitForTimeout(2600);
+      const v = await page.evaluate(() => { const e = document.querySelector('video'); return { t: e.currentTime, playing: !e.paused, muted: e.muted, button: Boolean(document.querySelector('.sound-btn')?.offsetParent) }; });
+      check(`${name} ${path} video starts by itself, muted, with a sound button`, v.playing && v.t > 0.3 && v.muted && v.button, JSON.stringify(v));
+      await done(page);
+    }
+  }
+  page = await open(`${BASE}/`);
+  check('home video waits until it is on screen', await page.evaluate(() => document.querySelector('video').paused));
+  await page.locator('#demo').scrollIntoViewIfNeeded();
+  await page.locator('video').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(2500);
+  await page.evaluate(() => scrollTo(0, 5000));
+  await page.waitForTimeout(600);
+  check('home video pauses when scrolled away', await page.evaluate(() => document.querySelector('video').paused));
+  await page.locator('video').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(900);
+  check('home video carries on when scrolled back', await page.evaluate(() => !document.querySelector('video').paused));
+  await page.locator('.sound-btn').click();
+  await page.waitForTimeout(400);
+  const loud = await page.evaluate(() => { const e = document.querySelector('video'); return { t: e.currentTime, muted: e.muted, playing: !e.paused, button: Boolean(document.querySelector('.sound-btn').offsetParent) }; });
+  check('Turn on sound restarts it with sound and the button goes away', !loud.muted && loud.playing && loud.t < 1.5 && !loud.button, JSON.stringify(loud));
+  await page.evaluate(() => document.querySelector('video').pause());
+  await page.evaluate(() => scrollTo(0, 5000)); await page.waitForTimeout(300);
+  await page.locator('video').scrollIntoViewIfNeeded(); await page.waitForTimeout(700);
+  check('a video the visitor paused stays paused', await page.evaluate(() => document.querySelector('video').paused));
+  await done(page);
+  page = await open(`${BASE}/services`, { reducedMotion: 'reduce' });
+  await page.locator('video').scrollIntoViewIfNeeded(); await page.waitForTimeout(1200);
+  check('no autoplay for visitors who asked for less motion', await page.evaluate(() => document.querySelector('video').paused && !document.querySelector('.sound-btn')));
+  await done(page);
+
   // Calendar: nothing loads from the booking service until someone scrolls to it
   page = await open(`${BASE}/free-lead-leak-audit`);
   const calls = [];

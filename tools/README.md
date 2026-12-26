@@ -47,6 +47,8 @@ The other two (`demo` and `services`) are drawn from the same mockups the pages 
 - `video/sound.py`: phone ring, message pops and a quiet pad, all synthesized
 - `video/make.sh <model folder> <work folder> [names]`: does everything, for the names you list
 
+Every video starts by itself, muted, when it comes on screen, and shows a "Turn on sound" button. Browsers do not allow autoplay with sound. See `js/site.js`.
+
 To use your own recording instead, save it over the file (for example `videos/crm-flow-lab-demo.mp4`) (under 25 MB, fast-start), then run `npm run build`. Vertical or landscape layout switches by itself, and captions are spread across the new length.
 
 ## Make the forms deliver

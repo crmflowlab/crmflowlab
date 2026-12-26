@@ -84,16 +84,16 @@ export default ({ clips }) => ({
       ${crumbs(trail)}
       <h1>Lead recovery and follow-up for HVAC and plumbing companies</h1>
       <p class="lead">Four services close the places jobs get lost: the missed call, the slow reply, the forgotten estimate and the review nobody asked for. The fifth, the pipeline, keeps every lead in view. The audit tells you where to start.</p>
-      <ul class="jump">
-        ${services.map((s) => `<li><a href="#${s.id}">${esc(s.name)}</a></li>`).join('\n        ')}
-        <li><a href="#pricing">Pricing</a></li>
-      </ul>
     </div>
   </section>
   <section class="section section--flush" id="overview" aria-labelledby="overview-h">
     <div class="wrap">
-      <h2 id="overview-h">The short version</h2>
-      ${videoSection('services', clips.services, { eager: true })}
+      <h2 id="overview-h" class="sr-only">The short version</h2>
+      ${videoSection('services', clips.services)}
+      <ul class="jump">
+        ${services.map((s) => `<li><a href="#${s.id}">${esc(s.name)}</a></li>`).join('\n        ')}
+        <li><a href="#pricing">Pricing</a></li>
+      </ul>
       <p class="section-link"><a href="/#demo">Watch the full system, end to end</a></p>
     </div>
   </section>

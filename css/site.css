@@ -145,6 +145,10 @@ sup a { padding: 0.35em 0.3em; }
 
 /* Demo video */
 .demo { max-width: 60rem; }
+.player-wrap { position: relative; }
+.sound-btn { position: absolute; top: clamp(0.5rem, 2vw, 1.25rem); right: clamp(0.5rem, 2vw, 1.25rem); display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0.375rem 0.875rem 0.375rem 0.625rem; border: 2px solid var(--navy); border-radius: 6px; background: var(--white); color: var(--navy); font: 700 1rem/1.2 var(--font); cursor: pointer; }
+.sound-btn[hidden] { display: none; }
+.sound-btn:hover { background: var(--orange); }
 .demo .player { width: 100%; background: var(--navy); border-radius: 6px; overflow: hidden; }
 .demo video.player { aspect-ratio: 16 / 9; height: auto; }
 .demo-block--tall { display: grid; grid-template-columns: minmax(0, 23rem) minmax(0, 1fr); gap: 1.5rem clamp(2rem, 6vw, 5rem); align-items: center; }
@@ -153,6 +157,8 @@ sup a { padding: 0.35em 0.3em; }
 .video-label span { color: var(--steel); }
 .demo figcaption, .caption { margin-top: 0.75rem; font-size: 0.9375rem; color: var(--steel); }
 h2 + .demo-block { margin-top: 1.75rem; }
+h2.sr-only + .demo-block { margin-top: 0; }
+.demo-block + .jump { margin-top: 2rem; }
 
 /* The nine stages: a numbered line in the hero, then a card for each */
 .rail { padding-bottom: clamp(2rem, 3vw, 2.5rem); }

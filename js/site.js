@@ -65,17 +65,69 @@
     }
   }
 
-  // Demo video: read its details only when it is close to the screen, and count plays
-  doc.querySelectorAll('video').forEach((v) => {
-    if (v.hasAttribute('data-lazy-metadata')) {
-      const near = new IntersectionObserver((entries) => {
-        if (entries.some((x) => x.isIntersecting)) { near.disconnect(); v.preload = 'metadata'; }
-      }, { rootMargin: '300px 0px' });
-      near.observe(v);
-    }
+  // Videos start by themselves once they are on screen. Every browser blocks autoplay with sound, so they start
+  // muted with a clear button for sound. They pause when scrolled away and never fight a visitor who pressed pause.
+  // Visitors who asked their device for less motion or less data get the cover and a play button instead.
+  const connection = /** @type {any} */ (navigator).connection;
+  const auto = !calm && !(connection && connection.saveData);
+  const videos = Array.from(doc.querySelectorAll('video'));
+  videos.forEach((v) => {
     const name = v.dataset.video || 'video';
-    v.addEventListener('play', () => track('video_play', { video: name }), { once: true });
-    v.addEventListener('ended', () => track('video_complete', { video: name }), { once: true });
+    let mode = 'click'; // how it was started: 'auto' until someone takes over
+    let ours = false; // true while we are the ones pausing or playing
+    v.addEventListener('play', () => {
+      videos.forEach((other) => { if (other !== v) other.pause(); });
+      if (!ours) { mode = 'click'; track('video_play', { video: name }); }
+      ours = false;
+    });
+    v.addEventListener('ended', () => track('video_complete', { video: name, started: mode }), { once: true });
+    if (!auto) return;
+
+    const button = doc.createElement('button');
+    button.type = 'button';
+    button.className = 'sound-btn';
+    button.hidden = true;
+    button.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M3 9v6h4l5 4.5v-15L7 9z" fill="currentColor"/><path d="M16 9.5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg>Turn on sound';
+    v.after(button);
+
+    let tookOver = false;
+    const takeOver = () => { tookOver = true; button.hidden = true; };
+    button.addEventListener('click', () => {
+      const running = !v.paused;
+      takeOver();
+      v.muted = false;
+      v.currentTime = 0;
+      v.play();
+      v.focus();
+      if (running) track('video_play', { video: name }); // otherwise the play event counts it
+      mode = 'click';
+    });
+    // The player's own controls count as taking over too
+    v.addEventListener('volumechange', () => { if (!v.muted) takeOver(); });
+    v.addEventListener('pause', () => { if (!ours && !v.ended && !tookOver && !doc.hidden) takeOver(); ours = false; });
+    v.addEventListener('ended', () => { button.hidden = true; });
+
+    const start = () => {
+      const watch = new IntersectionObserver((entries) => {
+        const on = entries[entries.length - 1].isIntersecting;
+        if (tookOver || v.ended) return;
+        if (on && v.paused) {
+          v.muted = true;
+          ours = true;
+          mode = 'auto';
+          v.play().then(() => {
+            button.hidden = tookOver;
+            if (!v.dataset.counted) { v.dataset.counted = '1'; track('video_autoplay', { video: name }); }
+          }, () => { ours = false; v.muted = false; mode = 'click'; tookOver = true; }); // for example low power mode on an iPhone
+        } else if (!on && !v.paused) {
+          ours = true;
+          v.pause();
+        }
+      }, { threshold: 0.35 });
+      watch.observe(v);
+    };
+    // Let the page itself finish first
+    if (doc.readyState === 'complete') start(); else window.addEventListener('load', start, { once: true });
   });
 
   // Booking calendar (Cal.com). Nothing is requested until someone scrolls close to it.

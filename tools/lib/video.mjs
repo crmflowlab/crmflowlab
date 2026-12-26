@@ -65,18 +65,20 @@ export function writeCaptions(root, key, seconds) {
 
 const spoken = (s) => (s < 60 ? `${Math.round(s)} seconds` : `${Math.floor(s / 60)} min ${Math.round(s % 60)} sec`);
 
-export function videoSection(key, clip, { eager = false } = {}) {
+export function videoSection(key, clip) {
   const video = videos[key];
   if (!clip) throw new Error(`${video.file} is missing`);
   const poster = `/${clip.tall ? video.posterTall : video.posterWide}`;
   return `<div class="demo-block${clip.tall ? ' demo-block--tall' : ''}">
     <figure class="demo">
       <p class="video-label"><strong>${video.label}</strong> <span>${spoken(clip.seconds)}</span></p>
-      <video class="player" data-video="${key}" controls playsinline preload="${eager ? 'metadata' : 'none'}" ${eager ? '' : 'data-lazy-metadata '}poster="${poster}" width="${clip.width}" height="${clip.height}" aria-label="${esc(video.title)}">
+      <div class="player-wrap">
+      <video class="player" data-video="${key}" controls playsinline preload="metadata" poster="${poster}" width="${clip.width}" height="${clip.height}" aria-label="${esc(video.title)}">
         <source src="/${video.file}?v=${clip.version}" type="video/mp4" />
         <track kind="captions" src="/${video.captions}" srclang="en" label="English" />
         <p>Your browser cannot play this video. <a href="/${video.file}">Download it</a>.</p>
       </video>
+      </div>
       <figcaption>${video.note}</figcaption>
     </figure>
     </div>`;

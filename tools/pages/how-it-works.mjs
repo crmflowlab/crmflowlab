@@ -37,7 +37,7 @@ export default ({ clips }) => ({
   <section class="section section--flush" id="demo" aria-labelledby="demo-h">
     <div class="wrap">
       <h2 id="demo-h">Watch the demo</h2>
-      ${videoSection('demo', clips.demo, { eager: true })}
+      ${videoSection('demo', clips.demo)}
     </div>
   </section>
 
