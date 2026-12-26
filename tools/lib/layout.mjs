@@ -146,7 +146,6 @@ export function render(page, assets) {
   ${holdHyphens(page.body)}
   </main>
   ${footer()}
-  ${page.noSticky ? '' : `<aside class="sticky-cta" aria-label="Free audit" hidden>${ctaButton('sticky', { cls: 'btn btn--primary btn--full' })}</aside>`}
   <script defer src="/js/site.js?v=${assets.js}"></script>
 </body>
 </html>

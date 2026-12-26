@@ -85,8 +85,8 @@ ${plans.map((p) => `- ${p.name}: ${p.from ? 'from ' : ''}${usd(p.month)} a month
 - Month to month with 30 days' notice. Carrier registration, phone provider charges and extra texts are passed on at cost.
 
 ## Key pages
-- [Home](${u}/): what the service does and who it is for
-- [How it works and demo](${u}/how-it-works): the short demo, the full-system video, an example conversation, owner alerts and escalation rules
+- [Home](${u}/): the full system in nine stages, the full-system video, plan prices and common questions
+- [How it works and demo](${u}/how-it-works): the short missed-call demo, an example conversation, owner alerts and escalation rules
 - [Services](${u}/services): the five services in detail
 - [Pricing](${u}/services#pricing): what each plan includes
 - [About](${u}/about): who runs the company and how it works

@@ -1,5 +1,5 @@
 /**
- * The eight stages of the system, in order. The home page cards, the hero list, the plans and llms.txt
+ * The nine stages of the system, in order. The home page cards, the hero list, the plans and llms.txt
  * all read from here, so a stage is always called the same thing.
  */
 import * as ui from './mockups.mjs';
@@ -7,7 +7,7 @@ import * as ui from './mockups.mjs';
 export const stages = [
   {
     id: 'capture', name: 'Capture every lead',
-    what: 'Missed calls, texts, website forms and direct messages land in one place, with the name, the number and what they asked for.',
+    what: 'Missed calls, texts, website forms and social messages land in one place, with the name, the number and what they asked for.',
     owner: 'One list instead of four inboxes.',
     mock: ui.leadInbox,
   },
@@ -18,13 +18,19 @@ export const stages = [
     mock: ui.firstText,
   },
   {
-    id: 'triage', name: 'Emergency triage',
-    what: 'It asks what’s wrong, how urgent it is and where the job is. True emergencies stop the automation and go to a named person immediately.',
-    owner: 'An urgent alert, and a backup if the first person doesn’t confirm.',
+    id: 'triage', name: 'Smart triage',
+    what: 'It asks what’s wrong, how urgent it is and where the job is. The caller answers in their own words, not by pressing 1 for service.',
+    owner: 'The problem, the address and the urgency, before anyone calls back.',
     mock: ui.triageCard,
   },
   {
-    id: 'book', name: 'Book the job',
+    id: 'emergency', name: 'Emergency escalation',
+    what: 'A gas smell, a carbon monoxide alarm, active flooding, or a vulnerable person without heat or cooling stops the automation. A named human is alerted immediately.',
+    owner: 'An urgent alert, and a backup if the first person doesn’t confirm.',
+    mock: ui.emergencyCard,
+  },
+  {
+    id: 'book', name: 'Routine booking',
     what: 'Routine jobs get your open times. The customer picks one, gets a confirmation, and it goes on your calendar.',
     owner: 'A text for each booking, and a callback queue for anyone still waiting.',
     mock: ui.daySheet,
@@ -55,7 +61,7 @@ export const stages = [
   },
 ];
 
-export const stageRail = () => `<nav class="rail" aria-label="The eight stages of the system">
+export const stageRail = () => `<nav class="rail" aria-label="The nine stages of the system">
         <ol>${stages.map((s) => `<li><a href="#stage-${s.id}">${s.name}</a></li>`).join('')}</ol>
       </nav>`;
 

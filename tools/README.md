@@ -26,7 +26,7 @@ In `site.config.mjs`, `TODO` shows a marked placeholder on the page and `null` h
 
 ## Prices
 
-Plans live in `lib/pricing.mjs`, and what each one covers is listed against the eight stages in `lib/stages.mjs`. Change a number there and the Services page, home page FAQ, structured data and `llms.txt` all follow after `npm run build`.
+Plans live in `lib/pricing.mjs`, and what each one covers is listed against the nine stages in `lib/stages.mjs`. Change a number there and the Services page, home page FAQ, structured data and `llms.txt` all follow after `npm run build`.
 
 ## Add a guide
 

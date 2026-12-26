@@ -2,7 +2,7 @@ import { site, cta } from '../site.config.mjs';
 import { ctaButton } from '../lib/components.mjs';
 
 const notFound = {
-  path: '/404', file: '404.html', noindex: true, noSticky: true, og: 'home',
+  path: '/404', file: '404.html', noindex: true, og: 'home',
   title: 'Page Not Found | CRM Flow Lab',
   description: 'That page isn’t here. Find the free Lead-Leak Audit, the demo and our guides for HVAC and plumbing companies.',
   h1: 'Nobody picked up at this address',
@@ -23,7 +23,7 @@ const notFound = {
 };
 
 const thankYou = {
-  path: '/thank-you', file: 'thank-you.html', noindex: true, noSticky: true, og: 'home',
+  path: '/thank-you', file: 'thank-you.html', noindex: true, og: 'home',
   title: 'Thank You | CRM Flow Lab',
   description: 'Your request reached CRM Flow Lab.',
   h1: 'We’ve got it',

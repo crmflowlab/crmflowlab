@@ -197,6 +197,7 @@ const board = [
 
 export const pipelineBoard = () => `<figure class="pipe-figure">
         <div class="pipe" role="region" aria-label="Sample CRM pipeline" tabindex="0">
+          <div class="pipe-flow" aria-hidden="true"><span>Sample lead</span></div>
           <ol>
             ${board.map(([stage, cards]) => `<li class="pipe-col">
               <p class="pipe-head">${stage} <span><span class="sr-only">, sample count </span>${cards.length}</span></p>
@@ -210,4 +211,14 @@ export const pipelineBoard = () => `<figure class="pipe-figure">
 export const miniPipeline = () => `<div class="ui ui--stages">
         <p class="ui-title">Where today’s leads stand</p>
         <ul>${board.map(([stage, cards]) => `<li><span>${stage}</span><strong>${cards.length}</strong></li>`).join('')}</ul>
+      </div>`;
+
+export const emergencyCard = () => `<div class="ui ui--emergency">
+        <p class="ui-title">${ICON.alert}<span>Automation stopped</span></p>
+        <p class="ui-big">Carbon monoxide alarm</p>
+        <p class="ui-meta">Caller told to get outside and call 911.</p>
+        <dl>
+          <div><dt>Alerted</dt><dd>Mike, on call</dd></div>
+          <div><dt>Backup</dt><dd>Dana, if Mike has not confirmed</dd></div>
+        </dl>
       </div>`;

@@ -4,7 +4,8 @@ import { stages } from './stages.mjs';
 
 export const usd = (n) => `$${n.toLocaleString('en-US')}`;
 
-const EMERGENCIES = 'Sent to your on-call person and backup';
+const TRIAGE = 'What’s wrong, how urgent, where the job is';
+const EMERGENCIES = 'Straight to your on-call person and backup';
 const BOOKING = 'Routine jobs go into your open times';
 
 /**
@@ -18,7 +19,8 @@ export const plans = [
     stages: {
       capture: 'Missed calls to your business line',
       reply: 'A text to every missed caller',
-      triage: EMERGENCIES,
+      triage: TRIAGE,
+      emergency: EMERGENCIES,
       book: BOOKING,
       pipeline: 'Every missed caller, with owner alerts and the callback queue',
     },
@@ -30,7 +32,8 @@ export const plans = [
     stages: {
       capture: 'Calls, texts, website forms and supported direct messages',
       reply: 'AI replies on all of those channels',
-      triage: EMERGENCIES,
+      triage: TRIAGE,
+      emergency: EMERGENCIES,
       book: BOOKING,
       estimates: 'Every open estimate',
       reviews: 'After each completed job',
@@ -44,7 +47,8 @@ export const plans = [
     stages: {
       capture: 'All channels, with a separate number for each location',
       reply: 'AI replies on all of those channels',
-      triage: 'Each location has its own on-call person and backup',
+      triage: TRIAGE,
+      emergency: 'Each location has its own on-call person and backup',
       book: 'Each location has its own schedule',
       estimates: 'Every open estimate',
       reactivation: 'Past customers and old inquiries, with consent',
@@ -55,6 +59,9 @@ export const plans = [
   },
 ];
 
+/** Said the same way beside the plans and in the FAQ. */
+const EXACT = 'We confirm it in writing after the audit, before you commit to anything.';
+
 const stageLine = (plan, { id, name }) => (plan.stages[id]
   ? `<li class="has"><strong>${name}</strong><span>${plan.stages[id]}</span></li>`
   : `<li class="hasnt"><strong>${name}</strong><span>Not included</span></li>`);
@@ -63,7 +70,7 @@ export const pricingSection = () => `<section class="section section--tint" id="
     <div class="wrap">
       <div class="section-head">
         <h2 id="pricing-h">What it costs</h2>
-        <p class="lead">One setup fee, one monthly fee, no long contract. Each plan is listed against the same eight stages, so you can see exactly what you’d be paying for.</p>
+        <p class="lead">One setup fee, one monthly fee, no long contract. Each plan is listed against the same nine stages, so you can see exactly what you’d be paying for.</p>
       </div>
       <div class="plans">
         ${plans.map((p) => `<div class="plan${p.pick ? ' plan--pick' : ''}">
@@ -79,16 +86,17 @@ export const pricingSection = () => `<section class="section section--tint" id="
       </div>
       <dl class="ledger plan-terms">
         <div><dt>Which one to pick</dt><dd>The free audit tells you. If the smallest plan does the job, that’s the one we’ll suggest.</dd></div>
+        <div><dt>Your exact price</dt><dd>${EXACT}</dd></div>
         <div><dt>What we can’t promise</dt><dd>We don’t guarantee more booked jobs. How many callers book depends on your prices, your schedule and what they need. We’ll measure it with you.</dd></div>
         <div><dt>If it won’t connect</dt><dd>If we can’t get missed-call text-back working on your phone line, you get the whole setup fee back.</dd></div>
-        <div><dt>Month to month</dt><dd>Cancel with 30 days’ written notice. Your data and your message wording stay yours.</dd></div>
+        <div><dt>No long contract</dt><dd>It runs month to month. Cancel with 30 days’ written notice. Your data and your message wording stay yours.</dd></div>
         <div><dt>What’s extra</dt><dd>US carrier registration fees, your own phone provider’s charges and texts above the plan limit are passed on at cost. Your quote lists them before you decide.</dd></div>
       </dl>
     </div>
   </section>`;
 
 /** Short price answer for FAQs. `href` points at the plans on the page it is shown on. */
-export const priceAnswer = (href = '/services#pricing') => `<p>Plans start at ${usd(plans[0].month)} a month plus a ${usd(plans[0].setup)} one-time setup for Missed-Call Recovery. Full Follow-Up, which adds texts, website forms, direct messages, estimate follow-up and review requests, is ${usd(plans[1].month)} a month plus ${usd(plans[1].setup)} setup. There’s no long contract. <a href="${href}">See what each plan includes</a>.</p>`;
+export const priceAnswer = (href = '/services#pricing') => `<p>Plans start at ${usd(plans[0].month)} a month plus a ${usd(plans[0].setup)} one-time setup for Missed-Call Recovery. Full Follow-Up, which adds texts, website forms, direct messages, estimate follow-up and review requests, is ${usd(plans[1].month)} a month plus ${usd(plans[1].setup)} setup. There’s no long contract, and we confirm your exact price in writing after the audit, before you commit to anything. We don’t guarantee more booked jobs. <a href="${href}">See what each plan includes</a>.</p>`;
 
 export const offerCatalog = () => ({
   '@type': 'OfferCatalog',
