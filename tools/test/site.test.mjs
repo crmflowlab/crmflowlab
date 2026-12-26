@@ -214,7 +214,7 @@ test('sitemap, robots and llms.txt list the right pages', () => {
     assert.ok(urls.includes(page), u);
     if (hash) assert.ok(html.get(page.replace(site.url, '')).includes(`id="${hash}"`), u);
   }
-  for (const key of ['demo', 'system', 'services']) assert.ok(map.includes(`<video:content_loc>${site.url}/${videos[key].file}</video:content_loc>`), key);
+  for (const key of ['demo', 'system', 'services']) assert.ok(map.includes(`<video:content_loc>${site.url}${loadVideo(root, key).src}</video:content_loc>`), key);
 });
 
 test('no secrets or generator leftovers in public files', () => {
