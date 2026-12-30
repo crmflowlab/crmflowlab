@@ -76,16 +76,23 @@ const iso = (s) => `PT${s >= 60 ? `${Math.floor(s / 60)}M` : ''}${s % 60}S`;
 export function videoSection(key, clip) {
   const video = videos[key];
   if (!clip) throw new Error(`${video.file} is missing`);
-  return `<div class="demo-block${clip.tall ? ' demo-block--tall' : ''}">
+  const bar = video.loop ? `
+      <div class="video-bar" role="group" aria-label="Video controls">
+        <button type="button" class="vb-play">Play</button>
+        <input type="range" class="vb-seek" min="0" max="${whole(clip)}" step="0.1" value="0" aria-label="Position in the video" />
+        <button type="button" class="vb-sound">Turn on sound</button>
+        <button type="button" class="vb-full" aria-label="Full screen"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button>
+      </div>` : '';
+  return `<div class="demo-block${clip.tall ? ' demo-block--tall' : ''}${video.loop ? ' demo-block--full' : ''}">
     <figure class="demo">
       <p class="video-label"><strong>${video.label}</strong> <time datetime="${iso(whole(clip))}"><span class="sr-only">Length </span>${clock(whole(clip))}</time></p>
       <div class="player-wrap">
-      <video class="player" data-video="${key}" controls playsinline preload="metadata" poster="${clip.poster}" width="${clip.width}" height="${clip.height}" aria-label="${esc(video.title)}">
+      <video class="player" data-video="${key}" controls${video.loop ? ' muted loop' : ''} playsinline preload="metadata" poster="${clip.poster}" width="${clip.width}" height="${clip.height}" aria-label="${esc(video.title)}">
         <source src="${clip.src}" type="video/mp4" />${video.captions ? `
         <track kind="captions" src="/${video.captions}" srclang="en" label="English" />` : ''}
         <p>Your browser cannot play this video. <a href="${clip.src}">Download it</a>.</p>
       </video>
-      </div>
+      </div>${bar}
       <figcaption>${video.note}</figcaption>
     </figure>
     </div>`;

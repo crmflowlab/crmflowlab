@@ -37,7 +37,9 @@ The Resources page, sitemap, `llms.txt`, contents list, article markup and "Keep
 
 ## Videos
 
-The site shows one video: `demo`, on the How it works page, labelled as step 5 of 10. It is drawn from the same mockups the pages use:
+The home page shows `whole` (`videos/crm-flow-lab-whole-business-automation.mp4`), supplied by the owner and used exactly as delivered. Its captions are in the picture near the bottom, so its controls sit in a bar below it (`.video-bar`). Its cover is a frame from the film until the owner’s own cover replaces `images/video/whole-business-automation-cover.jpg`.
+
+The How it works page shows `demo`, labelled as step 5 of 10. It is drawn from the same mockups the pages use:
 
 - `video/scripts.json`: the spoken lines and the pause after each one
 - `video/voice.py`: narration (Kokoro, offline, free) and exact line times

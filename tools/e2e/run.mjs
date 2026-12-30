@@ -196,7 +196,7 @@ try {
   await done(page);
 
   // Videos: every player on every page
-  for (const [path, count] of [['/how-it-works', 1], ['/services', 0], ['/', 0]]) {
+  for (const [path, count] of [['/how-it-works', 1], ['/services', 0]]) {
     page = await open(BASE + path);
     check(`${path} has exactly ${count} video`, (await page.locator('video').count()) === count);
     for (let n = 0; n < count; n += 1) {
@@ -215,6 +215,44 @@ try {
     }
     await done(page);
   }
+
+  // The home page film: loops muted, plays only on screen, and its controls never touch the captions
+  for (const [w, h] of [[1366, 768], [1366, 900], [430, 932], [390, 844], [320, 640]]) {
+    page = await open(`${BASE}/`, { viewport: { width: w, height: h }, hasTouch: w < 1000, isMobile: w < 1000 });
+    const before = await page.evaluate(() => { const v = document.querySelector('video'); return v.paused && Boolean(v.poster) && v.preload === 'metadata'; });
+    await page.locator('video').scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => document.querySelector('video').currentTime > 0.4, null, { timeout: 8000 });
+    const f = await page.evaluate(() => {
+      const v = document.querySelector('video'); const r = v.getBoundingClientRect(); const b = document.querySelector('.video-bar').getBoundingClientRect();
+      const inside = [...document.querySelectorAll('.video-bar > *')].every((e) => { const x = e.getBoundingClientRect(); return x.left >= b.left && x.right <= b.right + 0.5 && x.height >= 44; });
+      return { muted: v.muted, loop: v.loop, native: v.controls, ratio: Math.abs(r.width / r.height - 16 / 9) < 0.02, below: b.top >= r.bottom - 0.5, inside, side: document.documentElement.scrollWidth > innerWidth, fits: r.right <= innerWidth };
+    });
+    check(`${w}x${h} home film plays muted with its controls below the picture`, before && f.muted && f.loop && !f.native && f.ratio && f.below && f.inside && !f.side && f.fits, JSON.stringify({ before, ...f }));
+    await page.locator('.vb-sound').click(); await page.waitForTimeout(500);
+    const s = await page.evaluate(() => { const v = document.querySelector('video'); return { muted: v.muted, t: v.currentTime, playing: !v.paused, label: document.querySelector('.vb-sound').textContent }; });
+    check(`${w}x${h} sound button starts the voice from the beginning`, !s.muted && s.playing && s.t < 1.5 && s.label === 'Mute', JSON.stringify(s));
+    await done(page);
+  }
+  page = await open(`${BASE}/`);
+  await page.locator('video').scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => document.querySelector('video').currentTime > 0.4);
+  await page.evaluate(() => { document.querySelector('video').playbackRate = 16; });
+  await page.waitForFunction(() => document.querySelector('video').currentTime > 50, null, { timeout: 20000 });
+  await page.waitForFunction(() => { const v = document.querySelector('video'); return v.currentTime < 40 && !v.paused; }, null, { timeout: 20000 });
+  check('home film loops', true);
+  await page.evaluate(() => { document.querySelector('video').playbackRate = 1; scrollTo(0, 0); }); await page.waitForTimeout(500);
+  check('home film pauses off screen', await page.evaluate(() => document.querySelector('video').paused));
+  await page.locator('video').scrollIntoViewIfNeeded(); await page.waitForTimeout(700);
+  check('home film carries on when back on screen', await page.evaluate(() => !document.querySelector('video').paused));
+  await page.locator('.vb-play').click(); await page.waitForTimeout(200);
+  await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(400);
+  await page.locator('video').scrollIntoViewIfNeeded(); await page.waitForTimeout(700);
+  check('home film stays paused when the visitor paused it', await page.evaluate(() => document.querySelector('video').paused && document.querySelector('.vb-play').textContent === 'Play'));
+  await done(page);
+  page = await open(`${BASE}/`, { reducedMotion: 'reduce' });
+  await page.locator('video').scrollIntoViewIfNeeded(); await page.waitForTimeout(900);
+  check('home film waits for a tap with reduced motion', await page.evaluate(() => document.querySelector('video').paused));
+  await done(page);
 
   // Autoplay: muted, by itself, on every kind of screen, with a button for sound
   const screens = { laptop: [1366, 768], 'small laptop': [1366, 650], desktop: [1920, 1080], tablet: [820, 1180], phone: [390, 844], 'phone with browser bars': [390, 664] };
