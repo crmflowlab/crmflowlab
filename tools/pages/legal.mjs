@@ -12,7 +12,7 @@ const shell = (page, inner) => ({
     <div class="wrap">
       ${crumbs([[page.path, page.h1]])}
       <h1>${page.h1}</h1>
-      <p class="byline">Effective and last updated <time datetime="${site.updated}">${longDate(site.updated)}</time></p>
+      <p class="byline">Effective and last updated <time datetime="${page.updated}">${longDate(page.updated)}</time></p>
     </div>
   </section>
   <section class="section section--flush"><div class="wrap"><div class="prose">${inner}
@@ -21,6 +21,7 @@ const shell = (page, inner) => ({
 
 const privacy = shell({
   path: '/privacy-policy', file: 'privacy-policy.html', og: 'home',
+  updated: '2026-12-27',
   title: 'Privacy Policy | CRM Flow Lab',
   description: 'What CRM Flow Lab collects through this website, why, who helps us process it, and how to have your information corrected or deleted.',
   h1: 'Privacy policy',
@@ -71,8 +72,9 @@ const privacy = shell({
 
 const terms = shell({
   path: '/terms', file: 'terms.html', og: 'home',
+  updated: '2026-12-30',
   title: 'Terms and Conditions | CRM Flow Lab',
-  description: 'The terms for using the CRM Flow Lab website, the free Lead-Leak Audit and our missed-call recovery and follow-up services.',
+  description: 'The terms for using the CRM Flow Lab website, the free Lead-Leak Audit and our automation services for HVAC and plumbing companies.',
   h1: 'Terms and conditions',
 }, `
     <p>These terms apply to www.crmflowlab.com, the free Lead-Leak Audit and services provided by CRM Flow Lab (“we”, “us”). By using them, you agree to these terms.</p>
@@ -82,9 +84,9 @@ const terms = shell({
     <p>Our services are not an emergency service. They don’t contact 911, a fire department or a gas utility. They help identify possible emergencies and alert people you have named. You are responsible for keeping an on-call person and a backup available, for keeping their contact details current, and for how your company responds.</p>
     <p>Messages and calls depend on phone networks and other providers and can be delayed or fail. Don’t rely on our services as your only way of receiving emergency calls.</p>
     <h2>The free Lead-Leak Audit</h2>
-    <p>The audit is free and carries no obligation. It’s based on the information you share and checks we agree on together. It’s an opinion on your call handling, not a guarantee of results.</p>
+    <p>The audit is a free 30-minute video call and carries no obligation to buy. It’s based on the information you share and checks we agree on together. It’s an opinion on how you handle inquiries, estimates and bookings, not a guarantee of results.</p>
     <h2>Services</h2>
-    <p>We set up and maintain missed-call recovery, lead follow-up, estimate follow-up, messages to past customers, review requests and the CRM pipeline that goes with them. The scope, price and timeline are set out in a written proposal or agreement. If that agreement conflicts with these terms, the agreement wins.</p>
+    <p>We set up and maintain automation for HVAC and plumbing companies: replies to inquiries, urgency checks, booking and appointment reminders, missed-call recovery, estimate follow-up, job updates, review requests, messages to past customers and the CRM pipeline that goes with them. The scope, price and timeline are set out in a written proposal or agreement. If that agreement conflicts with these terms, the agreement wins.</p>
     <h2>Automated and AI replies</h2>
     <p>Some messages our systems send are automated, and some are written by AI. They can be wrong or miss something. We agree the rules and wording with you, and your team can see each conversation and step in.</p>
     <h2>Your responsibilities</h2>

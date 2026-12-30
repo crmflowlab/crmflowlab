@@ -2,6 +2,7 @@ import { crumbs, faq, finalCta, emergencies, ctaButton } from '../lib/components
 import * as ui from '../lib/mockups.mjs';
 import { videoSection, videoSchema } from '../lib/video.mjs';
 import { faqPage } from '../lib/schema.mjs';
+import { stages } from '../lib/stages.mjs';
 
 const trail = [['/how-it-works', 'How it works']];
 
@@ -20,31 +21,47 @@ const questions = [
 
 export default ({ clips }) => ({
   path: '/how-it-works', file: 'how-it-works.html', og: 'how-it-works',
-  title: 'How It Works: Missed Call to Booked Job | CRM Flow Lab',
-  description: 'A short demo and a full example: the text back, the emergency check, the booking, the estimate follow-up, the review request and the pipeline you see.',
-  h1: 'How a missed call turns into a booked job',
+  title: 'How HVAC & Plumbing Automation Works | CRM Flow Lab',
+  description: 'How one system runs an HVAC or plumbing business from first inquiry to repeat work: ten steps, a demo, a sample conversation and the emergency rules.',
+  h1: 'How the whole system works, step by step',
   trail,
   schema: [videoSchema('demo', clips.demo, '/how-it-works'), faqPage(questions, '/how-it-works')],
   videos: ['demo'],
   body: `<section class="page-head">
     <div class="wrap">
       ${crumbs(trail)}
-      <h1>How a missed call turns into a booked job</h1>
-      <p class="lead">When a call to your business isn’t answered, the caller gets a text within seconds. The system asks whether it’s an emergency, sends emergencies to a named person, and books routine jobs into your open times. You see every step.</p>
+      <h1>How the whole system works, step by step</h1>
+      <p class="lead">One customer, ten steps. The system picks up the first inquiry, gets the job booked, keeps the customer informed, follows up afterward and brings them back next season. You see every step, and a person takes over whenever one is needed.</p>
     </div>
   </section>
 
-  <section class="section section--flush" id="demo" aria-labelledby="demo-h">
+  <section class="section section--flush" id="journey" aria-labelledby="journey-h">
+    <div class="wrap split">
+      <div>
+        <h2 id="journey-h">From first inquiry to repeat work</h2>
+        <p>The steps are connected. What happens in one step sets off the next, so nobody has to remember what comes next.</p>
+        <p>Which steps you get depends on <a href="/services#pricing">the plan you choose</a>.</p>
+      </div>
+      <ol class="steps">
+        ${stages.map((s) => `<li><h3>${s.name}</h3><p>${s.what}</p></li>`).join('\n        ')}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--tint" id="demo" aria-labelledby="demo-h">
     <div class="wrap">
-      <h2 id="demo-h" class="sr-only">Follow one call from ring to booked job</h2>
+      <div class="section-head">
+        <h2 id="demo-h">One step up close: missed-call recovery</h2>
+        <p class="lead">Step 5 is easy to show, so here it is in detail. Texts, website forms and messages go through the same urgency check and booking.</p>
+      </div>
       ${videoSection('demo', clips.demo)}
-      <p class="section-link">This one follows a single caller. <a href="/#demo">Watch the full system, end to end</a></p>
+      <p class="section-link">This one follows a single caller. <a href="/#demo">Watch the video about the system</a></p>
     </div>
   </section>
 
   <section class="section section--tint" id="flow" aria-labelledby="flow-h">
     <div class="wrap split">
-      <h2 id="flow-h">The recovery flow, step by step</h2>
+      <h2 id="flow-h">What happens after a missed call</h2>
       <ol class="steps">
         <li><h3>A call goes unanswered</h3><p>It rings out, hits voicemail, or comes in while every line is busy. The system records the number and the time.</p></li>
         <li><h3>A text goes out within seconds</h3><p>It names your company, apologizes for the missed call and asks whether this is an emergency. The caller doesn’t have to explain themselves to a voicemail box.</p></li>
@@ -112,8 +129,8 @@ export default ({ clips }) => ({
   <section class="section" id="full-system" aria-labelledby="full-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="full-h">After the booking: the full system</h2>
-        <p class="lead">A booked job isn’t the end of it. Estimates need chasing, finished jobs need a review request, and every lead needs a place where you can see it. This is that place.</p>
+        <h2 id="full-h">Everything in one pipeline</h2>
+        <p class="lead">A booked job isn’t the end of it. Customers need a reminder and an update, estimates need chasing, finished jobs need a review request, and past customers need a reason to come back. This is where you see all of it.</p>
       </div>
       ${ui.pipelineBoard()}
       <p class="section-link"><a href="/services">Read about each service</a></p>
@@ -138,5 +155,5 @@ export default ({ clips }) => ({
   </section>
 
   ${faq(questions, { heading: 'Common questions about the setup' })}
-  ${finalCta({ heading: 'See how your own calls hold up', where: 'how-final' })}`,
+  ${finalCta({ heading: 'See where your own business leaks', where: 'how-final' })}`,
 });

@@ -18,12 +18,12 @@ ${extra}</style><body>${body}</body></html>`;
 const brand = `<div class="brand">${mark}<span>${site.name}</span></div>`;
 
 const card = (title) => doc(1200, 630, `
-.card{display:grid;grid-template-columns:1fr 330px;gap:56px;height:630px;padding:64px 64px 0}
+.card{display:grid;grid-template-columns:1fr 410px;gap:48px;height:630px;padding:64px 64px 0}
 .copy{display:flex;flex-direction:column;justify-content:space-between;padding-bottom:60px}
 .copy h1{font-size:${title.length > 62 ? 52 : 62}px;line-height:1.05;text-wrap:balance}
 .copy p{font-size:25px;line-height:1.35;color:#b9c7d8;text-wrap:balance}
-.phone{width:330px;zoom:1.02}`,
-`<div class="card"><div class="copy">${brand}<h1>${esc(title)}</h1><p>The follow-up system for HVAC and plumbing companies</p></div>${ui.phone(ui.heroThread, { label: 'Example' })}</div>`);
+.flow{width:410px}`,
+`<div class="card"><div class="copy">${brand}<h1>${esc(title)}</h1><p>Business automation for HVAC and plumbing companies</p></div>${ui.customerJourney()}</div>`);
 
 const coverWide = doc(1280, 720, `
 .cover{display:grid;grid-template-columns:1fr 372px;gap:64px;align-items:center;height:720px;padding:0 110px 0 72px}
@@ -67,6 +67,14 @@ li+li{border-top:1px solid #cfd8e2}
 li::before{content:counter(c);flex:none;display:grid;place-items:center;width:42px;height:42px;border:3px solid #0a1b30;font-size:22px}`,
 `<div class="cover"><div>${brand}<h1>Four places jobs slip away</h1></div><ol><li>The missed call</li><li>The slow reply</li><li>The forgotten estimate</li><li>The review nobody asked for</li></ol></div>`);
 await shoot(1280, 720, coverServices, 'images/video/crm-flow-lab-services-poster.jpg');
+const coverSystem = doc(1280, 720, `
+.cover{display:grid;grid-template-columns:1fr 540px;gap:56px;align-items:center;height:720px;padding:0 64px}
+h1{font-size:68px;line-height:1.04;margin-top:36px}
+ol{list-style:none;background:#fff;color:#0a1b30;border-radius:6px;overflow:hidden}
+li{padding:21px 28px;font-size:27px;font-weight:700;line-height:1.2;border-left:8px solid #ff6a13}
+li+li{border-top:1px solid #cfd8e2}`,
+`<div class="cover"><div>${brand}<h1>From first inquiry to repeat work</h1></div><ol><li>Every inquiry captured</li><li>Replied to in seconds</li><li>Booked, or sent to a person</li><li>Estimates and reviews followed up</li><li>Past customers brought back</li><li>One clear pipeline</li></ol></div>`);
+await shoot(1280, 720, coverSystem, 'images/video/full-system-cover.jpg');
 await shoot(720, 1280, coverTall, 'images/video/missed-call-recovery-demo-poster-vertical.jpg');
 
 const icon = (size, file, pad = 0) => shoot(size, size, `<!DOCTYPE html><style>html,body{margin:0;background:#ff6a13}svg{display:block;width:${size - pad * 2}px;height:${size - pad * 2}px;margin:${pad}px}</style>${mark}`, file, 'png');
@@ -82,4 +90,4 @@ const head = Buffer.alloc(22);
 head.writeUInt16LE(1, 2); head.writeUInt16LE(1, 4); head[6] = 32; head[7] = 32;
 head.writeUInt16LE(1, 10); head.writeUInt16LE(32, 12); head.writeUInt32LE(png.length, 14); head.writeUInt32LE(22, 18);
 writeFileSync(join(root, 'favicon.ico'), Buffer.concat([head, png]));
-console.log(`Rendered ${seen.size} share cards, 3 video covers and 5 icons.`);
+console.log(`Rendered ${seen.size} share cards, 4 video covers and 5 icons.`);

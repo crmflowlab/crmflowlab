@@ -109,21 +109,21 @@ try {
 
   // First paint: with the script blocked entirely, the hero phone already has its first messages
   page = await open(`${BASE}/`, { javaScriptEnabled: false });
-  const first = await page.locator('#hero-phone .msg').evaluateAll((all) => all.map((e) => e.textContent.trim().length > 0));
-  check('hero conversation is in the HTML', first.length === 6 && first.every(Boolean));
+  const first = await page.locator('#hero-flow .flow-list li').evaluateAll((all) => all.map((e) => e.textContent.trim().length > 0));
+  check('hero example is in the HTML', first.length === 8 && first.every(Boolean));
   await done(page);
   const slow = await browser.newContext({ viewport: { width: 1366, height: 900 } });
   await slow.route(/googletagmanager|google-analytics/, (r) => r.abort());
   await slow.route(/site\.js/, async (r) => { await new Promise((ok) => { setTimeout(ok, 2500); }); await r.continue(); });
   page = await slow.newPage();
   await page.goto(`${BASE}/`, { waitUntil: 'commit' });
-  await page.waitForSelector('#hero-phone .msg');
+  await page.waitForSelector('#hero-flow .flow-list li');
   const seen = [];
   for (let i = 0; i < 40; i += 1) {
-    seen.push(await page.evaluate(() => [...document.querySelectorAll('#hero-phone .msg')].slice(0, 4).every((e) => getComputedStyle(e).opacity === '1')));
+    seen.push(await page.evaluate(() => [...document.querySelectorAll('#hero-flow .flow-list li')].slice(0, 3).every((e) => getComputedStyle(e).opacity === '1')));
     await page.waitForTimeout(80);
   }
-  check('hero phone is never blank while the page and a slow script load', seen.every(Boolean), seen.join());
+  check('hero example is never blank while the page and a slow script load', seen.every(Boolean), seen.join());
   await slow.close();
 
   // Pipeline: the sample lead moves once and stops, and stays out of the way with reduced motion
@@ -144,13 +144,13 @@ try {
   check('first Tab reaches the skip link', (await page.evaluate(() => document.activeElement?.className)) === 'skip');
   check('example conversation can be replayed', await page.locator('#replay').isVisible());
   await page.waitForTimeout(9000);
-  check('example conversation ends fully visible', await page.evaluate(() => [...document.querySelectorAll('#hero-phone .msg, .hero-ticket')].every((e) => getComputedStyle(e).opacity === '1')));
+  check('example conversation ends fully visible', await page.evaluate(() => [...document.querySelectorAll('#hero-flow .flow-list li')].every((e) => getComputedStyle(e).opacity === '1')));
   await page.locator('a[href="#demo"]').click();
   await page.waitForTimeout(900);
   check('Watch the Demo lands on the demo', await page.evaluate(() => { const y = document.getElementById('demo').getBoundingClientRect().top; return y >= 0 && y < 200; }));
   await done(page);
   page = await open(`${BASE}/`, { reducedMotion: 'reduce' });
-  check('reduced motion shows the whole conversation at once', (await page.evaluate(() => document.getElementById('hero-phone').getAnimations({ subtree: true }).length)) === 0 && !(await page.locator('#replay').isVisible()));
+  check('reduced motion shows the whole conversation at once', (await page.evaluate(() => document.getElementById('hero-flow').getAnimations({ subtree: true }).length)) === 0 && !(await page.locator('#replay').isVisible()));
   await done(page);
 
   // Forms
@@ -223,6 +223,7 @@ try {
       const touch = width < 1000;
       page = await open(BASE + path, { viewport: { width, height }, hasTouch: touch, isMobile: touch });
       if (path === '/') await page.locator('a[href="#demo"]').click();
+      if (path === '/how-it-works') await page.locator('video').scrollIntoViewIfNeeded();
       await page.waitForTimeout(2600);
       const v = await page.evaluate(() => { const e = document.querySelector('video'); return { t: e.currentTime, playing: !e.paused, muted: e.muted, button: Boolean(document.querySelector('.sound-btn')?.offsetParent) }; });
       check(`${name} ${path} video starts by itself, muted, with a sound button`, v.playing && v.t > 0.3 && v.muted && v.button, JSON.stringify(v));
@@ -281,15 +282,15 @@ try {
 
   // Phones: the whole short conversation is on the first screen, plans and FAQ start short
   page = await open(`${BASE}/`, { viewport: { width: 390, height: 844 } });
-  const firstScreen = await page.evaluate(() => ({ phone: document.getElementById('hero-phone').getBoundingClientRect().top, ticket: document.querySelector('.hero-ticket').getBoundingClientRect().bottom, seen: getComputedStyle(document.querySelector('.hero-ticket')).opacity, button: document.querySelector('.hero .btn--primary').getBoundingClientRect().bottom }));
-  check('phone: the hero conversation and booked job fit the first screen, under the button', firstScreen.ticket <= 844 && firstScreen.phone >= firstScreen.button && firstScreen.seen === '1', JSON.stringify(firstScreen));
+  const firstScreen = await page.evaluate(() => ({ top: document.getElementById('hero-flow').getBoundingClientRect().top, bottom: document.getElementById('hero-flow').getBoundingClientRect().bottom, button: document.querySelector('.hero .btn--primary').getBoundingClientRect().bottom }));
+  check('phone: the whole hero example fits the first screen, under the button', firstScreen.bottom <= 844 && firstScreen.top >= firstScreen.button, JSON.stringify(firstScreen));
   check('phone: prices, setup fees and terms show without a tap', await page.evaluate(() => [...document.querySelectorAll('.plan-price, .plan-setup, .plan-extras, .plan-terms dd')].every((e) => e.offsetParent)));
-  check('phone: stage details start closed', !(await page.locator('.plan-stages span').first().isVisible()));
+  check('phone: stage details start closed', !(await page.locator('.plan-stages li:not(.has--limit, .ask) span').first().isVisible()));
   await page.locator('.plan-more').first().click();
-  check('phone: one tap opens a plan', (await page.locator('.plan-stages span').first().isVisible()) && (await page.locator('.plan-more').first().getAttribute('aria-expanded')) === 'true');
+  check('phone: one tap opens a plan', (await page.locator('.plan-stages li:not(.has--limit, .ask) span').first().isVisible()) && (await page.locator('.plan-more').first().getAttribute('aria-expanded')) === 'true');
   check('phone: six questions show, with the price one among them', (await page.locator('#faq details:visible').count()) === 6 && (await page.locator('#faq summary:visible', { hasText: 'How much does it cost?' }).count()) === 1);
   await page.locator('.faq-more').click();
-  check('phone: one tap shows every question', (await page.locator('#faq details:visible').count()) === 14 && !(await page.locator('.faq-more').isVisible()));
+  check('phone: one tap shows every question', (await page.locator('#faq details:visible').count()) === 18 && !(await page.locator('.faq-more').isVisible()));
   await done(page);
   page = await open(`${BASE}/free-lead-leak-audit`);
   const ax = await (await page.context().newCDPSession(page)).send('Accessibility.getFullAXTree');

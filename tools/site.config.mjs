@@ -9,9 +9,9 @@ export const TODO = '__TODO__';
 export const site = {
   url: 'https://www.crmflowlab.com',
   name: 'CRM Flow Lab',
-  tagline: 'The follow-up system for HVAC and plumbing companies, from the first call to the review.',
+  tagline: 'Business automation for HVAC and plumbing companies, from the first inquiry to the repeat job.',
   description:
-    'CRM Flow Lab builds complete follow-up systems for HVAC and plumbing companies in the United States: missed-call recovery, AI replies to texts, website inquiries and messages, booking, estimate follow-up, review requests and one CRM pipeline.',
+    'CRM Flow Lab automates the whole business of HVAC and plumbing companies in the United States: capturing inquiries, instant replies, urgency checks, booking and reminders, missed-call recovery, estimate follow-up, job updates, review requests, seasonal reminders and one CRM pipeline.',
   areaServed: 'United States',
 
   founder: { name: 'Usman Ali', role: 'Founder', photo: '/images/usman-ali.webp' },
@@ -43,7 +43,7 @@ export const site = {
   analyticsId: 'G-HMBVV8P91J',
   themeColor: '#0A1B30',
   published: '2026-12-27',
-  updated: '2026-12-27',
+  updated: '2026-12-30',
 };
 
 /**
@@ -57,10 +57,10 @@ export const videos = {
     captions: 'captions/crm-flow-lab-demo.en.vtt',
     posterWide: 'images/video/missed-call-recovery-demo-poster.jpg',
     posterTall: 'images/video/missed-call-recovery-demo-poster-vertical.jpg',
-    label: 'One missed call, step by step',
-    title: 'Missed call to booked job: CRM Flow Lab demo',
+    label: 'Step 5 up close: one missed call',
+    title: 'Missed-call recovery, one step of the CRM Flow Lab system',
     description:
-      'A demonstration of missed-call recovery for HVAC and plumbing companies: a homeowner calls, nobody answers, and a text goes out within seconds to sort emergency from routine and book the job. Sample scenario, not a client result.',
+      'A demonstration of missed-call recovery, one of ten steps in the CRM Flow Lab system for HVAC and plumbing companies: a homeowner calls, nobody answers, and a text goes out within seconds to sort emergency from routine and book the job. Sample scenario, not a client result.',
     note: 'Demonstration with a sample company and a sample caller. It is not a client result.',
     uploadDate: '2026-12-27',
   },
@@ -69,10 +69,10 @@ export const videos = {
     captions: null, // his file already shows captions in the picture, so a second track would put two lines on screen
     posterWide: 'images/video/full-system-cover.jpg',
     posterTall: 'images/video/full-system-cover.jpg',
-    label: 'The full system, end to end',
-    title: 'The full CRM Flow Lab system: from first call to review request',
+    label: 'The system in about a minute',
+    title: 'The CRM Flow Lab system in about a minute',
     description:
-      'The complete follow-up system for HVAC and plumbing companies: capture every call, text, website inquiry and message, reply within seconds, send emergencies to a person, book routine jobs, follow up on estimates, bring back past customers with consent, ask for reviews and track every lead in one pipeline. Sample data, not client results.',
+      'The main steps of the CRM Flow Lab automation system for HVAC and plumbing companies: capture every call, text, website inquiry and message, reply within seconds, send emergencies to a person, book routine jobs, follow up on estimates, bring back past customers with consent, ask for reviews and track everyone in one pipeline. Sample data, not client results.',
     note: 'Demonstration with sample companies, callers and data. Not client results.',
     uploadDate: '2026-12-27',
   },
@@ -81,10 +81,10 @@ export const videos = {
     captions: 'captions/crm-flow-lab-services.en.vtt',
     posterWide: 'images/video/crm-flow-lab-services-poster.jpg',
     posterTall: 'images/video/crm-flow-lab-services-poster.jpg',
-    label: 'The short version: four services',
+    label: 'Four of the steps, in short',
     title: 'Four places jobs slip away, and how CRM Flow Lab closes each one',
     description:
-      'A short overview of four services for HVAC and plumbing companies: missed-call recovery, AI lead follow-up, estimate follow-up and review requests. Sample messages, not client results.',
+      'A short overview of four steps in the CRM Flow Lab system for HVAC and plumbing companies: missed-call recovery, instant replies, estimate follow-up and review requests. Sample messages, not client results.',
     note: 'Sample messages, names and numbers. Not client results.',
     uploadDate: '2026-12-27',
   },

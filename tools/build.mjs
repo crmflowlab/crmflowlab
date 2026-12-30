@@ -54,40 +54,45 @@ function llms() {
   const socials = Object.entries(site.social).filter(([, v]) => v && v !== TODO).map(([k, v]) => `- ${k[0].toUpperCase()}${k.slice(1)}: ${v}`);
   return `# ${site.name}
 
-> ${site.description} It is founder-led by ${site.founder.name}. The central idea: the business that answers first wins.
+> ${site.description} It is founder-led by ${site.founder.name}.
 
-## The full system, in order
+## The system, in ten steps
 ${stages.map((st, i) => `${i + 1}. ${st.name}: ${st.what}`).join('\n')}
 
-True emergencies are gas smells, carbon monoxide alarms, active flooding, and no heat or cooling with a vulnerable person at home. Direct messages are included where the platform supports it. Past customers are contacted only with their consent.
+True emergencies are gas smells, carbon monoxide alarms, active flooding, and no heat or cooling with a vulnerable person at home. Direct messages are included where the platform supports it. Past customers are contacted only with their consent. Missed-call recovery is one step, not the whole service. Which steps a company gets depends on its plan.
 
 ## Services
+- [Inquiry Capture & Instant Replies](${u}/services#inquiries): calls, texts, website inquiries and direct messages
+- [Urgency Check, Booking & Reminders](${u}/services#booking)
 - [Missed-Call Recovery](${u}/services#missed-call-recovery)
-- [AI Lead Follow-Up](${u}/services#lead-follow-up): calls, texts, website inquiries and direct messages
 - [Estimate Follow-Up](${u}/services#estimate-follow-up)
+- [Job Updates for the Customer](${u}/services#job-updates)
 - [Review Requests](${u}/services#review-requests)
+- [Past Customers & Seasonal Reminders](${u}/services#past-customers)
 - [CRM Pipeline & Owner Alerts](${u}/services#crm-pipeline)
 
 ## What it does not do
 - It does not handle emergencies with AI. Gas smells, carbon monoxide alarms, active flooding, and no heat or cooling with a vulnerable person at home are escalated immediately to a named human. The service does not contact 911.
 - It does not answer live phone calls or run a call center
-- It does not run ads
+- It does not run ads, generate leads or sell leads
+- It does not serve businesses outside HVAC and plumbing
 - It does not guarantee leads, bookings or sales
 
 ## Who it serves
 - Owners and managers of HVAC and plumbing companies in the ${site.areaServed}, especially those with crews in the field and no 24/7 dispatcher
 
 ## Main offer
-- [Free Lead-Leak Audit](${u}${cta.href}): a free check of missed calls, response time, after-hours coverage, follow-up gaps and booking process, with a short written summary
+- [Free Lead-Leak Audit](${u}${cta.href}): a free 30-minute video call that checks missed calls, response time, after-hours coverage, follow-up gaps and booking process, with a short written summary
 
 ## Pricing
-${plans.map((p) => `- ${p.name}: ${p.from ? 'from ' : ''}${usd(p.month)} a month plus ${p.from ? 'from ' : ''}${usd(p.setup)} one-time setup. ${p.who} Includes: ${stages.filter((st) => p.stages[st.id]).map((st) => st.name).join(', ')}. ${p.extras.join('. ')}.`).join('\n')}
+${plans.map((p) => `- ${p.name}: ${p.from ? 'from ' : ''}${usd(p.month)} a month plus ${p.from ? 'from ' : ''}${usd(p.setup)} one-time setup. ${p.who} Included: ${stages.filter((st) => p.stages[st.id]).map((st) => st.name).join(', ')}. Not included: ${stages.filter((st) => !p.stages[st.id] && st.id !== 'updates').map((st) => st.name).join(', ') || 'nothing listed'}. ${p.extras.join('. ')}.`).join('\n')}
+- Appointment reminders and job updates: which plans include them is confirmed in the written quote.
 - Month to month with 30 days' notice. Carrier registration, phone provider charges and extra texts are passed on at cost.
 
 ## Key pages
-- [Home](${u}/): the full system in nine stages, the full-system video, plan prices and common questions
-- [How it works and demo](${u}/how-it-works): the short missed-call demo, an example conversation, owner alerts and escalation rules
-- [Services](${u}/services): the five services in detail
+- [Home](${u}/): the system in ten steps, a video about it, plan prices and common questions
+- [How it works and demo](${u}/how-it-works): the ten steps, a missed-call demo, an example conversation, owner alerts and escalation rules
+- [Services](${u}/services): the eight services in detail
 - [Pricing](${u}/services#pricing): what each plan includes
 - [About](${u}/about): who runs the company and how it works
 - [Contact](${u}/contact): message form, booking calendar, email and phone

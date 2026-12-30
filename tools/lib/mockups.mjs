@@ -29,6 +29,26 @@ export const heroThread = [
   ['us', '2:16 PM', "You're booked: tomorrow, 8 to 10 AM."],
 ];
 
+/** One sample customer from first inquiry to repeat work: the hero picture and the share cards. */
+const journey = [
+  ['Mon 2:14 PM', 'Website inquiry', '“AC is running but not cooling.”'],
+  ['Mon 2:14 PM', 'Replied in seconds', '“Is this an emergency, or can we book you in?”'],
+  ['Mon 2:16 PM', 'Job booked', 'Tomorrow, 8 to 10 AM. Confirmed by text.', 'key'],
+  ['Mon 5:00 PM', 'Reminder sent', '“See you tomorrow, 8 to 10 AM.”'],
+  ['Tue 7:45 AM', 'Technician on the way', 'The customer gets a text. Nobody has to call.'],
+  ['Tue 9:40 AM', 'Job complete, review asked', 'The same request goes to every customer.'],
+  ['Fri 10:00 AM', 'Estimate followed up', '“Any questions about the new AC estimate?”'],
+  ['Next spring', 'Seasonal reminder', 'Sent because this customer agreed to it.'],
+];
+
+export const customerJourney = ({ id = '' } = {}) => `<div class="flow"${id ? ` id="${id}"` : ''} role="group" aria-label="Example of one customer going through the whole system">
+        <p class="flow-bar"><span class="phone-avatar" aria-hidden="true">S</span><span class="phone-name">Sample Heating &amp; Air<small>One customer, start to finish</small></span><span class="flow-tag">Sample</span></p>
+        <ol class="flow-list">
+          ${journey.map(([when, what, detail, flag]) => `<li${flag ? ' class="is-key"' : ''}><time>${when}</time><div><strong>${what}</strong><span>${detail}</span></div></li>`).join('\n          ')}
+        </ol>
+        <div class="flow-pipe"><p>In your pipeline the whole time</p><ul>${['Inquiry', 'Booked', 'Job done', 'Estimate', 'Review'].map((s) => `<li>${s}</li>`).join('')}</ul></div>
+      </div>`;
+
 export const fullThread = [
   ['event', '6:52 PM', 'Missed call'],
   ['us', '6:52 PM', "Sorry we missed your call. This is Sample Plumbing's automated assistant. Is this an emergency, or can we book you in? Reply STOP to opt out."],
@@ -61,15 +81,15 @@ export const incomingCall = () => `<div class="ui ui--call">
       </div>`;
 
 export const firstText = () => `<div class="ui ui--text">
-        <p class="ui-title">Text sent to the caller</p>
+        <p class="ui-title">Text sent after a missed call</p>
         <p class="ui-bubble">Sorry we missed your call. Is this an emergency, or can we book you in?</p>
         <p class="ui-status">${ICON.check}<span>Delivered</span></p>
       </div>`;
 
 export const triageCard = () => `<div class="ui ui--triage">
-        <p class="ui-title">Sorted by what the caller says</p>
+        <p class="ui-title">Sorted by what the customer says</p>
         <ul>
-          <li><strong>Emergency</strong> <span>Alert the on-call person now</span></li>
+          <li><strong>Emergency</strong> <span>Automation stops. Mike is alerted now, then Dana if he hasn’t confirmed.</span></li>
           <li><strong>Routine</strong> <span>Offer open times</span></li>
           <li><strong>Not sure</strong> <span>Hand to a person</span></li>
         </ul>
@@ -155,7 +175,7 @@ export const daySheet = () => `<div class="ui ui--day">
           <li><span>1 to 3</span>Open</li>
           <li><span>3 to 5</span>Open</li>
         </ul>
-        <p class="ui-status">${ICON.check}<span>Booked, and you got a text</span></p>
+        <p class="ui-status">${ICON.check}<span>Confirmed. Reminder goes out at 5 PM.</span></p>
       </div>`;
 
 export const estimateTrail = () => `<div class="ui ui--trail">
@@ -170,12 +190,28 @@ export const estimateTrail = () => `<div class="ui ui--trail">
 
 export const reactivation = () => `<div class="ui ui--text">
         <p class="ui-title">To a past customer who said yes to texts</p>
-        <p class="ui-bubble">Hi, it’s Sample Heating &amp; Air. It’s been about a year since your AC checkup. Want a time for this year’s? Reply STOP to opt out.</p>
+        <p class="ui-bubble">Hi, it’s Sample Heating &amp; Air. Summer’s close and it’s been a year since your AC checkup. Want a time before it gets hot? Reply STOP to opt out.</p>
         <p class="ui-status">${ICON.check}<span>Consent on file</span></p>
       </div>`;
 
+export const appointmentReminder = () => `<div class="ui ui--text">
+        <p class="ui-title">Reminder, the day before</p>
+        <p class="ui-bubble">Sample Heating &amp; Air here. We’ll see you tomorrow, 8 to 10 AM, about the AC. Need to change it? Just reply.</p>
+        <p class="ui-status">${ICON.check}<span>Sent Monday, 5:00 PM</span></p>
+      </div>`;
+
+export const jobUpdates = () => `<div class="ui ui--trail">
+        <p class="ui-title">Texts the customer gets</p>
+        <ul>
+          <li><strong>Booked</strong> “You’re booked: Tuesday, 8 to 10 AM.”</li>
+          <li><strong>On the way</strong> “Mike is your technician. He’s on his way.”</li>
+          <li><strong>Job complete</strong> “All done. Thanks for having us.”</li>
+        </ul>
+        <p class="ui-status">${ICON.check}<span>Sent when your team changes the job status</span></p>
+      </div>`;
+
 const board = [
-  ['New lead', [
+  ['New inquiry', [
     ['(215) 555-0178', 'No heat, infant at home', 'Mike is calling now', 'urgent'],
     ['Website form', 'Quote for a water heater', 'Reply sent 9:08 AM'],
   ]],
@@ -184,20 +220,21 @@ const board = [
     ['Facebook message', 'Asked about weekend visits', 'Office answers by 10 AM'],
   ]],
   ['Booked', [
-    ['(215) 555-0142', 'AC running, not cooling', 'Tomorrow, 8 to 10 AM'],
-    ['(215) 555-0121', 'Kitchen drain backed up', 'Today, 1 to 3 PM'],
+    ['(215) 555-0142', 'AC running, not cooling', 'Tomorrow, 8 to 10 AM. Reminder set'],
+    ['(215) 555-0121', 'Kitchen drain backed up', 'Technician on the way, customer told'],
   ]],
   ['Estimate sent', [
     ['(215) 555-0135', 'New furnace', 'Next message goes Thursday'],
   ]],
   ['Review asked', [
     ['(215) 555-0108', 'Water heater installed', 'Request sent yesterday'],
+    ['Past customer', 'Repair last spring', 'Checkup reminder due in May'],
   ]],
 ];
 
 export const pipelineBoard = () => `<figure class="pipe-figure">
         <div class="pipe" role="region" aria-label="Sample CRM pipeline" tabindex="0">
-          <div class="pipe-flow" aria-hidden="true"><span>Sample lead</span></div>
+          <div class="pipe-flow" aria-hidden="true"><span>Sample customer</span></div>
           <ol>
             ${board.map(([stage, cards]) => `<li class="pipe-col">
               <p class="pipe-head">${stage} <span><span class="sr-only">, sample count </span>${cards.length}</span></p>
@@ -209,16 +246,6 @@ export const pipelineBoard = () => `<figure class="pipe-figure">
       </figure>`;
 
 export const miniPipeline = () => `<div class="ui ui--stages">
-        <p class="ui-title">Where today’s leads stand</p>
+        <p class="ui-title">Where today’s customers stand</p>
         <ul>${board.map(([stage, cards]) => `<li><span>${stage}</span><strong>${cards.length}</strong></li>`).join('')}</ul>
-      </div>`;
-
-export const emergencyCard = () => `<div class="ui ui--emergency">
-        <p class="ui-title">${ICON.alert}<span>Automation stopped</span></p>
-        <p class="ui-big">Carbon monoxide alarm</p>
-        <p class="ui-meta">Caller told to get outside and call 911.</p>
-        <dl>
-          <div><dt>Alerted</dt><dd>Mike, on call</dd></div>
-          <div><dt>Backup</dt><dd>Dana, if Mike has not confirmed</dd></div>
-        </dl>
       </div>`;
