@@ -52,6 +52,19 @@ export const site = {
  * from video/timings.json while the file is the one we made, and are estimated for any other file.
  */
 export const videos = {
+  whole: {
+    file: 'videos/crm-flow-lab-whole-business-automation.mp4',
+    captions: null, // captions are part of the picture, so a second track would put two lines on screen
+    loop: true, // plays muted in a loop, with its controls below the picture so they never cover the captions
+    posterWide: 'images/video/whole-business-automation-cover.jpg',
+    posterTall: 'images/video/whole-business-automation-cover.jpg',
+    label: 'The whole system',
+    title: 'CRM Flow Lab — we automate your whole HVAC & plumbing business',
+    description:
+      'How CRM Flow Lab automates an HVAC or plumbing business in ten connected steps: capturing inquiries, instant replies, urgency checks, booking and reminders, missed-call recovery, estimate follow-up, job updates, review requests, seasonal reminders and one CRM pipeline. Sample customers and data, not client results.',
+    note: 'The customers, messages and pipeline shown are samples. Not client results.',
+    uploadDate: '2026-12-30',
+  },
   demo: {
     file: 'videos/crm-flow-lab-demo.mp4',
     captions: 'captions/crm-flow-lab-demo.en.vtt',

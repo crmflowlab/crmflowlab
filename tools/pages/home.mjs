@@ -1,5 +1,6 @@
 import { ctaButton, faq, finalCta, inspectionSheet, triageRules } from '../lib/components.mjs';
 import * as ui from '../lib/mockups.mjs';
+import { videoSection, videoSchema } from '../lib/video.mjs';
 import { faqPage } from '../lib/schema.mjs';
 import { pricingSection, priceAnswer, offerCatalog } from '../lib/pricing.mjs';
 import { stageCards, stageRail } from '../lib/stages.mjs';
@@ -45,13 +46,14 @@ const questions = [
     '<p>Setup needs your business number, your schedule, the jobs and areas you cover, and the names of your on-call people. The timeline depends mostly on your phone provider and on business text registration, which US carriers require and which can take several business days or longer to approve. You’ll get a written timeline before you commit to anything.</p>'],
 ];
 
-export default () => ({
+export default ({ clips }) => ({
   path: '/', file: 'index.html', og: 'home',
   title: 'HVAC & Plumbing Business Automation | CRM Flow Lab',
   description: 'We automate the whole HVAC and plumbing business: inquiries, replies, booking, reminders, estimates, job updates, reviews and repeat work, in one pipeline.',
   h1: 'We automate your whole HVAC & plumbing business.',
   bodyClass: 'page-home',
-  schema: [faqPage(questions, '/'), offerCatalog()],
+  schema: [faqPage(questions, '/'), videoSchema('whole', clips.whole, '/'), offerCatalog()],
+  videos: ['whole'],
   body: `<section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
@@ -97,6 +99,16 @@ export default () => ({
         <p class="lead">Each step hands over to the next, from the first inquiry to the next season’s job. The messages and names are samples. Yours are written with you. Which steps you get depends on <a href="#pricing">the plan you choose</a>.</p>
       </div>
       ${stageCards()}
+    </div>
+  </section>
+
+  <section class="section" id="video" aria-labelledby="video-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="video-h">The whole system, in about a minute</h2>
+        <p class="lead">From the first inquiry to the repeat job — capture, instant replies, booking and reminders, job updates, reviews and seasonal reminders, running automatically.</p>
+      </div>
+      ${videoSection('whole', clips.whole)}
     </div>
   </section>
 

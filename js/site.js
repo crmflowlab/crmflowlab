@@ -71,7 +71,54 @@
   // Visitors who asked their device for less motion or less data get the cover and a play button instead.
   const connection = /** @type {any} */ (navigator).connection;
   const auto = !calm && !(connection && connection.saveData);
-  const videos = Array.from(doc.querySelectorAll('video'));
+  const videos = Array.from(doc.querySelectorAll('video')).filter((v) => !v.loop);
+
+  // The home page film loops, and its captions are part of the picture. Its controls sit below the picture, never on it.
+  // It plays only while it is on screen, with or without sound, so a voice never keeps talking further down the page.
+  const film = /** @type {HTMLVideoElement | null} */ (doc.querySelector('video[loop]'));
+  const bar = doc.querySelector('.video-bar');
+  if (film && bar) {
+    const [playBtn, soundBtn, fullBtn] = ['.vb-play', '.vb-sound', '.vb-full'].map((c) => /** @type {HTMLButtonElement} */ (bar.querySelector(c)));
+    const seek = /** @type {HTMLInputElement} */ (bar.querySelector('.vb-seek'));
+    const name = film.dataset.video || 'video';
+    let wanted = auto; // false once the visitor presses pause
+    let heard = false;
+    film.controls = false;
+    film.muted = true;
+    const show = () => {
+      playBtn.textContent = film.paused ? 'Play' : 'Pause';
+      soundBtn.textContent = film.muted ? 'Turn on sound' : 'Mute';
+    };
+    const play = () => film.play().catch(() => { wanted = false; show(); }); // for example low power mode on an iPhone
+    const toggle = () => { wanted = film.paused; if (wanted) { play(); track('video_play', { video: name }); } else film.pause(); };
+    ['play', 'pause', 'volumechange'].forEach((e) => film.addEventListener(e, show));
+    film.addEventListener('loadedmetadata', () => { seek.max = String(film.duration); });
+    film.addEventListener('timeupdate', () => { seek.value = String(film.currentTime); });
+    seek.addEventListener('input', () => { film.currentTime = Number(seek.value); });
+    playBtn.addEventListener('click', toggle);
+    film.addEventListener('click', () => { if (!film.controls) toggle(); });
+    soundBtn.addEventListener('click', () => {
+      film.muted = !film.muted;
+      if (film.muted) return;
+      if (!heard) { heard = true; film.currentTime = 0; track('video_play', { video: name }); } // the voice starts at the beginning
+      wanted = true;
+      play();
+    });
+    fullBtn.addEventListener('click', () => {
+      const f = /** @type {any} */ (film);
+      if (f.requestFullscreen) f.requestFullscreen(); else if (f.webkitEnterFullscreen) f.webkitEnterFullscreen();
+    });
+    doc.addEventListener('fullscreenchange', () => { film.controls = doc.fullscreenElement === film; });
+    const watchFilm = () => new IntersectionObserver((entries) => {
+      const on = entries[entries.length - 1].isIntersecting;
+      if (on && wanted && film.paused) {
+        play();
+        if (!film.dataset.counted) { film.dataset.counted = '1'; track('video_autoplay', { video: name }); }
+      } else if (!on && !film.paused && !doc.fullscreenElement) film.pause();
+    }, { threshold: 0.25 }).observe(film);
+    show();
+    if (doc.readyState === 'complete') watchFilm(); else window.addEventListener('load', watchFilm, { once: true });
+  }
   videos.forEach((v) => {
     const name = v.dataset.video || 'video';
     let mode = 'click'; // how it was started: 'auto' until someone takes over

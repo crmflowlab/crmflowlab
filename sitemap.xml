@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
-  <url><loc>https://www.crmflowlab.com/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://www.crmflowlab.com/</loc><lastmod>2026-12-30</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://www.crmflowlab.com/images/video/whole-business-automation-cover.jpg?v=eb1a42ab</video:thumbnail_loc>
+      <video:title>CRM Flow Lab — we automate your whole HVAC &amp; plumbing business</video:title>
+      <video:description>How CRM Flow Lab automates an HVAC or plumbing business in ten connected steps: capturing inquiries, instant replies, urgency checks, booking and reminders, missed-call recovery, estimate follow-up, job updates, review requests, seasonal reminders and one CRM pipeline. Sample customers and data, not client results.</video:description>
+      <video:content_loc>https://www.crmflowlab.com/videos/crm-flow-lab-whole-business-automation.mp4?v=da4137a0</video:content_loc>
+      <video:duration>57</video:duration>
+      <video:publication_date>2026-12-30</video:publication_date>
+    </video:video>
+  </url>
   <url><loc>https://www.crmflowlab.com/how-it-works</loc><lastmod>2026-12-30</lastmod>
     <video:video>
       <video:thumbnail_loc>https://www.crmflowlab.com/images/video/missed-call-recovery-demo-poster.jpg?v=53348362</video:thumbnail_loc>

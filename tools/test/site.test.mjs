@@ -85,7 +85,7 @@ test('structured data parses and FAQ answers match the visible page exactly', ()
 });
 
 test('every video is embedded with controls, cover, captions and matching schema', () => {
-  const where = { demo: ['/how-it-works'] };
+  const where = { demo: ['/how-it-works'], whole: ['/'] };
   for (const [key, paths] of Object.entries(where)) {
     const clip = loadVideo(root, key);
     assert.ok(clip && clip.fastStart && clip.bytes < 25 * 1024 * 1024, `${key} video must exist, start fast and fit the hosting limit`);
@@ -153,12 +153,17 @@ test('the home page explains all ten steps, and every plan says where it stands 
   }
 });
 
-test('only the missed-call step has a video, and it says it is one step of ten', () => {
+test('the whole-system film is on the home page only, and the missed-call video says it is one step of ten', () => {
   const h = html.get('/');
   for (const [path, page] of html) {
-    assert.equal((page.match(/<video/g) ?? []).length, path === '/how-it-works' ? 1 : 0, path);
+    assert.equal((page.match(/<video/g) ?? []).length, ['/', '/how-it-works'].includes(path) ? 1 : 0, path);
     assert.ok(!page.includes('/#demo'), path);
   }
+  assert.match(h, /<video[^>]*data-video="whole"[^>]*controls muted loop playsinline preload="metadata"/);
+  const order = ['id="system"', 'id="video"', 'id="pricing"'].map((x) => h.indexOf(x));
+  assert.deepEqual(order, [...order].sort((a, b) => a - b));
+  const film = graph(h).find((n) => n['@type'] === 'VideoObject');
+  assert.equal(film.duration, 'PT57S');
   assert.match(body(html.get('/how-it-works')), /shows step 5 only, not the whole system/);
   assert.match(h, /href="#system"[^>]*>See the Ten Steps/);
   for (const [path, page] of html) assert.doesNotMatch(page, /five-star/i, path);
@@ -228,7 +233,7 @@ test('sitemap, robots and llms.txt list the right pages', () => {
     assert.ok(urls.includes(page), u);
     if (hash) assert.ok(html.get(page.replace(site.url, '')).includes(`id="${hash}"`), u);
   }
-  for (const key of ['demo']) assert.ok(map.includes(`<video:content_loc>${site.url}${loadVideo(root, key).src}</video:content_loc>`), key);
+  for (const key of ['demo', 'whole']) assert.ok(map.includes(`<video:content_loc>${site.url}${loadVideo(root, key).src}</video:content_loc>`), key);
 });
 
 test('no secrets or generator leftovers in public files', () => {
