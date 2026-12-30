@@ -93,8 +93,7 @@ export function videoSection(key, clip) {
         <p>Your browser cannot play this video. <a href="${clip.src}">Download it</a>.</p>
       </video>
       </div>${bar}
-      <figcaption>${video.note}</figcaption>
-    </figure>
+${video.note ? `      <figcaption>${video.note}</figcaption>\n` : ''}    </figure>
     </div>`;
 }
 

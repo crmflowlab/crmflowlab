@@ -62,7 +62,7 @@ export const videos = {
     title: 'CRM Flow Lab — we automate your whole HVAC & plumbing business',
     description:
       'How CRM Flow Lab automates an HVAC or plumbing business in ten connected steps: capturing inquiries, instant replies, urgency checks, booking and reminders, missed-call recovery, estimate follow-up, job updates, review requests, seasonal reminders and one CRM pipeline. Sample customers and data, not client results.',
-    note: 'The customers, messages and pipeline shown are samples. Not client results.',
+    note: null, // the owner asked for no line under this film; the film labels its own samples
     uploadDate: '2026-12-30',
   },
   demo: {
