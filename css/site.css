@@ -91,13 +91,28 @@ sup a { padding: 0.35em 0.3em; }
 .hero-stage { position: relative; width: 100%; }
 .hero-stage figcaption { display: flex; align-items: center; justify-content: flex-end; gap: 0.75rem; margin-top: 1.25rem; font-size: 0.9375rem; color: var(--steel-on-navy); }
 .replay { padding: 0.5rem 0.25rem; border: 0; background: none; color: var(--white); font: 600 0.9375rem var(--font); text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
-.hero-ticket { position: absolute; right: 20.625rem; bottom: 5.5rem; width: 14.375rem; }
+
+/* One sample customer, from first inquiry to repeat work */
+.flow { width: min(100%, 31rem); margin-inline: auto 0; overflow: hidden; border: 1px solid var(--navy-line); border-radius: 10px; background: var(--white); color: var(--navy); }
+.flow-bar { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1.125rem; border-bottom: 1px solid var(--rule); background: var(--tint); }
+.flow-tag { margin-left: auto; padding: 0.125rem 0.5rem; border: 1px solid var(--steel); border-radius: 3px; font-size: 0.8125rem; font-weight: 600; }
+.flow-list { padding: 0.875rem 1.125rem 0.375rem; list-style: none; }
+.flow-list li { position: relative; display: grid; grid-template-columns: 5.75rem minmax(0, 1fr); gap: 2.25rem; padding-bottom: 0.625rem; font-size: 0.9375rem; line-height: 1.35; }
+.flow-list time { color: var(--steel); font-size: 0.875rem; line-height: 1.45; font-variant-numeric: tabular-nums; }
+.flow-list li::before { content: ""; position: absolute; left: 6.5rem; top: 0.25rem; z-index: 1; width: 0.75rem; height: 0.75rem; border-radius: 50%; background: var(--navy); }
+.flow-list li:not(:last-child)::after { content: ""; position: absolute; left: 6.8125rem; top: 0.5rem; bottom: -0.375rem; width: 2px; background: var(--rule); }
+.flow-list strong, .flow-list div span { display: block; }
+.flow-list div span { color: var(--steel); }
+.flow-list .is-key::before { background: var(--orange); box-shadow: 0 0 0 2px var(--navy); }
+.flow-pipe { padding: 0.75rem 1.125rem 1rem; border-top: 1px solid var(--rule); font-size: 0.875rem; }
+.flow-pipe p { color: var(--steel); }
+.flow-pipe ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.375rem; margin-top: 0.5rem; list-style: none; }
+.flow-pipe li { padding-top: 0.375rem; border-top: 4px solid var(--orange); font-weight: 600; white-space: nowrap; }
 
 /* Phone and conversation */
 .phone { width: min(100%, 22rem); margin-inline: auto; overflow: hidden; border: 9px solid #050e1a; border-radius: 34px; background: var(--white); color: var(--navy); outline: 1px solid var(--navy-line); }
-.hero-stage .phone { margin-inline: auto 0; }
 .phone-bar { display: flex; align-items: center; gap: 0.75rem; padding: 0.875rem 1.125rem; border-bottom: 1px solid var(--rule); background: var(--tint); }
-.phone-avatar { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--navy); color: var(--white); font-weight: 700; }
+.phone-avatar { flex: none; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--navy); color: var(--white); font-weight: 700; }
 .phone-name { font-weight: 700; line-height: 1.25; }
 .phone-name small { display: block; font-size: 0.8125rem; font-weight: 400; color: var(--steel); }
 .thread { display: flex; flex-direction: column; gap: 0.625rem; padding: 1.125rem; list-style: none; }
@@ -123,6 +138,7 @@ sup a { padding: 0.35em 0.3em; }
 .section { padding-block: var(--section); }
 .section--flush, .section:not([class*="--"]) + .section:not([class*="--"]) { padding-top: 0; }
 .section--tint { background: var(--tint); }
+.section--tint + .section--tint { padding-top: 0; }
 .section--navy { background: var(--navy); color: var(--white); }
 .section--navy a:not(.btn) { color: var(--white); }
 .section--navy .lead { color: var(--steel-on-navy); }
@@ -163,10 +179,10 @@ h2 + .demo-block { margin-top: 1.75rem; }
 h2.sr-only + .demo-block { margin-top: 0; }
 .demo-block + .jump { margin-top: 2rem; }
 
-/* The nine stages: a numbered line in the hero, then a card for each */
+/* The ten steps: a numbered line in the hero, then a card for each */
 .rail { padding-bottom: clamp(2rem, 3vw, 2.5rem); }
 .page-home .hero-grid { padding-block: clamp(2rem, 3.4vw, 3rem) 1.75rem; }
-.rail ol { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 0.75rem; counter-reset: rail; list-style: none; }
+.rail ol { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 0.75rem; counter-reset: rail; list-style: none; }
 .rail li { counter-increment: rail; border-top: 3px solid var(--orange); }
 .rail a { display: block; height: 100%; padding: 0.625rem 0 0.375rem; color: var(--white); font-size: 0.9375rem; font-weight: 600; line-height: 1.3; text-decoration: none; }
 .rail a::before { content: counter(rail); display: block; font-size: 0.875rem; font-weight: 500; color: var(--steel-on-navy); }
@@ -178,6 +194,10 @@ h2.sr-only + .demo-block { margin-top: 0; }
 .stages > li > p:not(.stage-n) { margin-top: 0.5rem; }
 .stages > li > .stage-get { margin-bottom: 1.5rem; }
 .stages .ui { align-self: start; }
+@media (min-width: 68.0625rem) {
+  .stages > li:last-child { grid-column: 1 / -1; } /* the tenth step, the pipeline, carries all the others */
+  .stages > li:last-child .ui--stages ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.5rem; }
+}
 
 /* The pipeline board */
 .pipe { position: relative; overflow-x: auto; background: var(--tint); border-top: 3px solid var(--navy); }
@@ -249,7 +269,7 @@ h2.sr-only + .demo-block { margin-top: 0; }
 
 /* Inspection sheet */
 .sheet { border: 2px solid var(--navy); background: var(--white); }
-.sheet-head { display: flex; justify-content: space-between; gap: 1rem; padding: 0.875rem 1.25rem; background: var(--navy); color: var(--white); }
+.sheet-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; padding: 0.875rem 1.25rem; background: var(--navy); color: var(--white); }
 .sheet ol { counter-reset: check; list-style: none; }
 .sheet li { position: relative; padding: 1.125rem 1.25rem 1.125rem 4rem; }
 .sheet li + li { border-top: 1px solid var(--rule); }
@@ -268,8 +288,8 @@ h2.sr-only + .demo-block { margin-top: 0; }
 
 /* Plans */
 .plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 1.5rem; padding-top: 1.5rem; }
-/* Every plan shares the same rows, so the nine stages line up across the page. */
-.plan { position: relative; display: grid; grid-row: span 15; grid-template-rows: subgrid; padding: 1.75rem; background: var(--white); border-top: 6px solid var(--navy); }
+/* Every plan shares the same rows, so the ten steps line up across the page. */
+.plan { position: relative; display: grid; grid-row: span 16; grid-template-rows: subgrid; padding: 1.75rem; background: var(--white); border-top: 6px solid var(--navy); }
 .plan--pick { background: var(--navy); color: var(--white); border-top-color: var(--orange); }
 .plan h3 { font-size: 1.5rem; font-weight: 800; font-stretch: 110%; letter-spacing: -0.02em; }
 .plan-who { margin-top: 0.5rem; color: var(--steel); }
@@ -278,13 +298,15 @@ h2.sr-only + .demo-block { margin-top: 0; }
 .plan-setup { margin-top: 0.5rem; font-weight: 600; }
 .plan-pick { position: absolute; inset: auto 0 100%; padding: 0.5rem 1.75rem 0.375rem; background: var(--orange); color: var(--navy); font-weight: 700; }
 .plan ul { list-style: none; }
-.plan-stages { display: grid; grid-row: span 9; grid-template-rows: subgrid; margin-top: 1.25rem; border-top: 1px solid var(--rule); }
+.plan-stages { display: grid; grid-row: span 10; grid-template-rows: subgrid; margin-top: 1.25rem; border-top: 1px solid var(--rule); }
 .plan-stages li { position: relative; padding: 0.625rem 0 0.625rem 2rem; border-bottom: 1px solid var(--rule); line-height: 1.4; }
 .plan-stages strong { display: block; }
 .plan-stages span { font-size: 0.9375rem; color: var(--steel); }
 .plan-stages li::before { content: ""; position: absolute; left: 0.125rem; }
 .plan-stages .has::before { top: 1rem; width: 1rem; height: 0.5rem; border: solid var(--rust); border-width: 0 0 3px 3px; transform: rotate(-45deg); }
 .plan-stages .hasnt::before { top: 1.25rem; width: 1rem; height: 3px; background: var(--steel); }
+.plan-stages .ask::before { top: 0.9375rem; width: 0.75rem; height: 0.75rem; border: 2px solid var(--steel); border-radius: 50%; }
+.plan--pick .ask::before { border-color: var(--steel-on-navy); }
 .plan-stages .hasnt strong { font-weight: 500; color: var(--steel); }
 .plan-extras { margin-block: 1rem 1.75rem; }
 .plan-extras li { padding-block: 0.1875rem; font-weight: 600; }
@@ -394,6 +416,7 @@ tbody tr:first-child > * { border-top: 0; }
 .tag--done { border-color: var(--navy); background: var(--navy); color: var(--white); }
 
 .service-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+.service-steps { margin-bottom: 0.5rem; font-weight: 600; color: var(--rust); }
 .service-grid .lead { margin: 0.875rem 0 1.25rem; font-weight: 600; max-width: 34em; }
 .service-grid h3 { margin-top: 1.75rem; }
 .service-grid p { max-width: 62ch; }
@@ -492,16 +515,18 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
 .footer-legal ul { display: flex; gap: 1.5rem; }
 
 
-/* Conversation playback on the home page. The first four messages are part of the first paint. Only the answer
-   and the booking arrive after that, by CSS alone, so nothing depends on the script. */
+/* The example customer on the home page. The first three steps are part of the first paint. The rest arrive one by
+   one, by CSS alone, so nothing depends on the script. */
 @media (prefers-reduced-motion: no-preference) {
   html.smooth { scroll-behavior: smooth; }
   .btn { transition: background-color 0.15s, border-color 0.15s, color 0.15s; }
-  #hero-phone .msg:nth-child(n + 5), .hero-ticket { animation: arrive 0.3s ease-out both; }
-  #hero-phone .msg:nth-child(5) { animation-delay: 1s; }
-  #hero-phone .msg:nth-child(6) { animation-delay: 1.9s; }
-  .hero-ticket { animation-delay: 2.6s; animation-duration: 0.4s; }
-  /* One sample lead walks through the pipeline once, then rests in the last stage. */
+  #hero-flow .flow-list li:nth-child(n + 4) { animation: arrive 0.3s ease-out both; }
+  #hero-flow .flow-list li:nth-child(4) { animation-delay: 0.7s; }
+  #hero-flow .flow-list li:nth-child(5) { animation-delay: 1.3s; }
+  #hero-flow .flow-list li:nth-child(6) { animation-delay: 1.9s; }
+  #hero-flow .flow-list li:nth-child(7) { animation-delay: 2.5s; }
+  #hero-flow .flow-list li:nth-child(8) { animation-delay: 3.1s; }
+  /* One sample customer walks through the pipeline once, then rests in the last stage. */
   .js .pipe-flow { display: block; }
   .is-moving .pipe-flow span { animation: walk 4.8s ease-in-out both; }
   /* Sections settle into place as they scroll in. Movement only: text stays fully readable, also in screenshots and print. */
@@ -520,13 +545,10 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
 @keyframes arrive { from { opacity: 0; transform: translateY(10px); } }
 
 @media (max-width: 68rem) {
-  .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 22rem); gap: 2.5rem; }
-  .hero-ticket { position: relative; right: 1.5rem; bottom: auto; margin-top: -2.25rem; }
-  .rail ol { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 25rem); gap: 2.5rem; }
+  .rail ol { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .stages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .stages > li:last-child { grid-column: 1 / -1; }
-  .js .pipe-flow { display: none; } /* the board scrolls sideways here, so the walking lead would leave the screen */
-  .stages > li:last-child .ui--stages ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; }
+  .js .pipe-flow { display: none; } /* the board scrolls sideways here, so the walking customer would leave the screen */
   .hazard-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hazard--split { grid-template-columns: minmax(0, 1fr); }
   .hazard--split .ui { max-width: 26rem; }
@@ -561,7 +583,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
   .plan, .plan-stages { grid-template-rows: none; grid-row: auto; }
   .plan + .plan { margin-top: 1.5rem; }
   .plan + .plan--pick { margin-top: 3.75rem; }
-  /* Stacked plans start with the nine stage names. The detail behind each one is a tap away, prices and limits always show. */
+  /* Stacked plans start with the ten step names. The detail behind each one is a tap away, prices and limits always show. */
   .js .plan-more { display: block; order: 1; }
   .js .plan-extras { order: 2; }
   .js .plan .btn { order: 3; }
@@ -569,14 +591,16 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
   .js .plan:not(.is-open) .plan-stages li { padding: 0.3125rem 0 0.3125rem 1.75rem; border: 0; font-size: 0.9375rem; }
   .js .plan:not(.is-open) .plan-stages strong { font-weight: 600; }
   .js .plan:not(.is-open) .plan-stages .hasnt strong { font-weight: 400; }
-  .js .plan:not(.is-open) .plan-stages span { display: none; }
+  .js .plan:not(.is-open) .plan-stages li:not(.has--limit, .ask) span { display: none; }
+  .js .plan:not(.is-open) .plan-stages span { font-size: 0.875rem; line-height: 1.35; }
   .js .plan:not(.is-open) .has::before { top: 0.5625rem; }
   .js .plan:not(.is-open) .hasnt::before { top: 0.875rem; }
+  .js .plan:not(.is-open) .ask::before { top: 0.5rem; }
   .js .plan--pick:not(.is-open) .plan-stages { border-color: var(--navy-line); }
   .hero-grid, .form-grid, .split, .convo, .service-grid { grid-template-columns: minmax(0, 1fr); }
   .hero-stage { max-width: 35rem; }
-  .hero-stage .phone { margin-inline: auto 0; }
-  .hero-ticket { position: absolute; right: 20.625rem; bottom: 5.5rem; margin: 0; }
+  .hero-stage .flow { margin-inline: 0; }
+  .hero-stage figcaption { justify-content: flex-start; }
   .convo-copy { position: static; }
   .convo .phone { margin-inline: 0; }
   .service-mock { max-width: 28rem; }
@@ -584,7 +608,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
 
 @media (max-width: 40rem) {
   body { font-size: 1rem; }
-  /* First screen: headline, offer and a short, still version of the conversation, all in view together. */
+  /* First screen: headline, offer and the example customer with one line per step. */
   .page-home .hero-grid { gap: 1.25rem; padding-block: 1.375rem 1.5rem; }
   .hero h1 { font-size: clamp(1.75rem, 8.4vw, 2.125rem); }
   .hero .lead { margin-top: 0.75rem; font-size: 1.0625rem; line-height: 1.5; }
@@ -592,26 +616,24 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
   .hero .btn-row { gap: 0.25rem; margin-top: 1.125rem; }
   .hero .btn { width: 100%; }
   .hero .btn--ghost { min-height: 2.75rem; padding-block: 0.375rem; border-color: transparent; text-decoration: underline; text-underline-offset: 0.2em; }
-  .hero-stage .phone { width: 100%; max-width: none; border-width: 6px; border-radius: 24px; }
-  .hero-stage .phone-bar { padding: 0.5rem 0.875rem; }
+  .flow-bar { padding: 0.375rem 0.875rem; }
+  .flow-list { padding: 0.5rem 0.875rem 0; }
+  .flow-list li { grid-template-columns: 5.5rem minmax(0, 1fr); gap: 1.875rem; padding-bottom: 0.3125rem; font-size: 0.875rem; }
+  .flow-list time { font-size: 0.8125rem; }
+  .flow-list li::before { left: 6.0625rem; top: 0.1875rem; }
+  .flow-list li:not(:last-child)::after { left: 6.375rem; }
+  .flow-list div span { display: none; }
+  .flow-pipe { padding: 0.375rem 0.875rem 0.625rem; font-size: 0.8125rem; }
+  .flow-pipe p { display: none; }
   .hero-stage .phone-avatar { width: 1.75rem; height: 1.75rem; font-size: 0.9375rem; }
-  .hero-stage .phone-name small { display: inline; margin-left: 0.5rem; }
-  .hero-stage .thread { gap: 0.375rem; padding: 0.75rem 0.875rem 1.75rem; }
-  .hero-stage .msg p { padding: 0.5rem 0.75rem; }
-  .hero-stage .msg:not(.msg--event) time, #hero-phone .msg:nth-child(n + 4) { display: none; }
-  .hero-ticket { position: relative; right: auto; bottom: auto; width: auto; margin: -1.125rem 0.875rem 0; animation: none; }
-  .hero-ticket .ticket { padding: 0.75rem 1.125rem; }
-  .hero-ticket .ticket-head { padding: 0; margin: 0 0 0.25rem; border: 0; font-size: 1rem; }
-  .hero-ticket .ticket dl { gap: 0; }
-  .hero-ticket .ticket dl div:nth-child(n + 3) { display: none; }
-  .hero-stage figcaption { justify-content: flex-start; margin-top: 0.75rem; }
+  .hero-stage .phone-name small { display: none; }
+  .hero-stage figcaption { margin-top: 0.75rem; }
   .replay { display: none; }
   .ledger > div, .contact-list > div, .guide-list li { grid-template-columns: minmax(0, 1fr); }
   .stages, .hazard-list, .hazard--split .hazard-list, .rules, .fit, .show, .founder, .field-row, .footer-grid { grid-template-columns: minmax(0, 1fr); }
-  .rail ol { gap: 0.5rem 0.625rem; }
+  .rail ol { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem 1rem; }
   .rail a { font-size: 0.875rem; }
   .stages { row-gap: 0; }
-  .stages > li:last-child .ui--stages ul { display: block; }
   .stages > li { display: block; padding: 0 0 2.75rem 2rem; margin-left: 1.125rem; border-top: 0; border-left: 3px solid var(--navy); }
   .stages > li:last-child { padding-bottom: 0; }
   .stage-n { top: -0.25rem; left: -1.25rem; }

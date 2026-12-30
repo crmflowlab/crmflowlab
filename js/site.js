@@ -49,22 +49,20 @@
     else if (/^(mailto|tel):/.test(href)) track('contact_link_click', { link_type: href.split(':')[0] });
   });
 
-  // Home page: the conversation plays by itself in CSS. Restart it when a phone user scrolls to it, or on request.
-  const phone = doc.getElementById('hero-phone');
+  // Home page: the example customer's journey plays by itself in CSS. Restart it when a phone user scrolls to it, or on request.
+  const flow = doc.getElementById('hero-flow');
   const replay = doc.getElementById('replay');
-  if (phone && replay && !calm) {
-    const ticket = doc.querySelector('.hero-ticket');
+  if (flow && replay && !calm) {
     const play = () => {
-      const moving = [phone, ticket].flatMap((el) => (el ? el.getAnimations({ subtree: true }) : []));
-      moving.forEach((m) => { m.currentTime = 0; m.play(); });
+      flow.getAnimations({ subtree: true }).forEach((m) => { m.currentTime = 0; m.play(); });
     };
     replay.hidden = false;
     replay.addEventListener('click', play);
-    if (phone.getBoundingClientRect().top > window.innerHeight * 0.8) {
+    if (flow.getBoundingClientRect().top > window.innerHeight * 0.8) {
       const seen = new IntersectionObserver((entries) => {
         if (entries.some((x) => x.isIntersecting)) { seen.disconnect(); play(); }
       }, { threshold: 0.2 });
-      seen.observe(phone);
+      seen.observe(flow);
     }
   }
 
@@ -200,7 +198,7 @@
     const plan = /** @type {HTMLElement} */ (b.closest('.plan'));
     const open = plan.classList.toggle('is-open');
     b.setAttribute('aria-expanded', String(open));
-    b.textContent = open ? 'Show less' : 'What each stage includes';
+    b.textContent = open ? 'Show less' : 'What each step includes';
   }));
   doc.querySelectorAll('.faq-more').forEach((b) => b.addEventListener('click', () => {
     const list = /** @type {HTMLElement} */ (b.closest('.faq'));
@@ -209,7 +207,7 @@
     if (next) next.focus({ preventScroll: true });
   }));
 
-  // Pipeline: walk one sample lead through the stages the first time the board is on screen
+  // Pipeline: walk one sample customer through the stages the first time the board is on screen
   const board = doc.querySelector('.pipe');
   if (board && !calm) {
     const seen = new IntersectionObserver((entries) => {

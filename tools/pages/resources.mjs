@@ -80,7 +80,7 @@ const guides = [
         <li><strong>Decide what counts as an emergency.</strong> Write it down and name who gets woken up. Our <a href="/resources/after-hours-emergency-triage-rules">after-hours triage rules</a> are a starting point.</li>
         <li><strong>Count again in 30 days.</strong> Same report, same method. If the empty spaces next to missed calls are gone, it’s working.</li>
       </ol>
-      <p>If you’d like someone else to do the counting, that’s part of our <a href="/free-lead-leak-audit">free Lead-Leak Audit</a>.</p>`,
+      <p>If you’d like help with the counting, that’s part of our <a href="/free-lead-leak-audit">free 30-minute Lead-Leak Audit</a>.</p>`,
   },
   {
     slug: 'missed-call-text-back-for-plumbing-companies', og: 'guide-text-back',
@@ -147,10 +147,11 @@ const guides = [
   },
   {
     slug: 'after-hours-emergency-triage-rules', og: 'guide-triage',
-    title: 'After-Hours Calls: Emergency Triage Rules for Home-Service Companies',
+    title: 'After-Hours Calls: Emergency Triage Rules for HVAC and Plumbing Companies',
     seoTitle: 'After-Hours Emergency Triage Rules for HVAC & Plumbing',
     description: 'A simple set of after-hours triage rules for HVAC and plumbing companies: which calls wake a human now, what to tell the caller, and who gets called.',
     summary: 'Which calls wake a human right now, what to tell the caller first, and an on-call ladder you can copy.',
+    updated: '2026-12-30',
     sources: [SRC.phmsa, SRC.kcc, SRC.cpsc, SRC.ready, SRC.cdcHeat],
     answer: 'Sort every after-hours call into three groups: danger, urgent and routine. Gas smells, carbon monoxide alarms, active flooding, and no heat or cooling with a vulnerable person at home are danger. Those callers get a safety instruction first and a named human immediately. Everything else can be booked.',
     body: `<p class="note">These rules help you route calls. They don’t replace 911, your gas utility, your local codes or your own training. Have whoever is responsible for safety at your company review them before you use them.</p>
@@ -233,7 +234,7 @@ const guidePage = (g) => {
   const others = guides.filter((o) => o.slug !== g.slug);
   const page = {
     path, file: `resources/${g.slug}.html`, og: g.og, ogType: 'article', title: g.seoTitle, h1: g.title,
-    description: g.description, trail, sources: g.sources, published: g.published ?? site.published, updated: g.updated ?? g.published ?? site.updated, bodyClass: 'page-guide',
+    description: g.description, trail, sources: g.sources, published: g.published ?? site.published, updated: g.updated ?? g.published ?? site.published, bodyClass: 'page-guide',
   };
   const toc = [...g.body.matchAll(/<h2 id="([^"]+)">(.*?)<\/h2>/g)].map(([, id, t]) => `<li><a href="#${id}">${t}</a></li>`).join('');
   page.schema = [article(page)];
@@ -270,15 +271,15 @@ const listItem = (g) => `<li><h3><a href="/resources/${g.slug}">${g.title}</a></
 const indexTrail = [['/resources/', 'Resources']];
 const index = {
   path: '/resources/', file: 'resources/index.html', og: 'resources', schemaType: 'CollectionPage',
-  title: 'Call Handling Guides for HVAC & Plumbing | CRM Flow Lab',
+  title: 'Guides for HVAC & Plumbing Owners | CRM Flow Lab',
   description: 'Practical guides for HVAC and plumbing owners on missed calls, text-back, after-hours coverage and emergency triage. Written to use, with sources.',
-  h1: 'Guides for owners who can’t get to the phone',
+  h1: 'Guides for HVAC and plumbing owners',
   trail: indexTrail,
   body: `<section class="page-head">
     <div class="wrap">
       ${crumbs(indexTrail)}
-      <h1>Guides for owners who can’t get to the phone</h1>
-      <p class="lead">Practical help with missed calls, follow-up and after-hours coverage. Everything here is usable without hiring us, and any statistic has its source attached.</p>
+      <h1>Guides for HVAC and plumbing owners</h1>
+      <p class="lead">Practical help with the work around the job, starting with missed calls and after-hours emergencies. Everything here is usable without hiring us, and any statistic has its source attached.</p>
     </div>
   </section>
   <section class="section section--flush" aria-labelledby="guides-h">

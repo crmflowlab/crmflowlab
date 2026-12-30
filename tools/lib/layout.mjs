@@ -58,10 +58,13 @@ const footer = () => `<footer class="site-footer">
       <nav aria-label="Services">
         <h2>Services</h2>
         <ul>
+          <li><a href="/services#inquiries">Inquiries and instant replies</a></li>
+          <li><a href="/services#booking">Booking and reminders</a></li>
           <li><a href="/services#missed-call-recovery">Missed-call recovery</a></li>
-          <li><a href="/services#lead-follow-up">AI lead follow-up</a></li>
           <li><a href="/services#estimate-follow-up">Estimate follow-up</a></li>
+          <li><a href="/services#job-updates">Job updates</a></li>
           <li><a href="/services#review-requests">Review requests</a></li>
+          <li><a href="/services#past-customers">Past customers and seasonal reminders</a></li>
           <li><a href="/services#crm-pipeline">CRM pipeline and owner alerts</a></li>
           <li><a href="/services#pricing">Pricing</a></li>
         </ul>
@@ -94,7 +97,7 @@ const footer = () => `<footer class="site-footer">
 
 /** Keep hyphenated names on one line inside headings. */
 const holdHyphens = (html) => html.replace(/<h([1-3])([^>]*)>([^<]*)<\/h\1>/g, (all, n, attrs, words) =>
-  `<h${n}${attrs}>${words.replace(/\b(Lead-Leak|Home-Service|home-service|Text-Back|text-back|After-Hours|Missed-Call|missed-call|follow-up|Follow-Up)\b/g, '<span class="nb">$1</span>')}</h${n}>`);
+  `<h${n}${attrs}>${words.replace(/\b(Lead-Leak|Text-Back|text-back|After-Hours|Missed-Call|missed-call|follow-up|Follow-Up)\b/g, '<span class="nb">$1</span>')}</h${n}>`);
 
 export function render(page, assets) {
   const url = `${site.url}${page.path}`;

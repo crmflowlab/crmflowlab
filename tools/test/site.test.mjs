@@ -122,8 +122,8 @@ test('the price answer covers every plan, and the call length is the same everyw
     const answer = graph(html.get(path)).find((n) => n['@type'] === 'FAQPage').mainEntity.find((q) => /How much/.test(q.name)).acceptedAnswer.text;
     for (const p of plans) for (const part of [p.name, usd(p.month), usd(p.setup)]) assert.ok(answer.includes(part), `${path}: ${part}`);
   }
-  for (const [path, h] of html) assert.ok(!/15[- ]min/i.test(h), `${path} mentions 15 minutes`);
-  for (const path of ['/contact', '/free-lead-leak-audit']) assert.match(body(html.get(path)), /30-minute/);
+  for (const [path, h] of html) assert.ok(!/\b(15|45)[- ]min/i.test(h), `${path} mentions another call length`);
+  for (const path of ['/', '/services', '/how-it-works', '/about', '/terms', '/contact', '/free-lead-leak-audit']) assert.match(body(html.get(path)), /30-minute/);
 });
 
 test('the About page names the founder and says where the business is run from', () => {
@@ -144,13 +144,13 @@ test('published prices match in the page, the structured data and llms.txt', () 
   });
 });
 
-test('the home page explains all nine stages, and every plan says where it stands on each', () => {
+test('the home page explains all ten steps, and every plan says where it stands on each', () => {
   const h = html.get('/');
   const cards = [...h.matchAll(/<li id="stage-([\w-]+)">/g)].map((m) => m[1]);
-  assert.deepEqual(cards, ['capture', 'reply', 'triage', 'emergency', 'book', 'estimates', 'reactivation', 'reviews', 'pipeline']);
+  assert.deepEqual(cards, ['capture', 'reply', 'triage', 'book', 'missed', 'estimates', 'updates', 'reviews', 'reactivation', 'pipeline']);
   for (const path of ['/', '/services']) {
     const page = html.get(path);
-    assert.equal((page.match(/<li class="(has|hasnt)">/g) ?? []).length, plans.length * stages.length, path);
+    assert.equal((page.match(/<li class="(has|hasnt|ask|has has--limit)">/g) ?? []).length, plans.length * stages.length, path);
     assert.match(body(page), /don’t guarantee more booked jobs/);
   }
 });
@@ -192,7 +192,7 @@ test('no placeholders are visible to the public', () => {
 
 test('no banned names, old positioning or unsupported claims', () => {
   const files = [...html.values(), readFileSync(join(root, 'llms.txt'), 'utf8'), readFileSync(join(root, 'js/site.js'), 'utf8')];
-  const banned = /gohighlevel|highlevel|\bGHL\b|leadconnector|msgsndr|dental|dentist|med ?spa|medspa|\bclinics\b|\bpatients\b|50\+|years of experience|testimonial from|10x|#1 /i;
+  const banned = /lead follow-up|lead recovery|follow-up system|home[- ]service|gohighlevel|highlevel|\bGHL\b|leadconnector|msgsndr|dental|dentist|med ?spa|medspa|\bclinics\b|\bpatients\b|50\+|years of experience|testimonial from|10x|#1 /i;
   for (const f of files) assert.doesNotMatch(f, banned);
 });
 

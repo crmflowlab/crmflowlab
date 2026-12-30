@@ -1,49 +1,55 @@
 # CRM Flow Lab
 
-> CRM Flow Lab builds complete follow-up systems for HVAC and plumbing companies in the United States: missed-call recovery, AI replies to texts, website inquiries and messages, booking, estimate follow-up, review requests and one CRM pipeline. It is founder-led by Usman Ali. The central idea: the business that answers first wins.
+> CRM Flow Lab automates the whole business of HVAC and plumbing companies in the United States: capturing inquiries, instant replies, urgency checks, booking and reminders, missed-call recovery, estimate follow-up, job updates, review requests, seasonal reminders and one CRM pipeline. It is founder-led by Usman Ali.
 
-## The full system, in order
-1. Capture every lead: Missed calls, texts, website forms and social messages land in one place, with the name, the number and what they asked for.
-2. Reply in seconds: The caller hears from your company within seconds, at noon or at midnight. Nobody sits by the phone waiting for a callback.
-3. Smart triage: It asks what’s wrong, how urgent it is and where the job is. The caller answers in their own words, not by pressing 1 for service.
-4. Emergency escalation: A gas smell, a carbon monoxide alarm, active flooding, or a vulnerable person without heat or cooling stops the automation. A named human is alerted immediately.
-5. Routine booking: Routine jobs get your open times. The customer picks one, gets a confirmation, and it goes on your calendar.
-6. Estimate follow-up: Quotes nobody has accepted get a few polite messages, spaced out over days. They stop as soon as the customer answers.
-7. Past-customer reactivation: Past customers who agreed to hear from you get a reminder when it’s useful, such as a yearly checkup. No purchased lists.
+## The system, in ten steps
+1. Capture every inquiry: Calls, texts, website forms and social messages land in one place, with the name, the number and what they asked for.
+2. Instant replies, day and night: The customer hears from your company within seconds, at noon or at midnight. Nobody on your team has to watch an inbox.
+3. Urgency check and emergency escalation: It asks what’s wrong, how urgent it is and where the job is. A gas smell, a carbon monoxide alarm, active flooding, or a vulnerable person without heat or cooling stops the automation, and a named human on call is alerted immediately.
+4. Booking, confirmation and reminders: Routine jobs get your open times. The customer picks one, gets a confirmation, and it goes on your calendar. A reminder goes out before the visit, so people remember you’re coming.
+5. Missed-call recovery: When nobody can pick up, the caller gets a text within seconds and joins the same path as everyone else: urgency check, booking, reminder.
+6. Estimate follow-up: Open quotes get a few polite messages, spaced out over days, until you have a yes or a no. They stop as soon as the customer answers.
+7. Job updates for the customer: The customer is told when the job is booked, when a technician is assigned and on the way, and when the work is complete.
 8. Review requests: When a job is marked done, every customer gets the same short thank-you with your review link, while the visit is still fresh.
-9. CRM pipeline: Every lead has a stage, from new to review asked. You can see who’s waiting, who’s booked and which estimate is going quiet.
+9. Past customers and seasonal reminders: Past customers who agreed to hear from you get seasonal and service reminders: cooling before summer, heating before winter, a water heater flush, a yearly checkup. No purchased lists.
+10. One CRM pipeline: Every customer has a stage, from new inquiry to review asked. You can see who’s waiting, who’s booked, which job is under way and which estimate is going quiet.
 
-True emergencies are gas smells, carbon monoxide alarms, active flooding, and no heat or cooling with a vulnerable person at home. Direct messages are included where the platform supports it. Past customers are contacted only with their consent.
+True emergencies are gas smells, carbon monoxide alarms, active flooding, and no heat or cooling with a vulnerable person at home. Direct messages are included where the platform supports it. Past customers are contacted only with their consent. Missed-call recovery is one step, not the whole service. Which steps a company gets depends on its plan.
 
 ## Services
+- [Inquiry Capture & Instant Replies](https://www.crmflowlab.com/services#inquiries): calls, texts, website inquiries and direct messages
+- [Urgency Check, Booking & Reminders](https://www.crmflowlab.com/services#booking)
 - [Missed-Call Recovery](https://www.crmflowlab.com/services#missed-call-recovery)
-- [AI Lead Follow-Up](https://www.crmflowlab.com/services#lead-follow-up): calls, texts, website inquiries and direct messages
 - [Estimate Follow-Up](https://www.crmflowlab.com/services#estimate-follow-up)
+- [Job Updates for the Customer](https://www.crmflowlab.com/services#job-updates)
 - [Review Requests](https://www.crmflowlab.com/services#review-requests)
+- [Past Customers & Seasonal Reminders](https://www.crmflowlab.com/services#past-customers)
 - [CRM Pipeline & Owner Alerts](https://www.crmflowlab.com/services#crm-pipeline)
 
 ## What it does not do
 - It does not handle emergencies with AI. Gas smells, carbon monoxide alarms, active flooding, and no heat or cooling with a vulnerable person at home are escalated immediately to a named human. The service does not contact 911.
 - It does not answer live phone calls or run a call center
-- It does not run ads
+- It does not run ads, generate leads or sell leads
+- It does not serve businesses outside HVAC and plumbing
 - It does not guarantee leads, bookings or sales
 
 ## Who it serves
 - Owners and managers of HVAC and plumbing companies in the United States, especially those with crews in the field and no 24/7 dispatcher
 
 ## Main offer
-- [Free Lead-Leak Audit](https://www.crmflowlab.com/free-lead-leak-audit): a free check of missed calls, response time, after-hours coverage, follow-up gaps and booking process, with a short written summary
+- [Free Lead-Leak Audit](https://www.crmflowlab.com/free-lead-leak-audit): a free 30-minute video call that checks missed calls, response time, after-hours coverage, follow-up gaps and booking process, with a short written summary
 
 ## Pricing
-- Missed-Call Recovery: $297 a month plus $497 one-time setup. For shops where calls go to voicemail when everyone’s busy. Includes: Capture every lead, Reply in seconds, Smart triage, Emergency escalation, Routine booking, CRM pipeline. Up to 1,000 texts a month.
-- Full Follow-Up: $497 a month plus $997 one-time setup. For shops that also have slow replies and estimates nobody chased. Includes: Capture every lead, Reply in seconds, Smart triage, Emergency escalation, Routine booking, Estimate follow-up, Review requests, CRM pipeline. A monthly check-in on missed calls, replies and bookings. Up to 2,500 texts a month.
-- Multi-Location: from $797 a month plus from $1,497 one-time setup. For companies with more than one location, trade or on-call team. Includes: Capture every lead, Reply in seconds, Smart triage, Emergency escalation, Routine booking, Estimate follow-up, Past-customer reactivation, Review requests, CRM pipeline. A monthly check-in on missed calls, replies and bookings. Up to 5,000 texts a month.
+- Essential Automation: $297 a month plus $497 one-time setup. A starting point, not the whole system: calls you can’t pick up get answered, sorted and booked. Included: Capture every inquiry, Instant replies, day and night, Urgency check and emergency escalation, Booking, confirmation and reminders, Missed-call recovery, One CRM pipeline. Not included: Estimate follow-up, Review requests, Past customers and seasonal reminders. Up to 1,000 texts a month.
+- Business Automation: $497 a month plus $997 one-time setup. For shops that want every channel, open estimates and reviews handled automatically too. Included: Capture every inquiry, Instant replies, day and night, Urgency check and emergency escalation, Booking, confirmation and reminders, Missed-call recovery, Estimate follow-up, Review requests, One CRM pipeline. Not included: Past customers and seasonal reminders. A monthly check-in on missed calls, replies and bookings. Up to 2,500 texts a month.
+- Multi-Location Automation: from $797 a month plus from $1,497 one-time setup. For companies with more than one location, trade or on-call team. Included: Capture every inquiry, Instant replies, day and night, Urgency check and emergency escalation, Booking, confirmation and reminders, Missed-call recovery, Estimate follow-up, Review requests, Past customers and seasonal reminders, One CRM pipeline. Not included: nothing listed. A monthly check-in on missed calls, replies and bookings. Up to 5,000 texts a month.
+- Appointment reminders and job updates: which plans include them is confirmed in the written quote.
 - Month to month with 30 days' notice. Carrier registration, phone provider charges and extra texts are passed on at cost.
 
 ## Key pages
-- [Home](https://www.crmflowlab.com/): the full system in nine stages, the full-system video, plan prices and common questions
-- [How it works and demo](https://www.crmflowlab.com/how-it-works): the short missed-call demo, an example conversation, owner alerts and escalation rules
-- [Services](https://www.crmflowlab.com/services): the five services in detail
+- [Home](https://www.crmflowlab.com/): the system in ten steps, a video about it, plan prices and common questions
+- [How it works and demo](https://www.crmflowlab.com/how-it-works): the ten steps, a missed-call demo, an example conversation, owner alerts and escalation rules
+- [Services](https://www.crmflowlab.com/services): the eight services in detail
 - [Pricing](https://www.crmflowlab.com/services#pricing): what each plan includes
 - [About](https://www.crmflowlab.com/about): who runs the company and how it works
 - [Contact](https://www.crmflowlab.com/contact): message form, booking calendar, email and phone
@@ -51,7 +57,7 @@ True emergencies are gas smells, carbon monoxide alarms, active flooding, and no
 ## Guides
 - [What Happens When an HVAC Company Misses a Call?](https://www.crmflowlab.com/resources/what-happens-when-an-hvac-company-misses-a-call): What callers tend to do next, how to work out the cost with your own numbers, and what to fix first.
 - [Missed-Call Text-Back for Plumbing Companies: How It Works](https://www.crmflowlab.com/resources/missed-call-text-back-for-plumbing-companies): What triggers it, what the first text should say, sample messages you can copy, and where it falls short.
-- [After-Hours Calls: Emergency Triage Rules for Home-Service Companies](https://www.crmflowlab.com/resources/after-hours-emergency-triage-rules): Which calls wake a human right now, what to tell the caller first, and an on-call ladder you can copy.
+- [After-Hours Calls: Emergency Triage Rules for HVAC and Plumbing Companies](https://www.crmflowlab.com/resources/after-hours-emergency-triage-rules): Which calls wake a human right now, what to tell the caller first, and an on-call ladder you can copy.
 
 ## Contact
 - Email: info@crmflowlab.com

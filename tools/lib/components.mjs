@@ -24,7 +24,7 @@ export const faq = (items, { heading = 'Questions owners ask', id = 'faq' } = {}
     </div>
   </section>`;
 
-export const finalCta = ({ heading = 'Find out where your calls are going', body = 'The audit is free. We check five places jobs usually leak out and tell you which one to fix first, whether or not you hire us.', where = 'final' } = {}) => `<section class="section section--navy closer" aria-labelledby="closer-h">
+export const finalCta = ({ heading = 'Find out where jobs slip through', body = 'The audit is a free 30-minute video call. We check five places jobs usually leak out and tell you which one to fix first, whether or not you hire us.', where = 'final' } = {}) => `<section class="section section--navy closer" aria-labelledby="closer-h">
     <div class="wrap">
       <h2 id="closer-h">${esc(heading)}</h2>
       <p class="lead">${body}</p>
@@ -46,7 +46,7 @@ export const auditChecks = [
 ];
 
 export const inspectionSheet = ({ detail = false } = {}) => `<div class="sheet">
-        <p class="sheet-head"><strong>Lead-Leak Audit</strong><span>Five checks</span></p>
+        <p class="sheet-head"><strong>Lead-Leak Audit</strong><span>Five checks, 30 minutes</span></p>
         <ol>
           ${auditChecks.map(([id, name, short, long]) => `<li id="check-${id}"><h3>${name}</h3><p>${detail ? long : short}</p></li>`).join('\n          ')}
         </ol>
@@ -109,13 +109,13 @@ export const auditForm = () => formShell({
     `<div class="field-row">${field({ name: 'phone', label: 'Phone', type: 'tel', required: true, autocomplete: 'tel', attrs: 'inputmode="tel" maxlength="30"' })}
         ${field({ name: 'email', label: 'Email', type: 'email', required: true, autocomplete: 'email', attrs: 'maxlength="160"' })}</div>`,
     field({ name: 'website', label: 'Website', autocomplete: 'url', attrs: 'inputmode="url" maxlength="200" placeholder="yourcompany.com"' }),
-    `<div class="field-row">${field({ name: 'trade', label: 'Trade', required: true, control: (a) => `<select ${a}><option value="">Choose one</option>${options(['HVAC', 'Plumbing', 'HVAC and plumbing', 'Other home service'])}</select>` })}
+    `<div class="field-row">${field({ name: 'trade', label: 'Trade', required: true, control: (a) => `<select ${a}><option value="">Choose one</option>${options(['HVAC', 'Plumbing', 'HVAC and plumbing'])}</select>` })}
         ${field({ name: 'call_volume', label: 'Calls a month', control: (a) => `<select ${a}><option value="">Your best guess</option>${options(['Under 50', '50 to 150', '151 to 400', 'Over 400', 'Not sure'])}</select>` })}</div>`,
-    field({ name: 'problem', label: 'Biggest problem with calls or follow-up', control: (a) => `<textarea ${a} rows="3" maxlength="1500"></textarea>` }),
+    field({ name: 'problem', label: 'What takes up most of your time, or slips through', control: (a) => `<textarea ${a} rows="3" maxlength="1500"></textarea>` }),
     consent,
   ].join('\n        '),
   success: `<h2>Your audit request is in</h2>
-        <p>We’ll reply ${site.responseTime} to set up the checks. Nothing gets tested until we’ve agreed on it with you.</p>
+        <p>We’ll reply ${site.responseTime} to set up your free 30-minute video call. Nothing gets tested until we’ve agreed on it with you.</p>
         <p><strong>Want a time on the calendar now?</strong> <a href="#book">Pick a 30-minute slot below</a>.</p>
         <p>To save time, find out where you can see your call log: your phone provider’s website or app usually has it.</p>
         <p><a href="/resources/what-happens-when-an-hvac-company-misses-a-call">Read: what happens when a call gets missed</a></p>`,
@@ -166,7 +166,7 @@ export const authorBox = () => `<aside class="author" aria-label="About the auth
         <img src="${site.founder.photo}" width="96" height="96" loading="lazy" decoding="async" alt="${esc(site.founder.name)}, founder of ${esc(site.name)}" />
         <div>
           <p class="author-name">Written by ${esc(site.founder.name)}</p>
-          <p>${esc(site.founder.name)} is the founder of CRM Flow Lab, which builds follow-up systems for HVAC and plumbing companies. <a href="/about">More about us</a></p>
+          <p>${esc(site.founder.name)} is the founder of CRM Flow Lab, which automates HVAC and plumbing businesses. <a href="/about">More about us</a></p>
         </div>
       </aside>`;
 
