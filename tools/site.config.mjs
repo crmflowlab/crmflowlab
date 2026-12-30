@@ -32,7 +32,7 @@ export const site = {
     instagram: 'https://www.instagram.com/crmflowlab/',
     facebook: null, // add the page URL to show it in the footer
   },
-  bookingUrl: 'https://cal.com/crmflowlab/45mins', // any cal.com event link
+  bookingUrl: 'https://cal.com/crmflowlab/30mins', // any cal.com event link
 
   // Shown next to every form. Owner to confirm it is a promise they can keep.
   responseTime: 'within one business day',

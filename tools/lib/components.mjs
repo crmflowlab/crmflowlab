@@ -116,7 +116,7 @@ export const auditForm = () => formShell({
   ].join('\n        '),
   success: `<h2>Your audit request is in</h2>
         <p>We’ll reply ${site.responseTime} to set up the checks. Nothing gets tested until we’ve agreed on it with you.</p>
-        <p><strong>Want a time on the calendar now?</strong> <a href="#book">Pick a 45-minute slot below</a>.</p>
+        <p><strong>Want a time on the calendar now?</strong> <a href="#book">Pick a 30-minute slot below</a>.</p>
         <p>To save time, find out where you can see your call log: your phone provider’s website or app usually has it.</p>
         <p><a href="/resources/what-happens-when-an-hvac-company-misses-a-call">Read: what happens when a call gets missed</a></p>`,
 });

@@ -123,7 +123,7 @@ test('the price answer covers every plan, and the call length is the same everyw
     for (const p of plans) for (const part of [p.name, usd(p.month), usd(p.setup)]) assert.ok(answer.includes(part), `${path}: ${part}`);
   }
   for (const [path, h] of html) assert.ok(!/15[- ]min/i.test(h), `${path} mentions 15 minutes`);
-  for (const path of ['/contact', '/free-lead-leak-audit']) assert.match(body(html.get(path)), /45-minute/);
+  for (const path of ['/contact', '/free-lead-leak-audit']) assert.match(body(html.get(path)), /30-minute/);
 });
 
 test('the About page names the founder and says where the business is run from', () => {
