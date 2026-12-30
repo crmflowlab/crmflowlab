@@ -6,17 +6,15 @@ export const usd = (n) => `$${n.toLocaleString('en-US')}`;
 
 const TRIAGE = 'What’s wrong, how urgent, where the job is. Emergencies go straight to your on-call person and backup';
 const MISSED = 'A text back to every missed caller';
-/** The owner has not yet said which plans include reminders and job updates, so the site must not promise either. */
-const REMINDERS = 'Reminders: confirmed in your quote';
-const BOOKING = `Routine jobs go into your open times. ${REMINDERS}`;
+const REMINDERS = 'with a confirmation and a reminder before the visit';
+const BOOKING = `Routine jobs go into your open times, ${REMINDERS}`;
+const UPDATES = 'Booked, technician assigned and on the way, job complete';
 
 /**
  * Published plans. Change a number here and the pages, FAQ, structured data and llms.txt all follow.
- * `stages` says what each plan does at each stage of lib/stages.mjs. A stage that is missing is shown as not included,
- * unless it is listed in `byQuote`. `limited` steps are only partly covered, so their detail always shows, also on phones.
+ * `stages` says what each plan does at each stage of lib/stages.mjs. A stage that is missing is shown as not included.
+ * `limited` steps are only partly covered, so their detail always shows, also on phones.
  */
-const byQuote = ['updates'];
-
 export const plans = [
   {
     id: 'essential', name: 'Essential Automation', month: 297, setup: 497, limited: ['capture', 'reply', 'pipeline'],
@@ -41,6 +39,7 @@ export const plans = [
       book: BOOKING,
       missed: MISSED,
       estimates: 'Every open estimate',
+      updates: UPDATES,
       reviews: 'After each completed job',
       pipeline: 'Every customer from every channel, with owner alerts and the callback queue',
     },
@@ -53,9 +52,10 @@ export const plans = [
       capture: 'All channels, with a separate number for each location',
       reply: 'AI replies on all of those channels',
       triage: 'What’s wrong, how urgent, where the job is. Each location has its own on-call person and backup',
-      book: `Each location has its own schedule. ${REMINDERS}`,
+      book: `Each location has its own schedule, ${REMINDERS}`,
       missed: MISSED,
       estimates: 'Every open estimate',
+      updates: UPDATES,
       reactivation: 'Past customers and old inquiries, with consent, including seasonal reminders',
       reviews: 'After each completed job',
       pipeline: 'Every customer, by location',
@@ -69,9 +69,8 @@ const EXACT = 'We confirm it in writing after the audit, before you commit to an
 
 const stageLine = (plan, { id, name: plain }) => {
   const name = plain.replace('follow-up', '<bdi class="nb">follow-up</bdi>');
-  if (byQuote.includes(id)) return `<li class="ask"><strong>${name}</strong><span>Confirmed in your quote</span></li>`;
   return plan.stages[id]
-    ? `<li class="has${id === 'book' || plan.limited?.includes(id) ? ' has--limit' : ''}"><strong>${name}</strong><span>${plan.stages[id]}</span></li>`
+    ? `<li class="has${plan.limited?.includes(id) ? ' has--limit' : ''}"><strong>${name}</strong><span>${plan.stages[id]}</span></li>`
     : `<li class="hasnt"><strong>${name}</strong><span>Not included</span></li>`;
 };
 
@@ -106,7 +105,7 @@ export const pricingSection = () => `<section class="section section--tint" id="
   </section>`;
 
 /** Short price answer for FAQs. `href` points at the plans on the page it is shown on. */
-export const priceAnswer = (href = '/services#pricing') => `<p>Plans start at ${usd(plans[0].month)} a month plus a ${usd(plans[0].setup)} one-time setup for Essential Automation, which covers missed calls only: the text back, the urgency check, booking and the pipeline. Business Automation, which adds texts, website forms, direct messages, estimate follow-up and review requests, is ${usd(plans[1].month)} a month plus ${usd(plans[1].setup)} setup. Multi-Location Automation, for companies with more than one location, trade or on-call team, adds messages to past customers and starts from ${usd(plans[2].month)} a month plus ${usd(plans[2].setup)} setup. There’s no long contract, and we confirm your exact price in writing after the audit, before you commit to anything. We don’t guarantee more booked jobs. <a href="${href}">See what each plan includes</a>.</p>`;
+export const priceAnswer = (href = '/services#pricing') => `<p>Plans start at ${usd(plans[0].month)} a month plus a ${usd(plans[0].setup)} one-time setup for Essential Automation, which covers missed calls only: the text back, the urgency check, booking with reminders and the pipeline. Business Automation, which adds texts, website forms, direct messages, estimate follow-up, job updates and review requests, is ${usd(plans[1].month)} a month plus ${usd(plans[1].setup)} setup. Multi-Location Automation, for companies with more than one location, trade or on-call team, adds messages to past customers and starts from ${usd(plans[2].month)} a month plus ${usd(plans[2].setup)} setup. There’s no long contract, and we confirm your exact price in writing after the audit, before you commit to anything. We don’t guarantee more booked jobs. <a href="${href}">See what each plan includes</a>.</p>`;
 
 export const offerCatalog = () => ({
   '@type': 'OfferCatalog',

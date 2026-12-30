@@ -1,6 +1,5 @@
 import { ctaButton, faq, finalCta, inspectionSheet, triageRules } from '../lib/components.mjs';
 import * as ui from '../lib/mockups.mjs';
-import { videoSection, videoSchema } from '../lib/video.mjs';
 import { faqPage } from '../lib/schema.mjs';
 import { pricingSection, priceAnswer, offerCatalog } from '../lib/pricing.mjs';
 import { stageCards, stageRail } from '../lib/stages.mjs';
@@ -33,7 +32,7 @@ const questions = [
   ['How does estimate follow-up work?',
     '<p>Each open estimate gets a short series of polite messages, spaced out over days and written in your voice, until you have a yes or a no. The messages stop as soon as the customer replies, books or opts out. Replies go to the person who quoted the job. The system doesn’t offer discounts or pressure anyone.</p>'],
   ['What does the customer hear after booking?',
-    '<p>They get a confirmation, a reminder before the visit, a text when a technician is assigned and on the way, and a note when the job is complete. The updates go out when your team changes the job status. During the audit we check how you track jobs today, and your written quote says exactly what’s included.</p>'],
+    '<p>They get a confirmation, a reminder before the visit, a text when a technician is assigned and on the way, and a note when the job is complete. The updates go out when your team changes the job status. Confirmations and reminders are included in every plan. Job updates are part of Business Automation and Multi-Location Automation.</p>'],
   ['How do seasonal and service reminders work?',
     '<p>Past customers who agreed to hear from you get a message when it’s useful: cooling before summer, heating before winter, a water heater flush or a yearly checkup. Replies go straight into booking. Reminders to past customers are part of the Multi-Location Automation plan.</p>'],
   ['How do review requests work?',
@@ -46,14 +45,13 @@ const questions = [
     '<p>Setup needs your business number, your schedule, the jobs and areas you cover, and the names of your on-call people. The timeline depends mostly on your phone provider and on business text registration, which US carriers require and which can take several business days or longer to approve. You’ll get a written timeline before you commit to anything.</p>'],
 ];
 
-export default ({ clips }) => ({
+export default () => ({
   path: '/', file: 'index.html', og: 'home',
   title: 'HVAC & Plumbing Business Automation | CRM Flow Lab',
   description: 'We automate the whole HVAC and plumbing business: inquiries, replies, booking, reminders, estimates, job updates, reviews and repeat work, in one pipeline.',
   h1: 'We automate your whole HVAC & plumbing business.',
   bodyClass: 'page-home',
-  schema: [faqPage(questions, '/'), videoSchema('system', clips.system, '/'), offerCatalog()],
-  videos: ['system'],
+  schema: [faqPage(questions, '/'), offerCatalog()],
   body: `<section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
@@ -61,7 +59,7 @@ export default ({ clips }) => ({
         <p class="lead">From the first inquiry to the booked job, follow-up, reviews and repeat work, the system runs automatically, so you and your crew don’t have to chase everything by hand.</p>
         <div class="btn-row">
           ${ctaButton('hero')}
-          <a class="btn btn--ghost" href="#demo" data-track="demo_click">Watch the Demo</a>
+          <a class="btn btn--ghost" href="#system" data-track="steps_click">See the Ten Steps</a>
         </div>
       </div>
       <figure class="hero-stage">
@@ -71,16 +69,6 @@ export default ({ clips }) => ({
     </div>
     <div class="wrap">
       ${stageRail()}
-    </div>
-  </section>
-
-  <section class="section section--tint" id="demo" aria-labelledby="demo-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="demo-h">See the system at work</h2>
-        <p class="lead">The video follows a customer from the first contact through the reply, the emergency check, the booking, the follow-up and the review. Appointment reminders and job updates are part of the system too, and you’ll find them in the ten steps below.</p>
-      </div>
-      ${videoSection('system', clips.system)}
     </div>
   </section>
 

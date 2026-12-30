@@ -3,7 +3,6 @@ import { esc } from '../lib/html.mjs';
 import * as ui from '../lib/mockups.mjs';
 import { service } from '../lib/schema.mjs';
 import { pricingSection, offerCatalog } from '../lib/pricing.mjs';
-import { videoSection, videoSchema } from '../lib/video.mjs';
 
 const trail = [['/services', 'Services']];
 
@@ -25,7 +24,7 @@ const services = [
     lead: 'Emergencies reach a person. Routine jobs get a time, a confirmation and a reminder.',
     body: `<p>The system asks what’s wrong, how urgent it is and where the job is. Emergencies leave the automation and go to the on-call person you’ve named, with a backup behind them. Everyone else is offered your open times and picks one.</p>
       <h3>Appointment reminders</h3>
-      <p>The customer gets a confirmation when they book and a reminder before the visit. If they need to change the time, they reply, and your office doesn’t have to make a round of reminder calls.</p>
+      <p>The customer gets a confirmation when they book and a reminder before the visit. If they need to change the time, they reply, and your office doesn’t have to make a round of reminder calls. Reminders are included in every plan.</p>
       <h3>What changes for you</h3>
       <ul class="list-yes"><li>Booked jobs go on your calendar with the problem and the address.</li><li>Customers know when you’re coming, without a phone call.</li><li>A person is told about every emergency right away.</li></ul>
       <h3>What it doesn’t do</h3>
@@ -62,7 +61,7 @@ const services = [
       <h3>What changes for you</h3>
       <ul class="list-yes"><li>Customers don’t have to call the office to ask where the technician is.</li><li>Your technician doesn’t have to stop and phone ahead.</li><li>“Job complete” starts the review request by itself.</li></ul>
       <h3>What it doesn’t do</h3>
-      <p>It doesn’t track your vans or guess arrival times. During the audit we look at how you track jobs today and tell you what can be connected. Your written quote says whether job updates are included.</p>`,
+      <p>It doesn’t track your vans or guess arrival times. During the audit we look at how you track jobs today and tell you what can be connected. Job updates are part of the Business Automation and Multi-Location Automation plans.</p>`,
     mock: () => ui.jobUpdates(),
   },
   {
@@ -104,14 +103,13 @@ const services = [
   },
 ];
 
-export default ({ clips }) => ({
+export default () => ({
   path: '/services', file: 'services.html', og: 'services',
   title: 'HVAC & Plumbing Automation Services & Pricing | CRM Flow Lab',
   description: 'Automation for HVAC and plumbing companies: replies, booking, reminders, estimates, job updates, reviews, repeat work and a pipeline. From $297 a month.',
   h1: 'Automation for your whole HVAC or plumbing business',
   trail,
-  schema: [...services.map(service), offerCatalog(), videoSchema('services', clips.services, '/services')],
-  videos: ['services'],
+  schema: [...services.map(service), offerCatalog()],
   body: `<section class="page-head">
     <div class="wrap">
       ${crumbs(trail)}
@@ -121,13 +119,11 @@ export default ({ clips }) => ({
   </section>
   <section class="section section--flush" id="overview" aria-labelledby="overview-h">
     <div class="wrap">
-      <h2 id="overview-h" class="sr-only">The short version</h2>
-      ${videoSection('services', clips.services)}
+      <h2 id="overview-h" class="sr-only">On this page</h2>
       <ul class="jump">
         ${services.map((s) => `<li><a href="#${s.id}">${esc(s.name)}</a></li>`).join('\n        ')}
         <li><a href="#pricing">Pricing</a></li>
       </ul>
-      <p class="section-link">This video covers four of the steps. <a href="/#demo">Watch the longer one</a></p>
     </div>
   </section>
   ${services.map((s, i) => `<section class="section${i % 2 ? '' : ' section--tint'} service" id="${s.id}" aria-labelledby="${s.id}-h">

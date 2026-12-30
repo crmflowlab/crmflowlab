@@ -31,6 +31,8 @@ export function redirectFor(pathname) {
   if (permanent) return { to: permanent, status: 301 };
   const temporary = /** @type {Record<string, string>} */ (TEMPORARY)[path];
   if (temporary) return { to: temporary, status: 302 };
+  // Demos and audits for trades we no longer serve. Kept in the archive/old-niche-pages-2026-12-30 branch.
+  if (/^\/(work|audits)(\/|$)/.test(path)) return { to: '/', status: 301 };
   if (path.startsWith('/blog/')) return { to: '/resources/', status: 301 };
   return null;
 }

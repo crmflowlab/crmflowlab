@@ -86,7 +86,7 @@ const terms = shell({
     <h2>The free Lead-Leak Audit</h2>
     <p>The audit is a free 30-minute video call and carries no obligation to buy. It’s based on the information you share and checks we agree on together. It’s an opinion on how you handle inquiries, estimates and bookings, not a guarantee of results.</p>
     <h2>Services</h2>
-    <p>We set up and maintain automation for HVAC and plumbing companies: replies to inquiries, urgency checks, booking and appointment reminders, missed-call recovery, estimate follow-up, job updates, review requests, messages to past customers and the CRM pipeline that goes with them. The scope, price and timeline are set out in a written proposal or agreement. If that agreement conflicts with these terms, the agreement wins.</p>
+    <p>We set up and maintain automation for HVAC and plumbing companies: replies to inquiries, urgency checks, booking and appointment reminders, missed-call recovery, estimate follow-up, job updates, review requests, messages to past customers and the CRM pipeline that goes with them. What each plan includes is listed with <a href="/services#pricing">our prices</a>. The scope, price and timeline are set out in a written proposal or agreement. If that agreement conflicts with these terms, the agreement wins.</p>
     <h2>Automated and AI replies</h2>
     <p>Some messages our systems send are automated, and some are written by AI. They can be wrong or miss something. We agree the rules and wording with you, and your team can see each conversation and step in.</p>
     <h2>Your responsibilities</h2>

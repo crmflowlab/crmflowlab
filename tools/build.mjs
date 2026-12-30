@@ -85,12 +85,12 @@ True emergencies are gas smells, carbon monoxide alarms, active flooding, and no
 - [Free Lead-Leak Audit](${u}${cta.href}): a free 30-minute video call that checks missed calls, response time, after-hours coverage, follow-up gaps and booking process, with a short written summary
 
 ## Pricing
-${plans.map((p) => `- ${p.name}: ${p.from ? 'from ' : ''}${usd(p.month)} a month plus ${p.from ? 'from ' : ''}${usd(p.setup)} one-time setup. ${p.who} Included: ${stages.filter((st) => p.stages[st.id]).map((st) => st.name).join(', ')}. Not included: ${stages.filter((st) => !p.stages[st.id] && st.id !== 'updates').map((st) => st.name).join(', ') || 'nothing listed'}. ${p.extras.join('. ')}.`).join('\n')}
-- Appointment reminders and job updates: which plans include them is confirmed in the written quote.
+${plans.map((p) => `- ${p.name}: ${p.from ? 'from ' : ''}${usd(p.month)} a month plus ${p.from ? 'from ' : ''}${usd(p.setup)} one-time setup. ${p.who} Included: ${stages.filter((st) => p.stages[st.id]).map((st) => st.name).join(', ')}. Not included: ${stages.filter((st) => !p.stages[st.id]).map((st) => st.name).join(', ') || 'nothing listed'}. ${p.extras.join('. ')}.`).join('\n')}
+- Appointment reminders are included in every plan. Job updates for the customer are included in Business Automation and Multi-Location Automation, not in Essential Automation.
 - Month to month with 30 days' notice. Carrier registration, phone provider charges and extra texts are passed on at cost.
 
 ## Key pages
-- [Home](${u}/): the system in ten steps, a video about it, plan prices and common questions
+- [Home](${u}/): the system in ten steps, plan prices and common questions
 - [How it works and demo](${u}/how-it-works): the ten steps, a missed-call demo, an example conversation, owner alerts and escalation rules
 - [Services](${u}/services): the eight services in detail
 - [Pricing](${u}/services#pricing): what each plan includes

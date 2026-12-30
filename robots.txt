@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /audits/
 
 Sitemap: https://www.crmflowlab.com/sitemap.xml

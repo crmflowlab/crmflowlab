@@ -173,14 +173,16 @@
       script.src = 'https://app.cal.com/embed/embed.js';
       script.async = true;
       const wait = booking.querySelector('.booking-wait');
-      script.onerror = () => { if (wait) { wait.className = 'booking-failed'; wait.textContent = 'The calendar couldn’t load here. Use the link below to see open times.'; } };
+      const failed = () => { if (wait) { wait.className = 'booking-failed'; wait.textContent = 'The calendar couldn’t load here. Use the link below to see open times, or send the form and we’ll reply with a time.'; } };
+      script.onerror = failed;
       doc.head.append(script);
       cal('init', 'book', { origin: 'https://app.cal.com' });
       cal.ns.book('inline', { elementOrSelector: booking, calLink: booking.dataset.cal, config: { layout: 'month_view', theme: 'light' } });
       // Narrow boxes skip Cal.com's own description, which repeats the page and pushes the dates out of view
       const narrow = booking.clientWidth < 768;
       cal.ns.book('ui', { theme: 'light', layout: 'month_view', hideEventTypeDetails: narrow, cssVarsPerTheme: { light: { 'cal-brand': '#0A1B30' } } });
-      cal.ns.book('on', { action: 'linkReady', callback: () => { if (wait) wait.remove(); } });
+      cal.ns.book('on', { action: 'linkReady', callback: () => { if (wait) setTimeout(() => wait.remove(), 400); } }); // it fades in first
+      cal.ns.book('on', { action: 'linkFailed', callback: failed });
       cal.ns.book('on', { action: 'bookingSuccessful', callback: () => track('book_appointment', { method: 'calendar' }) });
     };
     const near = new IntersectionObserver((entries) => {

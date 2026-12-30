@@ -57,35 +57,11 @@ export const videos = {
     captions: 'captions/crm-flow-lab-demo.en.vtt',
     posterWide: 'images/video/missed-call-recovery-demo-poster.jpg',
     posterTall: 'images/video/missed-call-recovery-demo-poster-vertical.jpg',
-    label: 'Step 5 up close: one missed call',
+    label: 'Step 5 of 10: missed-call recovery',
     title: 'Missed-call recovery, one step of the CRM Flow Lab system',
     description:
       'A demonstration of missed-call recovery, one of ten steps in the CRM Flow Lab system for HVAC and plumbing companies: a homeowner calls, nobody answers, and a text goes out within seconds to sort emergency from routine and book the job. Sample scenario, not a client result.',
     note: 'Demonstration with a sample company and a sample caller. It is not a client result.',
-    uploadDate: '2026-12-27',
-  },
-  system: {
-    file: 'videos/crm-flow-lab-full-system.mp4',
-    captions: null, // his file already shows captions in the picture, so a second track would put two lines on screen
-    posterWide: 'images/video/full-system-cover.jpg',
-    posterTall: 'images/video/full-system-cover.jpg',
-    label: 'The system in about a minute',
-    title: 'The CRM Flow Lab system in about a minute',
-    description:
-      'The main steps of the CRM Flow Lab automation system for HVAC and plumbing companies: capture every call, text, website inquiry and message, reply within seconds, send emergencies to a person, book routine jobs, follow up on estimates, bring back past customers with consent, ask for reviews and track everyone in one pipeline. Sample data, not client results.',
-    note: 'Demonstration with sample companies, callers and data. Not client results.',
-    uploadDate: '2026-12-27',
-  },
-  services: {
-    file: 'videos/crm-flow-lab-services.mp4',
-    captions: 'captions/crm-flow-lab-services.en.vtt',
-    posterWide: 'images/video/crm-flow-lab-services-poster.jpg',
-    posterTall: 'images/video/crm-flow-lab-services-poster.jpg',
-    label: 'Four of the steps, in short',
-    title: 'Four places jobs slip away, and how CRM Flow Lab closes each one',
-    description:
-      'A short overview of four steps in the CRM Flow Lab system for HVAC and plumbing companies: missed-call recovery, instant replies, estimate follow-up and review requests. Sample messages, not client results.',
-    note: 'Sample messages, names and numbers. Not client results.',
     uploadDate: '2026-12-27',
   },
 };

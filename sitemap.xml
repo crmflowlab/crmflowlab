@@ -1,18 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
-  <url><loc>https://www.crmflowlab.com/</loc><lastmod>2026-12-30</lastmod>
-    <video:video>
-      <video:thumbnail_loc>https://www.crmflowlab.com/images/video/full-system-cover.jpg?v=bf439d5a</video:thumbnail_loc>
-      <video:title>The CRM Flow Lab system in about a minute</video:title>
-      <video:description>The main steps of the CRM Flow Lab automation system for HVAC and plumbing companies: capture every call, text, website inquiry and message, reply within seconds, send emergencies to a person, book routine jobs, follow up on estimates, bring back past customers with consent, ask for reviews and track everyone in one pipeline. Sample data, not client results.</video:description>
-      <video:content_loc>https://www.crmflowlab.com/videos/crm-flow-lab-full-system.mp4?v=8f52a967</video:content_loc>
-      <video:duration>66</video:duration>
-      <video:publication_date>2026-12-27</video:publication_date>
-    </video:video>
-  </url>
+  <url><loc>https://www.crmflowlab.com/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://www.crmflowlab.com/how-it-works</loc><lastmod>2026-12-30</lastmod>
     <video:video>
-      <video:thumbnail_loc>https://www.crmflowlab.com/images/video/missed-call-recovery-demo-poster.jpg?v=5c6509ac</video:thumbnail_loc>
+      <video:thumbnail_loc>https://www.crmflowlab.com/images/video/missed-call-recovery-demo-poster.jpg?v=53348362</video:thumbnail_loc>
       <video:title>Missed-call recovery, one step of the CRM Flow Lab system</video:title>
       <video:description>A demonstration of missed-call recovery, one of ten steps in the CRM Flow Lab system for HVAC and plumbing companies: a homeowner calls, nobody answers, and a text goes out within seconds to sort emergency from routine and book the job. Sample scenario, not a client result.</video:description>
       <video:content_loc>https://www.crmflowlab.com/videos/crm-flow-lab-demo.mp4?v=07cae9a3</video:content_loc>
@@ -20,16 +11,7 @@
       <video:publication_date>2026-12-27</video:publication_date>
     </video:video>
   </url>
-  <url><loc>https://www.crmflowlab.com/services</loc><lastmod>2026-12-30</lastmod>
-    <video:video>
-      <video:thumbnail_loc>https://www.crmflowlab.com/images/video/crm-flow-lab-services-poster.jpg?v=9b4bc0dd</video:thumbnail_loc>
-      <video:title>Four places jobs slip away, and how CRM Flow Lab closes each one</video:title>
-      <video:description>A short overview of four steps in the CRM Flow Lab system for HVAC and plumbing companies: missed-call recovery, instant replies, estimate follow-up and review requests. Sample messages, not client results.</video:description>
-      <video:content_loc>https://www.crmflowlab.com/videos/crm-flow-lab-services.mp4?v=b33643b2</video:content_loc>
-      <video:duration>50</video:duration>
-      <video:publication_date>2026-12-27</video:publication_date>
-    </video:video>
-  </url>
+  <url><loc>https://www.crmflowlab.com/services</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://www.crmflowlab.com/free-lead-leak-audit</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://www.crmflowlab.com/about</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://www.crmflowlab.com/contact</loc><lastmod>2026-12-30</lastmod></url>
