@@ -30,14 +30,14 @@ const coverWide = doc(1280, 720, `
 h1{font-size:78px;line-height:1.02;margin-top:40px}
 p.sub{margin-top:26px;font-size:30px;line-height:1.35;color:#b9c7d8}
 .phone{width:372px;zoom:1.25}`,
-`<div class="cover"><div>${brand}<h1>You miss a call. Then what?</h1><p class="sub">The short demo: one missed call</p></div>${ui.phone(ui.heroThread.slice(0, 2), { label: 'Example' })}</div>`);
+`<div class="cover"><div>${brand}<h1>You miss a call. Then what?</h1><p class="sub">Step 5 of 10: missed-call recovery</p></div>${ui.phone(ui.heroThread.slice(0, 2), { label: 'Example' })}</div>`);
 
 const coverTall = doc(720, 1280, `
 .cover{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;height:1280px;padding:64px 56px}
 h1{font-size:76px;line-height:1.03}
 .phone{width:352px;margin:0 auto;zoom:1.35}
 .ticket{align-self:flex-end;width:300px;zoom:1.25}`,
-`<div class="cover">${brand}<h1>You miss a call. Then what?</h1>${ui.phone(ui.heroThread.slice(0, 2), { label: 'Example' })}<p style="font-size:34px;color:#b9c7d8">The short demo</p></div>`);
+`<div class="cover">${brand}<h1>You miss a call. Then what?</h1>${ui.phone(ui.heroThread.slice(0, 2), { label: 'Example' })}<p style="font-size:34px;color:#b9c7d8">Step 5 of 10: missed-call recovery</p></div>`);
 
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
 const shoot = async (w, h, html, file, type = 'jpeg') => {
@@ -58,23 +58,6 @@ for (const p of pages()) {
   await shoot(1200, 630, card(p.h1), `images/og/${key}.jpg`);
 }
 await shoot(1280, 720, coverWide, 'images/video/missed-call-recovery-demo-poster.jpg');
-const coverServices = doc(1280, 720, `
-.cover{display:grid;grid-template-columns:1fr 520px;gap:56px;align-items:center;height:720px;padding:0 64px}
-h1{font-size:64px;line-height:1.04;margin-top:36px}
-ol{list-style:none;counter-reset:c;background:#fff;color:#0a1b30;border-radius:6px;overflow:hidden}
-li{counter-increment:c;display:flex;align-items:center;gap:20px;padding:24px 26px;font-size:28px;font-weight:700;line-height:1.2}
-li+li{border-top:1px solid #cfd8e2}
-li::before{content:counter(c);flex:none;display:grid;place-items:center;width:42px;height:42px;border:3px solid #0a1b30;font-size:22px}`,
-`<div class="cover"><div>${brand}<h1>Four places jobs slip away</h1></div><ol><li>The missed call</li><li>The slow reply</li><li>The forgotten estimate</li><li>The review nobody asked for</li></ol></div>`);
-await shoot(1280, 720, coverServices, 'images/video/crm-flow-lab-services-poster.jpg');
-const coverSystem = doc(1280, 720, `
-.cover{display:grid;grid-template-columns:1fr 540px;gap:56px;align-items:center;height:720px;padding:0 64px}
-h1{font-size:68px;line-height:1.04;margin-top:36px}
-ol{list-style:none;background:#fff;color:#0a1b30;border-radius:6px;overflow:hidden}
-li{padding:21px 28px;font-size:27px;font-weight:700;line-height:1.2;border-left:8px solid #ff6a13}
-li+li{border-top:1px solid #cfd8e2}`,
-`<div class="cover"><div>${brand}<h1>From first inquiry to repeat work</h1></div><ol><li>Every inquiry captured</li><li>Replied to in seconds</li><li>Booked, or sent to a person</li><li>Estimates and reviews followed up</li><li>Past customers brought back</li><li>One clear pipeline</li></ol></div>`);
-await shoot(1280, 720, coverSystem, 'images/video/full-system-cover.jpg');
 await shoot(720, 1280, coverTall, 'images/video/missed-call-recovery-demo-poster-vertical.jpg');
 
 const icon = (size, file, pad = 0) => shoot(size, size, `<!DOCTYPE html><style>html,body{margin:0;background:#ff6a13}svg{display:block;width:${size - pad * 2}px;height:${size - pad * 2}px;margin:${pad}px}</style>${mark}`, file, 'png');
@@ -90,4 +73,4 @@ const head = Buffer.alloc(22);
 head.writeUInt16LE(1, 2); head.writeUInt16LE(1, 4); head[6] = 32; head[7] = 32;
 head.writeUInt16LE(1, 10); head.writeUInt16LE(32, 12); head.writeUInt32LE(png.length, 14); head.writeUInt32LE(22, 18);
 writeFileSync(join(root, 'favicon.ico'), Buffer.concat([head, png]));
-console.log(`Rendered ${seen.size} share cards, 4 video covers and 5 icons.`);
+console.log(`Rendered ${seen.size} share cards, 2 video covers and 5 icons.`);

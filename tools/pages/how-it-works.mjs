@@ -51,11 +51,10 @@ export default ({ clips }) => ({
   <section class="section section--tint" id="demo" aria-labelledby="demo-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="demo-h">One step up close: missed-call recovery</h2>
-        <p class="lead">Step 5 is easy to show, so here it is in detail. Texts, website forms and messages go through the same urgency check and booking.</p>
+        <h2 id="demo-h">One step of ten, up close: missed-call recovery</h2>
+        <p class="lead">This short video shows step 5 only, not the whole system. Texts, website forms and messages go through the same urgency check and booking.</p>
       </div>
       ${videoSection('demo', clips.demo)}
-      <p class="section-link">This one follows a single caller. <a href="/#demo">Watch the video about the system</a></p>
     </div>
   </section>
 

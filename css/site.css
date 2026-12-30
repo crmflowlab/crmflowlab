@@ -305,8 +305,6 @@ h2.sr-only + .demo-block { margin-top: 0; }
 .plan-stages li::before { content: ""; position: absolute; left: 0.125rem; }
 .plan-stages .has::before { top: 1rem; width: 1rem; height: 0.5rem; border: solid var(--rust); border-width: 0 0 3px 3px; transform: rotate(-45deg); }
 .plan-stages .hasnt::before { top: 1.25rem; width: 1rem; height: 3px; background: var(--steel); }
-.plan-stages .ask::before { top: 0.9375rem; width: 0.75rem; height: 0.75rem; border: 2px solid var(--steel); border-radius: 50%; }
-.plan--pick .ask::before { border-color: var(--steel-on-navy); }
 .plan-stages .hasnt strong { font-weight: 500; color: var(--steel); }
 .plan-extras { margin-block: 1rem 1.75rem; }
 .plan-extras li { padding-block: 0.1875rem; font-weight: 600; }
@@ -326,9 +324,11 @@ h2.sr-only + .demo-block { margin-top: 0; }
 .booking { position: relative; min-height: 578px; background: var(--white); border: 1px solid #b9c5d2; border-radius: 6px; }
 /* The wait covers the real calendar while it draws itself, and the box already has its final height, so nothing moves. */
 .booking-wait { position: absolute; inset: 0; z-index: 1; overflow: hidden; padding: 1.25rem; background: var(--white); border-radius: 6px; color: var(--steel); }
+.booking-wait [role="status"] { display: flex; align-items: center; gap: 0.625rem; font-size: 1.125rem; font-weight: 700; color: var(--navy); }
+.booking-wait [role="status"]::before { content: ""; flex: none; width: 1.25rem; height: 1.25rem; border: 3px solid var(--rule); border-top-color: var(--orange); border-radius: 50%; }
 .booking-failed { padding: 1.25rem; }
 .sk { display: grid; grid-template-columns: 12rem minmax(0, 1fr) 14rem; gap: 2rem; margin-top: 1rem; }
-.sk i { display: block; border-radius: 6px; background: var(--tint); }
+.sk i { display: block; border-radius: 6px; background: #dde5ed; }
 .sk-info { display: grid; align-content: start; gap: 0.75rem; }
 .sk-info i { height: 1rem; }
 .sk-info i:first-child { width: 3rem; height: 3rem; border-radius: 50%; }
@@ -515,17 +515,21 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
 .footer-legal ul { display: flex; gap: 1.5rem; }
 
 
-/* The example customer on the home page. The first three steps are part of the first paint. The rest arrive one by
-   one, by CSS alone, so nothing depends on the script. */
+/* The example customer on the home page. Every step is readable from the first paint. Only the markers fill in, one
+   by one, by CSS alone, so nothing depends on the script. */
 @media (prefers-reduced-motion: no-preference) {
   html.smooth { scroll-behavior: smooth; }
   .btn { transition: background-color 0.15s, border-color 0.15s, color 0.15s; }
-  #hero-flow .flow-list li:nth-child(n + 4) { animation: arrive 0.3s ease-out both; }
-  #hero-flow .flow-list li:nth-child(4) { animation-delay: 0.7s; }
-  #hero-flow .flow-list li:nth-child(5) { animation-delay: 1.3s; }
-  #hero-flow .flow-list li:nth-child(6) { animation-delay: 1.9s; }
-  #hero-flow .flow-list li:nth-child(7) { animation-delay: 2.5s; }
-  #hero-flow .flow-list li:nth-child(8) { animation-delay: 3.1s; }
+  #hero-flow .flow-list li:nth-child(n + 4)::before { animation: reach 0.4s ease-out both; }
+  #hero-flow .flow-list li:nth-child(4)::before { animation-delay: 0.7s; }
+  #hero-flow .flow-list li:nth-child(5)::before { animation-delay: 1.3s; }
+  #hero-flow .flow-list li:nth-child(6)::before { animation-delay: 1.9s; }
+  #hero-flow .flow-list li:nth-child(7)::before { animation-delay: 2.5s; }
+  #hero-flow .flow-list li:nth-child(8)::before { animation-delay: 3.1s; }
+  #hero-flow .flow-pipe li:nth-child(n + 3) { animation: fill 0.4s ease-out both; }
+  #hero-flow .flow-pipe li:nth-child(3), #hero-flow .flow-pipe li:nth-child(5) { animation-delay: 1.9s; }
+  #hero-flow .flow-pipe li:nth-child(4) { animation-delay: 2.5s; }
+  .booking-wait [role="status"]::before { animation: turn 0.9s linear infinite; }
   /* One sample customer walks through the pipeline once, then rests in the last stage. */
   .js .pipe-flow { display: block; }
   .is-moving .pipe-flow span { animation: walk 4.8s ease-in-out both; }
@@ -542,7 +546,9 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
   92%, 100% { transform: translateX(400%); }
 }
 @keyframes settle { from { transform: translateY(16px); } }
-@keyframes arrive { from { opacity: 0; transform: translateY(10px); } }
+@keyframes reach { from { background: var(--white); box-shadow: inset 0 0 0 2px #76879a; } 60% { transform: scale(1.35); } }
+@keyframes fill { from { border-top-color: var(--rule); } }
+@keyframes turn { to { transform: rotate(1turn); } }
 
 @media (max-width: 68rem) {
   .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 25rem); gap: 2.5rem; }
@@ -591,11 +597,10 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
   .js .plan:not(.is-open) .plan-stages li { padding: 0.3125rem 0 0.3125rem 1.75rem; border: 0; font-size: 0.9375rem; }
   .js .plan:not(.is-open) .plan-stages strong { font-weight: 600; }
   .js .plan:not(.is-open) .plan-stages .hasnt strong { font-weight: 400; }
-  .js .plan:not(.is-open) .plan-stages li:not(.has--limit, .ask) span { display: none; }
+  .js .plan:not(.is-open) .plan-stages li:not(.has--limit) span { display: none; }
   .js .plan:not(.is-open) .plan-stages span { font-size: 0.875rem; line-height: 1.35; }
   .js .plan:not(.is-open) .has::before { top: 0.5625rem; }
   .js .plan:not(.is-open) .hasnt::before { top: 0.875rem; }
-  .js .plan:not(.is-open) .ask::before { top: 0.5rem; }
   .js .plan--pick:not(.is-open) .plan-stages { border-color: var(--navy-line); }
   .hero-grid, .form-grid, .split, .convo, .service-grid { grid-template-columns: minmax(0, 1fr); }
   .hero-stage { max-width: 35rem; }
@@ -675,6 +680,11 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
   .site-header .logo { gap: 0.375rem; font-size: 0.9375rem; }
   .site-header .logo-mark { width: 28px; height: 28px; }
   .header-cta { padding-inline: 0.5rem; font-size: 0.9375rem; }
+  .flow-pipe { font-size: 0.75rem; }
+  .flow-pipe li { letter-spacing: -0.02em; }
+  .flow-pipe ul { gap: 0.25rem; }
+  .plan { padding-inline: 1.125rem; }
+  .js .plan:not(.is-open) .plan-stages { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (forced-colors: active) {

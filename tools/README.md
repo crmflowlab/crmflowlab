@@ -37,15 +37,15 @@ The Resources page, sitemap, `llms.txt`, contents list, article markup and "Keep
 
 ## Videos
 
-`videos/crm-flow-lab-full-system.mp4` was supplied by the owner. Its cover, `images/video/full-system-cover.jpg`, is drawn by `npm run images`. It has captions in the picture, so it gets no caption track (`captions: null` in `site.config.mjs`). If a version without them ever replaces it, set `captions` to `captions/crm-flow-lab-full-system.en.vtt` and check the `system` times in `video/timings.json`. On 27 December 2026 two things in his file were corrected on request: the Calls card says “Missed calls get a text back in seconds” (it said “Answered, or recovered instantly”, which the service doesn’t do), and card text no longer shows before its card. A new export from him needs the same two fixes.
-
-The other two (`demo` and `services`) are drawn from the same mockups the pages use:
+The site shows one video: `demo`, on the How it works page, labelled as step 5 of 10. It is drawn from the same mockups the pages use:
 
 - `video/scripts.json`: the spoken lines and the pause after each one
 - `video/voice.py`: narration (Kokoro, offline, free) and exact line times
 - `video/film.mjs`: the picture. Add `--stills 3,12.5` to check moments before a full render
 - `video/sound.py`: phone ring, message pops and a quiet pad, all synthesized
 - `video/make.sh <model folder> <work folder> [names]`: does everything, for the names you list
+
+`videos/crm-flow-lab-full-system.mp4` (supplied by the owner) and `videos/crm-flow-lab-services.mp4` came off the site on 30 December 2026. Both open with a missed call, and the first one calls the product a "follow-up system". No page links to them. To show a new film, add it to `videos` in `site.config.mjs` and place it with `videoSection` and `videoSchema`.
 
 Every video starts by itself, muted, when it comes on screen, and shows a "Turn on sound" button. Browsers do not allow autoplay with sound. See `js/site.js`.
 

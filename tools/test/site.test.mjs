@@ -85,13 +85,11 @@ test('structured data parses and FAQ answers match the visible page exactly', ()
 });
 
 test('every video is embedded with controls, cover, captions and matching schema', () => {
-  const where = { demo: ['/how-it-works'], system: ['/'], services: ['/services'] };
+  const where = { demo: ['/how-it-works'] };
   for (const [key, paths] of Object.entries(where)) {
     const clip = loadVideo(root, key);
     assert.ok(clip && clip.fastStart && clip.bytes < 25 * 1024 * 1024, `${key} video must exist, start fast and fit the hosting limit`);
-    // The owner's film has captions in the picture. A track as well would show every line twice.
     const vtt = videos[key].captions ? readFileSync(join(root, videos[key].captions), 'utf8') : '';
-    assert.equal(Boolean(vtt), key !== 'system');
     for (const path of paths) assert.equal((html.get(path).match(/<track /g) ?? []).length, vtt ? 1 : 0, `${path} caption tracks`);
     if (vtt) {
       assert.match(vtt, /^WEBVTT\n/);
@@ -150,19 +148,35 @@ test('the home page explains all ten steps, and every plan says where it stands 
   assert.deepEqual(cards, ['capture', 'reply', 'triage', 'book', 'missed', 'estimates', 'updates', 'reviews', 'reactivation', 'pipeline']);
   for (const path of ['/', '/services']) {
     const page = html.get(path);
-    assert.equal((page.match(/<li class="(has|hasnt|ask|has has--limit)">/g) ?? []).length, plans.length * stages.length, path);
+    assert.equal((page.match(/<li class="(has|hasnt|has has--limit)">/g) ?? []).length, plans.length * stages.length, path);
     assert.match(body(page), /don’t guarantee more booked jobs/);
   }
 });
 
-test('the home page has one video, right after the hero, with an honest heading', () => {
+test('only the missed-call step has a video, and it says it is one step of ten', () => {
   const h = html.get('/');
-  assert.deepEqual([...h.matchAll(/data-video="(\w+)"/g)].map((m) => m[1]), ['system']);
-  assert.equal(graph(h).filter((n) => n['@type'] === 'VideoObject').length, 1);
-  const main = h.slice(h.indexOf('<main'));
-  assert.equal([...main.matchAll(/<section[^>]*>/g)][1][0].includes('id="demo"'), true);
-  assert.match(h, /href="#demo"[^>]*>Watch the Demo/);
+  for (const [path, page] of html) {
+    assert.equal((page.match(/<video/g) ?? []).length, path === '/how-it-works' ? 1 : 0, path);
+    assert.ok(!page.includes('/#demo'), path);
+  }
+  assert.match(body(html.get('/how-it-works')), /shows step 5 only, not the whole system/);
+  assert.match(h, /href="#system"[^>]*>See the Ten Steps/);
   for (const [path, page] of html) assert.doesNotMatch(page, /five-star/i, path);
+});
+
+test('reminders are in every plan, job updates only from Business up, and every page agrees', () => {
+  assert.ok(plans.every((p) => /reminder/.test(p.stages.book)));
+  assert.deepEqual(plans.map((p) => Boolean(p.stages.updates)), [false, true, true]);
+  for (const path of ['/', '/services']) {
+    const cards = [...html.get(path).matchAll(/<ul class="plan-stages"[^>]*>(.*?)<\/ul>/gs)].map((m) => text(m[1]));
+    assert.equal(cards.length, 3);
+    cards.forEach((c, i) => {
+      assert.match(c, /a reminder before the visit/, path);
+      assert.equal(/Job updates for the customer ?Not included/.test(c), i === 0, `${path} plan ${i}`);
+    });
+  }
+  assert.match(body(html.get('/')), /reminders are included in every plan\. Job updates are part of Business Automation and Multi-Location Automation/);
+  assert.match(body(html.get('/services')), /Job updates are part of the Business Automation and Multi-Location Automation plans/);
 });
 
 test('the FAQ and the plans say the same thing about price', () => {
@@ -192,7 +206,7 @@ test('no placeholders are visible to the public', () => {
 
 test('no banned names, old positioning or unsupported claims', () => {
   const files = [...html.values(), readFileSync(join(root, 'llms.txt'), 'utf8'), readFileSync(join(root, 'js/site.js'), 'utf8')];
-  const banned = /lead follow-up|lead recovery|follow-up system|home[- ]service|gohighlevel|highlevel|\bGHL\b|leadconnector|msgsndr|dental|dentist|med ?spa|medspa|\bclinics\b|\bpatients\b|50\+|years of experience|testimonial from|10x|#1 /i;
+  const banned = /confirmed in your quote|lead follow-up|lead recovery|follow-up system|home[- ]service|gohighlevel|highlevel|\bGHL\b|leadconnector|msgsndr|dental|dentist|med ?spa|medspa|\bclinics\b|\bpatients\b|50\+|years of experience|testimonial from|10x|#1 /i;
   for (const f of files) assert.doesNotMatch(f, banned);
 });
 
@@ -214,7 +228,7 @@ test('sitemap, robots and llms.txt list the right pages', () => {
     assert.ok(urls.includes(page), u);
     if (hash) assert.ok(html.get(page.replace(site.url, '')).includes(`id="${hash}"`), u);
   }
-  for (const key of ['demo', 'system', 'services']) assert.ok(map.includes(`<video:content_loc>${site.url}${loadVideo(root, key).src}</video:content_loc>`), key);
+  for (const key of ['demo']) assert.ok(map.includes(`<video:content_loc>${site.url}${loadVideo(root, key).src}</video:content_loc>`), key);
 });
 
 test('no secrets or generator leftovers in public files', () => {

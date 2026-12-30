@@ -120,10 +120,10 @@ try {
   await page.waitForSelector('#hero-flow .flow-list li');
   const seen = [];
   for (let i = 0; i < 40; i += 1) {
-    seen.push(await page.evaluate(() => [...document.querySelectorAll('#hero-flow .flow-list li')].slice(0, 3).every((e) => getComputedStyle(e).opacity === '1')));
+    seen.push(await page.evaluate(() => [...document.querySelectorAll('#hero-flow .flow-list li')].every((e) => getComputedStyle(e).opacity === '1')));
     await page.waitForTimeout(80);
   }
-  check('hero example is never blank while the page and a slow script load', seen.every(Boolean), seen.join());
+  check('all eight steps of the hero example show from the first paint, while the page and a slow script load', seen.every(Boolean), seen.join());
   await slow.close();
 
   // Pipeline: the sample lead moves once and stops, and stays out of the way with reduced motion
@@ -145,9 +145,9 @@ try {
   check('example conversation can be replayed', await page.locator('#replay').isVisible());
   await page.waitForTimeout(9000);
   check('example conversation ends fully visible', await page.evaluate(() => [...document.querySelectorAll('#hero-flow .flow-list li')].every((e) => getComputedStyle(e).opacity === '1')));
-  await page.locator('a[href="#demo"]').click();
+  await page.locator('a[href="#system"]').first().click();
   await page.waitForTimeout(900);
-  check('Watch the Demo lands on the demo', await page.evaluate(() => { const y = document.getElementById('demo').getBoundingClientRect().top; return y >= 0 && y < 200; }));
+  check('See the Ten Steps lands on the ten steps', await page.evaluate(() => { const y = document.getElementById('system').getBoundingClientRect().top; return y >= 0 && y < 200; }));
   await done(page);
   page = await open(`${BASE}/`, { reducedMotion: 'reduce' });
   check('reduced motion shows the whole conversation at once', (await page.evaluate(() => document.getElementById('hero-flow').getAnimations({ subtree: true }).length)) === 0 && !(await page.locator('#replay').isVisible()));
@@ -196,7 +196,7 @@ try {
   await done(page);
 
   // Videos: every player on every page
-  for (const [path, count] of [['/how-it-works', 1], ['/services', 1], ['/', 1]]) {
+  for (const [path, count] of [['/how-it-works', 1], ['/services', 0], ['/', 0]]) {
     page = await open(BASE + path);
     check(`${path} has exactly ${count} video`, (await page.locator('video').count()) === count);
     for (let n = 0; n < count; n += 1) {
@@ -209,7 +209,7 @@ try {
         v.pause();
         return out;
       }, n);
-      check(`${path} ${meta.key} video plays with controls, one set of captions and a cover`, meta.t > 0 && (meta.key === 'system' ? meta.cues === undefined : meta.cues > 5 && meta.track === 'captions English') && meta.controls && !meta.autoplay && meta.wide === 1920 && Boolean(meta.poster) && meta.preload === 'metadata', JSON.stringify(meta));
+      check(`${path} ${meta.key} video plays with controls, one set of captions and a cover`, meta.t > 0 && meta.cues > 5 && meta.track === 'captions English' && meta.controls && !meta.autoplay && meta.wide === 1920 && Boolean(meta.poster) && meta.preload === 'metadata', JSON.stringify(meta));
       const whole = Math.floor(meta.length);
       check(`${path} length label matches the player`, meta.label === `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, '0')}`, `${meta.label} ${meta.length}`);
     }
@@ -219,28 +219,27 @@ try {
   // Autoplay: muted, by itself, on every kind of screen, with a button for sound
   const screens = { laptop: [1366, 768], 'small laptop': [1366, 650], desktop: [1920, 1080], tablet: [820, 1180], phone: [390, 844], 'phone with browser bars': [390, 664] };
   for (const [name, [width, height]] of Object.entries(screens)) {
-    for (const path of ['/', '/how-it-works', '/services']) {
+    for (const path of ['/how-it-works']) {
       const touch = width < 1000;
       page = await open(BASE + path, { viewport: { width, height }, hasTouch: touch, isMobile: touch });
-      if (path === '/') await page.locator('a[href="#demo"]').click();
-      if (path === '/how-it-works') await page.locator('video').scrollIntoViewIfNeeded();
+      await page.locator('video').scrollIntoViewIfNeeded();
       await page.waitForTimeout(2600);
       const v = await page.evaluate(() => { const e = document.querySelector('video'); return { t: e.currentTime, playing: !e.paused, muted: e.muted, button: Boolean(document.querySelector('.sound-btn')?.offsetParent) }; });
       check(`${name} ${path} video starts by itself, muted, with a sound button`, v.playing && v.t > 0.3 && v.muted && v.button, JSON.stringify(v));
       await done(page);
     }
   }
-  page = await open(`${BASE}/`);
-  check('home video waits until it is on screen', await page.evaluate(() => document.querySelector('video').paused));
+  page = await open(`${BASE}/how-it-works`);
+  check('the video waits until it is on screen', await page.evaluate(() => document.querySelector('video').paused));
   await page.locator('#demo').scrollIntoViewIfNeeded();
   await page.locator('video').scrollIntoViewIfNeeded();
   await page.waitForTimeout(2500);
   await page.evaluate(() => scrollTo(0, 5000));
   await page.waitForTimeout(600);
-  check('home video pauses when scrolled away', await page.evaluate(() => document.querySelector('video').paused));
+  check('the video pauses when scrolled away', await page.evaluate(() => document.querySelector('video').paused));
   await page.locator('video').scrollIntoViewIfNeeded();
   await page.waitForTimeout(900);
-  check('home video carries on when scrolled back', await page.evaluate(() => !document.querySelector('video').paused));
+  check('the video carries on when scrolled back', await page.evaluate(() => !document.querySelector('video').paused));
   await page.locator('.sound-btn').click();
   await page.waitForTimeout(400);
   const loud = await page.evaluate(() => { const e = document.querySelector('video'); return { t: e.currentTime, muted: e.muted, playing: !e.paused, button: Boolean(document.querySelector('.sound-btn').offsetParent) }; });
@@ -251,7 +250,7 @@ try {
   check('a video the visitor paused stays paused', await page.evaluate(() => document.querySelector('video').paused));
   await done(page);
   // The end: back to the cover with a clear play button, and no restart by itself
-  for (const path of ['/', '/how-it-works', '/services']) {
+  for (const path of ['/how-it-works']) {
     page = await open(BASE + path);
     await page.locator('video').scrollIntoViewIfNeeded();
     await page.waitForFunction(() => document.querySelector('video').currentTime > 0.5);
@@ -265,7 +264,7 @@ try {
     check(`${path} play button plays it with sound`, await page.evaluate(() => { const v = document.querySelector('video'); return !v.paused && !v.muted && !document.querySelector('.play-btn').offsetParent; }));
     await done(page);
   }
-  page = await open(`${BASE}/services`, { reducedMotion: 'reduce' });
+  page = await open(`${BASE}/how-it-works`, { reducedMotion: 'reduce' });
   await page.locator('video').scrollIntoViewIfNeeded(); await page.waitForTimeout(1200);
   check('no autoplay for visitors who asked for less motion', await page.evaluate(() => document.querySelector('video').paused && !document.querySelector('.sound-btn') && Boolean(document.querySelector('.play-btn').offsetParent)));
   await done(page);
@@ -285,9 +284,9 @@ try {
   const firstScreen = await page.evaluate(() => ({ top: document.getElementById('hero-flow').getBoundingClientRect().top, bottom: document.getElementById('hero-flow').getBoundingClientRect().bottom, button: document.querySelector('.hero .btn--primary').getBoundingClientRect().bottom }));
   check('phone: the whole hero example fits the first screen, under the button', firstScreen.bottom <= 844 && firstScreen.top >= firstScreen.button, JSON.stringify(firstScreen));
   check('phone: prices, setup fees and terms show without a tap', await page.evaluate(() => [...document.querySelectorAll('.plan-price, .plan-setup, .plan-extras, .plan-terms dd')].every((e) => e.offsetParent)));
-  check('phone: stage details start closed', !(await page.locator('.plan-stages li:not(.has--limit, .ask) span').first().isVisible()));
+  check('phone: stage details start closed', !(await page.locator('.plan-stages li:not(.has--limit) span').first().isVisible()));
   await page.locator('.plan-more').first().click();
-  check('phone: one tap opens a plan', (await page.locator('.plan-stages li:not(.has--limit, .ask) span').first().isVisible()) && (await page.locator('.plan-more').first().getAttribute('aria-expanded')) === 'true');
+  check('phone: one tap opens a plan', (await page.locator('.plan-stages li:not(.has--limit) span').first().isVisible()) && (await page.locator('.plan-more').first().getAttribute('aria-expanded')) === 'true');
   check('phone: six questions show, with the price one among them', (await page.locator('#faq details:visible').count()) === 6 && (await page.locator('#faq summary:visible', { hasText: 'How much does it cost?' }).count()) === 1);
   await page.locator('.faq-more').click();
   check('phone: one tap shows every question', (await page.locator('#faq details:visible').count()) === 18 && !(await page.locator('.faq-more').isVisible()));
@@ -297,6 +296,12 @@ try {
   check('no form field is reported as wrong before it is used', !ax.nodes.some((x) => x.properties?.some((q) => q.name === 'invalid' && q.value.value !== 'false')));
   await done(page);
 
+  // Old demos and audits for other trades: gone, and sent to the home page
+  for (const old of ['/work/aurelia-dental-studio/', '/work/aurelia-smile-funnel/', '/audits/index.json', '/audits/0421d93cc3-sutton-dental.pdf']) {
+    const r = await fetch(BASE + old, { redirect: 'manual' });
+    check(`${old} redirects home`, r.status === 301 && new URL(r.headers.get('location')).pathname === '/', `${r.status} ${r.headers.get('location')}`);
+  }
+
   // Calendar: nothing loads from the booking service until someone scrolls to it
   page = await open(`${BASE}/free-lead-leak-audit`);
   const calls = [];
@@ -304,6 +309,7 @@ try {
   await page.waitForTimeout(500);
   check('calendar does not load before it is needed', calls.length === 0, calls.join());
   const held = await page.evaluate(() => document.querySelector('.booking').offsetHeight);
+  check('calendar says it is loading', /Loading open times\.\.\./.test(await page.locator('.booking-wait [role=status]').textContent()));
   check('calendar keeps its place while it waits', held >= 570 && await page.locator('.booking-wait .sk').count() === 1, String(held));
   await page.locator('#book').scrollIntoViewIfNeeded();
   await page.waitForFunction(() => window.calLoaded === true);

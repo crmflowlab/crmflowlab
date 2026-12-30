@@ -30,10 +30,6 @@
   Content-Type: text/vtt; charset=utf-8
   Cache-Control: public, max-age=3600
 
-/audits/*
-  X-Robots-Tag: noindex, nofollow, noarchive
-  Cache-Control: public, max-age=86400
-
 /llms.txt
   Content-Type: text/plain; charset=utf-8
 
@@ -41,5 +37,3 @@
   Cache-Control: public, max-age=2592000
   Content-Type: video/mp4
 
-/work/*
-  X-Robots-Tag: noindex, follow

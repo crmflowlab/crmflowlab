@@ -141,7 +141,7 @@ export const contactForm = () => formShell({
 
 /** Holds the calendar's place, in its shape, until Cal.com has drawn the real one on top. */
 const bookingSkeleton = `<div class="booking-wait">
-        <p role="status">Getting open times</p>
+        <p role="status">Loading open times...</p>
         <div class="sk" aria-hidden="true"><div class="sk-info"><i></i><i></i><i></i><i></i></div><div class="sk-month">${'<i></i>'.repeat(35)}</div><div class="sk-times">${'<i></i>'.repeat(8)}</div></div>
       </div>`;
 

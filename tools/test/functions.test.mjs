@@ -23,7 +23,9 @@ test('old addresses go to the right new page', () => {
   assert.deepEqual(redirectFor('/blog/'), { to: '/resources/', status: 301 });
   assert.deepEqual(redirectFor('/blog/anything-else.html'), { to: '/resources/', status: 301 });
   assert.equal(redirectFor('/blog/missed-call-text-back-for-dental-offices').to, '/resources/missed-call-text-back-for-plumbing-companies');
-  for (const p of ['/', '/services', '/contact', '/audits/abc.pdf', '/resources/', '/api/lead']) assert.equal(redirectFor(p), null, p);
+  for (const p of ['/work', '/work/', '/work/aurelia-dental-studio/', '/work/aurelia-smile-funnel/index.html', '/audits/abc.pdf', '/audits/index.json', '/Audits/x.html']) assert.deepEqual(redirectFor(p), { to: '/', status: 301 }, p);
+  for (const p of ['/audit', '/audits']) assert.ok(redirectFor(p));
+  for (const p of ['/', '/services', '/contact', '/resources/', '/api/lead']) assert.equal(redirectFor(p), null, p);
 });
 
 test('the bare domain goes to www in one hop, keeping the query', async () => {
