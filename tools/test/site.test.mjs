@@ -211,8 +211,15 @@ test('no placeholders are visible to the public', () => {
 
 test('no banned names, old positioning or unsupported claims', () => {
   const files = [...html.values(), readFileSync(join(root, 'llms.txt'), 'utf8'), readFileSync(join(root, 'js/site.js'), 'utf8')];
-  const banned = /confirmed in your quote|lead follow-up|lead recovery|follow-up system|home[- ]service|gohighlevel|highlevel|\bGHL\b|leadconnector|msgsndr|dental|dentist|med ?spa|medspa|\bclinics\b|\bpatients\b|50\+|years of experience|testimonial from|10x|#1 /i;
+  const banned = /confirmed in your quote|lead follow-up|lead recovery|follow-up system|home[- ]service|gohighlevel|highlevel|\bGHL\b|leadconnector|msgsndr|dental|dentist|med ?spa|medspa|\bclinics\b|\bpatients\b|50\+|years of experience|testimonial from|10x|#1 (?!Air Source)/i;
   for (const f of files) assert.doesNotMatch(f, banned);
+});
+
+test('client work is described in our own words, with no quote, rating or result figure', () => {
+  const section = html.get('/').match(/<section[^>]*id="client-work"[\s\S]*?<\/section>/)?.[0] ?? '';
+  assert.match(section, /href="\/free-lead-leak-audit"/);
+  assert.doesNotMatch(section, /<blockquote|“|%|\$|revenue/i);
+  for (const [path, h] of html) assert.doesNotMatch(h, /"@type":\s*"(Review|AggregateRating)"/, path);
 });
 
 test('emergency rules are on the pages that need them', () => {

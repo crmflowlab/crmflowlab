@@ -134,6 +134,24 @@ export default ({ clips }) => ({
     </div>
   </section>
 
+  <section class="section" id="client-work" aria-labelledby="client-h">
+    <div class="wrap">
+      <div class="client-card">
+        <h2 id="client-h">Our work with #1 Air Source</h2>
+        <p class="client-intro"><a href="https://www.1airsource.com/" rel="noopener">#1 Air Source LLC</a> is an HVAC company in West Melbourne, Florida. We automated its customer process from start to finish, from the first inquiry to repeat work.</p>
+        <dl class="client-list">
+          <div><dt>Calls and inquiries</dt><dd>Calls, texts and website forms land in one place and get an instant reply.</dd></div>
+          <div><dt>Missed calls</dt><dd>Every missed caller gets a text back within seconds.</dd></div>
+          <div><dt>Emergencies</dt><dd>Urgent jobs go straight to a person on call.</dd></div>
+          <div><dt>Booking</dt><dd>Jobs are booked and confirmed, with a reminder before the visit.</dd></div>
+          <div><dt>Follow-up</dt><dd>Estimate follow-up, job updates, review requests and seasonal reminders go out automatically.</dd></div>
+          <div><dt>Pipeline</dt><dd>The owner sees every customer on one screen.</dd></div>
+        </dl>
+      </div>
+      <p class="client-cta">${ctaButton('client-work', { label: 'Book Your Free 30-Minute Lead-Leak Audit' })}</p>
+    </div>
+  </section>
+
   ${pricingSection()}
 
   <section class="section" id="audit" aria-labelledby="audit-h">
