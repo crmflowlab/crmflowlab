@@ -155,6 +155,7 @@ sup a { padding: 0.35em 0.3em; }
 
 /* Client work, in our own words */
 .client-card { max-width: 64rem; margin-inline: auto; padding: clamp(1.5rem, 4.5vw, 3.5rem); border-radius: 10px; background: var(--navy); color: var(--white); overflow-wrap: break-word; }
+.client-card + .client-card { margin-top: var(--gap); }
 .client-card a { color: var(--white); font-weight: 700; }
 .client-card :focus-visible { outline-color: var(--white); }
 .client-intro { max-width: 46rem; margin-top: 1rem; font-size: 1.1875rem; }

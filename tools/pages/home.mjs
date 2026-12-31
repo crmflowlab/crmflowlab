@@ -134,7 +134,7 @@ export default ({ clips }) => ({
     </div>
   </section>
 
-  <section class="section" id="client-work" aria-labelledby="client-h">
+  <section class="section" id="client-work" aria-label="Our client work">
     <div class="wrap">
       <div class="client-card">
         <h2 id="client-h">Our work with #1 Air Source</h2>
@@ -147,6 +147,10 @@ export default ({ clips }) => ({
           <div><dt>Follow-up</dt><dd>Estimate follow-up, job updates, review requests and seasonal reminders go out automatically.</dd></div>
           <div><dt>Pipeline</dt><dd>The owner sees every customer on one screen.</dd></div>
         </dl>
+      </div>
+      <div class="client-card">
+        <h2>Our work with Total Comfort Solutions</h2>
+        <p class="client-intro"><a href="https://tcsheatingandair.com/" rel="noopener">Total Comfort Solutions Heating &amp; Air Conditioning</a> is an HVAC company in New Britain, Pennsylvania. We worked with the company on automating its customer process.</p>
       </div>
       <p class="client-cta">${ctaButton('client-work', { label: 'Book Your Free 30-Minute Lead-Leak Audit' })}</p>
     </div>

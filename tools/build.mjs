@@ -108,7 +108,7 @@ ${socials.join('\n')}
 
 ## Notes on accuracy
 - Demonstrations on the site use sample companies and callers, not client results
-- The home page describes our work for one client, #1 Air Source LLC, in our own words. The site publishes no client testimonials or result figures
+- The home page describes our work for two clients, #1 Air Source LLC and Total Comfort Solutions Heating & Air Conditioning, in our own words. The site publishes no client testimonials or result figures
 
 ## Legal
 - [Privacy policy](${u}/privacy-policy)
