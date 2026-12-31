@@ -153,6 +153,17 @@ sup a { padding: 0.35em 0.3em; }
 .note { font-size: 0.9375rem; color: var(--steel); }
 .section--navy .note { color: var(--steel-on-navy); }
 
+/* Client work, in our own words */
+.client-card { max-width: 64rem; margin-inline: auto; padding: clamp(1.5rem, 4.5vw, 3.5rem); border-radius: 10px; background: var(--navy); color: var(--white); overflow-wrap: break-word; }
+.client-card a { color: var(--white); font-weight: 700; }
+.client-card :focus-visible { outline-color: var(--white); }
+.client-intro { max-width: 46rem; margin-top: 1rem; font-size: 1.1875rem; }
+.client-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1.5rem 2rem; margin-top: 2rem; }
+.client-list > div { padding-top: 1rem; border-top: 1px solid var(--navy-line); }
+.client-list dt { color: var(--orange); font-weight: 700; }
+.client-list dd { margin-top: 0.25rem; }
+.client-cta { margin-top: 2rem; text-align: center; }
+
 /* Ruled ledger */
 .ledger > div { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); gap: 0.5rem 1.5rem; padding-block: 1.375rem; border-top: 2px solid var(--navy); }
 .ledger > div + div { border-top: 1px solid var(--rule); }
